@@ -9,9 +9,10 @@ Gantlett is a visually oriented task planner that uses a Gantt chart as the plac
 
 | | |
 |---|---|
-| **Mac** | [Gantlett-1.1-mac.dmg](https://github.com/brendonhumphrey/gantlett/releases/download/v1.1/Gantlett-1.1-mac.dmg), for macOS 27 or later on Apple silicon. Open it and drag Gantlett to Applications. |
-| **Windows** | [Gantlett-1.1-windows-x64.exe](https://github.com/brendonhumphrey/gantlett/releases/download/v1.1/Gantlett-1.1-windows-x64.exe), for 64-bit Windows 10 (1809 or later) or Windows 11. It isn't signed, so Windows may say it protected your PC: choose **More info**, then **Run anyway**. |
-| **Linux** | [Gantlett-1.1-x86_64.AppImage](https://github.com/brendonhumphrey/gantlett/releases/download/v1.1/Gantlett-1.1-x86_64.AppImage), or [aarch64](https://github.com/brendonhumphrey/gantlett/releases/download/v1.1/Gantlett-1.1-aarch64.AppImage) on ARM, for Ubuntu 24.04 or anything as recent. Make it executable, then open it. |
+| **Mac** | [Gantlett-1.2-mac.dmg](https://github.com/brendonhumphrey/gantlett/releases/download/v1.2/Gantlett-1.2-mac.dmg), for macOS 27 or later on Apple silicon. Open it and drag Gantlett to Applications. |
+| **Older Macs** | [Gantlett-1.2-mac-older.dmg](https://github.com/brendonhumphrey/gantlett/releases/download/v1.2/Gantlett-1.2-mac-older.dmg), for macOS 13 to 26, on Intel or Apple silicon. It's the Windows and Linux version as a Mac app, so it has no Apple Intelligence, Shortcuts, or Quick Look previews. |
+| **Windows** | [Gantlett-1.2-windows-x64.exe](https://github.com/brendonhumphrey/gantlett/releases/download/v1.2/Gantlett-1.2-windows-x64.exe), for 64-bit Windows 10 (1809 or later) or Windows 11. It isn't signed, so Windows may say it protected your PC: choose **More info**, then **Run anyway**. |
+| **Linux** | [Gantlett-1.2-x86_64.AppImage](https://github.com/brendonhumphrey/gantlett/releases/download/v1.2/Gantlett-1.2-x86_64.AppImage), or [aarch64](https://github.com/brendonhumphrey/gantlett/releases/download/v1.2/Gantlett-1.2-aarch64.AppImage) on ARM, for Ubuntu 24.04 or anything as recent. Make it executable, then open it. |
 
 The [releases page](https://github.com/brendonhumphrey/gantlett/releases) has checksums and earlier versions.
 
