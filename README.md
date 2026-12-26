@@ -1,6 +1,18 @@
-# Gantlett
+<p align="center"><img src="website/assets/img/icon.svg" width="96" alt=""></p>
+<h1 align="center">Gantlett</h1>
+<p align="center">Plans, drawn. A Gantt chart you draw rather than fill in, for Mac and Linux.</p>
+<p align="center"><img src="website/assets/img/app-mac.png" alt="Gantlett on the Mac: a website relaunch plan in four coloured phases, with linked tasks, the people on them, a risk marker, a callout, and a launch milestone with its deadline."></p>
 
 Gantlett is a visually oriented task planner that uses a Gantt chart as the place you both draw and edit a plan. A chart can be anything from a "cartoon style" picture for a slide to a formal schedule of linked tasks, resources, and baselines.
+
+## Download
+
+| | |
+|---|---|
+| **Mac** | [Gantlett-1.0-mac.dmg](https://github.com/brendonhumphrey/gantlett/releases/download/v1.0/Gantlett-1.0-mac.dmg), for macOS 27 or later on Apple silicon. Open it and drag Gantlett to Applications. |
+| **Linux** | [Gantlett-1.0-x86_64.AppImage](https://github.com/brendonhumphrey/gantlett/releases/download/v1.0/Gantlett-1.0-x86_64.AppImage), or [aarch64](https://github.com/brendonhumphrey/gantlett/releases/download/v1.0/Gantlett-1.0-aarch64.AppImage) on ARM, for Ubuntu 24.04 or anything as recent. Make it executable, then open it. |
+
+The [releases page](https://github.com/brendonhumphrey/gantlett/releases) has checksums and earlier versions.
 
 ## What's here
 

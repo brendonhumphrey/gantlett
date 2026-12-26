@@ -7,8 +7,13 @@
   <meta name="description" content="Gantlett is a Gantt chart you draw rather than fill in. Sketch a plan in minutes, grow it into a linked, resourced, levelled schedule, and paste it into Keynote looking like it belongs there.">
   <meta name="theme-color" content="#171F5C">
   <meta property="og:title" content="Gantlett: Plans, drawn.">
-  <meta property="og:description" content="A Gantt chart you draw rather than fill in. For Mac, iPad, and Linux.">
+  <meta property="og:description" content="A Gantt chart you draw rather than fill in. Free and open source, for Mac and Linux.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://brendonhumphrey.github.io/gantlett/">
+  <meta property="og:image" content="https://brendonhumphrey.github.io/gantlett/assets/img/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
@@ -40,11 +45,11 @@
         <a class="btn btn-gold" href="#get">Get Gantlett</a>
         <a class="btn btn-ghost" href="#features">See how it works</a>
       </div>
-      <p class="hero-platforms">For Mac, iPad, and Linux · One file format everywhere</p>
+      <p class="hero-platforms">Free and open source · For Mac and Linux</p>
     </div>
     <div class="hero-shot">
-      <img src="assets/img/hero-app.svg" width="1200" height="680"
-           alt="Gantlett's window: a ledger migration plan with linked tasks, resource badges, risk markers, the critical path outlined in red, a resource utilisation band, and the inspector open on the selected task.">
+      <img src="assets/img/app-mac.png" width="2400" height="1429"
+           alt="Gantlett on the Mac: a website relaunch plan in four coloured phases, with linked tasks, the people on them, a risk marker, a callout, and a launch milestone with its deadline.">
     </div>
   </section>
   <div class="stripe"></div>
@@ -349,7 +354,7 @@
         <article class="platform">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M11 18.5h2"/></svg>
           <h3>iPad</h3>
-          <span class="state partial">Viewing today · touch editing in progress</span>
+          <span class="state partial">In progress · not in this release</span>
           <p>Opens any chart from the Files app and draws it exactly as the Mac does, with Apple Intelligence built in. Editing designed for touch is next.</p>
         </article>
         <article class="platform">
@@ -367,12 +372,22 @@
     <div class="wrap">
       <img src="assets/img/icon.svg" alt="">
       <h2>Draw your next plan.</h2>
-      <p class="lead">Gantlett is in active development. Public builds for Mac and Linux are on the way.</p>
-      <div class="hero-actions">
-        <!-- TODO: point this at the real download or sign-up page once there is one. -->
-        <a class="btn btn-gold" href="#get" aria-disabled="true">Coming soon</a>
-        <a class="btn btn-ghost" href="#features">Take the tour again</a>
+      <p class="lead">Gantlett 1.0 is free and open source, for Mac and Linux.</p>
+      <div class="downloads">
+        <article class="download">
+          <h3>Mac</h3>
+          <p>macOS 27 or later, on Apple silicon. Signed, and notarised by Apple.</p>
+          <a class="btn btn-gold" href="https://github.com/brendonhumphrey/gantlett/releases/download/v1.0/Gantlett-1.0-mac.dmg">Download for Mac</a>
+          <p class="how">Open the disk image and drag Gantlett to Applications.</p>
+        </article>
+        <article class="download">
+          <h3>Linux</h3>
+          <p>Ubuntu 24.04, or any desktop at least as recent. One file, nothing to install.</p>
+          <a class="btn btn-gold" href="https://github.com/brendonhumphrey/gantlett/releases/download/v1.0/Gantlett-1.0-x86_64.AppImage">Download for Linux</a>
+          <p class="how">Make the file executable, then open it. On ARM, get <a href="https://github.com/brendonhumphrey/gantlett/releases/download/v1.0/Gantlett-1.0-aarch64.AppImage">this one</a>.</p>
+        </article>
       </div>
+      <p class="more"><a href="https://github.com/brendonhumphrey/gantlett/releases">Release notes and checksums</a> · <a href="https://github.com/brendonhumphrey/gantlett">Source code</a></p>
     </div>
   </section>
 
@@ -388,11 +403,13 @@
       <a href="#assistant">Assistant</a>
       <a href="#formats">Formats</a>
       <a href="#platforms">Platforms</a>
+      <a href="https://github.com/brendonhumphrey/gantlett">Source code</a>
+      <a href="https://github.com/brendonhumphrey/gantlett/blob/main/docs/PRIVACY.md">Privacy</a>
     </nav>
     <div class="footnotes" id="legal">
       <p>© 2026 Brendon Humphrey. Gantlett is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>. It is provided “as is, where is”, with all faults, and without warranties or conditions of any kind.</p>
       <p>A very large part of Gantlett was generated by AI: Anthropic’s Claude models, working under the direction of Brendon Humphrey. That doesn't imply that Anthropic endorses, supports, or is responsible for Gantlett.</p>
-      <p>Mac, iPad, Keynote, Siri, Spotlight, and Apple Intelligence are trademarks of Apple Inc. Microsoft, Excel, and PowerPoint are trademarks of the Microsoft group of companies. GitLab is a trademark of GitLab Inc. Linux is a trademark of Linus Torvalds. Claude is a trademark of Anthropic. Charts shown are illustrations.</p>
+      <p>Mac, iPad, Keynote, Siri, Spotlight, and Apple Intelligence are trademarks of Apple Inc. Microsoft, Excel, and PowerPoint are trademarks of the Microsoft group of companies. GitLab is a trademark of GitLab Inc. Linux is a trademark of Linus Torvalds. Claude is a trademark of Anthropic. Charts shown are examples.</p>
     </div>
   </div>
 </footer>

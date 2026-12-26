@@ -6,21 +6,25 @@ A static, single-page marketing site. No build step and no dependencies: open `i
 
 ## Layout
 
-- `index.html`: the page. Sections are Hero, Spectrum (cartoon to critical path), Features, Structure (swimlanes, deadlines, repeats, baselines), Resources and levelling, Themes, Assistant, In the box, Formats and MCP, Platforms, the call to action, and the footnotes. The footnotes carry the licence, the AI credit, and the disclaimer in the About box's words (`gantlett/AboutBox.swift`): change them together.
+- `index.html`: the page. Sections are Hero, Spectrum (cartoon to critical path), Features, Structure (swimlanes, deadlines, repeats, baselines), Resources and levelling, Themes, Assistant, In the box, Formats and MCP, Platforms, the downloads, and the footnotes. The footnotes carry the licence, the AI credit, and the disclaimer in the About box's words (`gantlett/AboutBox.swift`): change them together.
 - `assets/css/site.css`: all styling. Colours are the brand's (`gantlett/Branding.swift`). It follows the system's dark mode, and a `data-theme="light|dark"` attribute on `<html>` overrides that.
 - `assets/img/icon.svg`, `mark.svg`: the app icon and the bare mark, assembled from `gantlett/AppIcon.icon`'s layers. Change them when the icon changes.
+- `assets/img/app-mac.png`: the screenshot at the top of the page and of the repository's README. `social.jpg` is the same picture cropped to 1200 × 630 for link previews. Replace both together.
 - `assets/img/*.svg` (the rest): chart illustrations **generated** by `tools/draw_illustrations.py`. Don't edit them by hand.
 
 ## Illustrations
 
     python3 website/tools/draw_illustrations.py
 
-This redraws the hero window, the five theme thumbnails, the spectrum pair, the swimlanes, and the levelling before and after pair. It uses the app's own theme values, milestone and summary geometry, label-contrast rule, and utilisation counting, all copied from `gantlett/Themes.swift`, so keep it in step when those change.
+This redraws the drawn window (`hero-app.svg`, which the screenshot has replaced on the page), the five theme thumbnails, the spectrum pair, the swimlanes, and the levelling before and after pair. It uses the app's own theme values, milestone and summary geometry, label-contrast rule, and utilisation counting, all copied from `gantlett/Themes.swift`, so keep it in step when those change.
+
+## Publishing
+
+`.github/workflows/website.yml` publishes this folder to GitHub Pages when it changes on `main`. Pages has to be turned on once, in the repository's Settings ▸ Pages, with GitHub Actions as its source.
+
+The download links name a version, here and in the repository's README. Change them when a release is published, not before, or they lead nowhere.
 
 ## Still to do
 
-- **Download or sign-up destination.** The "Get Gantlett" buttons point at the closing section, whose button reads "Coming soon" (there's a `TODO` in `index.html`).
-- **Real screenshots.** The illustrations are drawn to match the app. Real captures of the Mac, iPad, and Linux windows would add credibility, especially in the Platforms section.
+- **More screenshots.** The Mac window is a real capture. A Linux one, and later an iPad one, would suit the Platforms section.
 - **Further pages.** For example a feature tour, the MCP server's setup instructions, a privacy page (the assistant sends charts to Claude or Apple Intelligence), and release notes.
-- **Social preview image.** An `og:image` PNG for link previews.
-- **Hosting.** Nothing here assumes a host. Any static host (GitHub Pages, Netlify, Cloudflare Pages) can serve the folder as it is.
