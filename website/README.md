@@ -26,5 +26,5 @@ The download links name a version, here and in the repository's README. Change t
 
 ## Still to do
 
-- **More screenshots.** The Mac window is a real capture. A Linux one, and later an iPad one, would suit the Platforms section.
+- **More screenshots.** The Mac window is a real capture. Windows and Linux ones, and later an iPad one, would suit the Platforms section.
 - **Further pages.** For example a feature tour, the MCP server's setup instructions, a privacy page (the assistant sends charts to Claude or Apple Intelligence), and release notes.

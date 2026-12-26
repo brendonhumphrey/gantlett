@@ -111,10 +111,28 @@ jobs:
       - name: Package, unsigned
         run: packaging/build-mac.sh
 
+  # Whether there's a certificate to sign with, asked on a machine that's easy to come by. GitHub
+  # can take a long time to find a Mac, and without a certificate there's nothing for one to do.
+  signing:
+    name: Look for a certificate
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions: {}
+    outputs:
+      certificate: ${{ steps.look.outputs.certificate }}
+    steps:
+      - id: look
+        env:
+          CERTIFICATE: ${{ secrets.MAC_CERTIFICATE != '' }}
+        run: |
+          echo "certificate=$CERTIFICATE" >> "$GITHUB_OUTPUT"
+          [ "$CERTIFICATE" = true ] || echo "::warning::No signing certificate, so the release has no Mac download."
+
   mac-release:
     name: Mac, signed
-    if: github.event_name == 'push' && github.ref_type == 'tag'
-    needs: mac
+    needs: [mac, signing]
+    if: needs.signing.outputs.certificate == 'true'
     runs-on: xcode-27
     environment: release
     timeout-minutes: 90
@@ -130,10 +148,6 @@ jobs:
           NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
           NOTARY_ISSUER: ${{ secrets.NOTARY_ISSUER }}
         run: |
-          if [ -z "$MAC_CERTIFICATE" ]; then
-            echo "::warning::No signing certificate, so the release has no Mac download."
-            exit 0
-          fi
           [ -n "$NOTARY_KEY_TEXT" ] || { echo "::error::There's a certificate but no NOTARY_KEY."; exit 1; }
           umask 077
           keychain=$RUNNER_TEMP/signing.keychain-db password=$(uuidgen)
@@ -152,11 +166,17 @@ jobs:
           name: mac
           path: .build/mac/Gantlett-*.dmg*
           include-hidden-files: true   # .build is one
-          if-no-files-found: ignore
+          if-no-files-found: error
 
   release:
     name: Draft the release
-    needs: [linux, windows, mac-release]
+    needs: [linux, windows, mac, signing, mac-release]
+    # Every platform has to pass, but the signed Mac may be skipped, for want of a certificate.
+    if: >-
+      !cancelled() && github.event_name == 'push' && github.ref_type == 'tag'
+      && needs.linux.result == 'success' && needs.windows.result == 'success' && needs.mac.result == 'success'
+      && needs.signing.result == 'success'
+      && (needs.mac-release.result == 'success' || (needs.mac-release.result == 'skipped' && needs.signing.outputs.certificate == 'false'))
     runs-on: ubuntu-24.04
     permissions:
       contents: write

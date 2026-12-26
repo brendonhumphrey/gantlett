@@ -7,7 +7,7 @@
   <meta name="description" content="Gantlett is a Gantt chart you draw rather than fill in. Sketch a plan in minutes, grow it into a linked, resourced, levelled schedule, and paste it into Keynote looking like it belongs there.">
   <meta name="theme-color" content="#171F5C">
   <meta property="og:title" content="Gantlett: Plans, drawn.">
-  <meta property="og:description" content="A Gantt chart you draw rather than fill in. Free and open source, for Mac and Linux.">
+  <meta property="og:description" content="A Gantt chart you draw rather than fill in. Free and open source, for Mac, Windows, and Linux.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://brendonhumphrey.github.io/gantlett/">
   <meta property="og:image" content="https://brendonhumphrey.github.io/gantlett/assets/img/social.jpg">
@@ -45,7 +45,7 @@
         <a class="btn btn-gold" href="#get">Get Gantlett</a>
         <a class="btn btn-ghost" href="#features">See how it works</a>
       </div>
-      <p class="hero-platforms">Free and open source · For Mac and Linux</p>
+      <p class="hero-platforms">Free and open source · For Mac, Windows, and Linux</p>
     </div>
     <div class="hero-shot">
       <img src="assets/img/app-mac.png" width="2400" height="1429"
@@ -342,7 +342,7 @@
       <div class="section-head center">
         <p class="eyebrow">Platforms</p>
         <h2>Native on every desk.</h2>
-        <p class="lead">Each platform gets an app built with its own toolkit, rather than a web page in a frame. Every one opens the same files.</p>
+        <p class="lead">Real apps, not web pages in a frame, and they all open the same files.</p>
       </div>
       <div class="platforms">
         <article class="platform">
@@ -352,16 +352,22 @@
           <p>Built in SwiftUI. Every feature, the full assistant including Claude Code and Apple Intelligence, the MCP server, and actions for Shortcuts, Siri, and Spotlight.</p>
         </article>
         <article class="platform">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M11 18.5h2"/></svg>
-          <h3>iPad</h3>
-          <span class="state partial">In progress · not in this release</span>
-          <p>Opens any chart from the Files app and draws it exactly as the Mac does, with Apple Intelligence built in. Editing designed for touch is next.</p>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 8.5h18"/><path d="M15 6.25h.01M18 6.25h.01" stroke-linecap="round"/></svg>
+          <h3>Windows</h3>
+          <span class="state ready">New · nearly every Mac feature</span>
+          <p>The same Qt 6 app as Linux's, with an installer that opens your charts from Explorer and your keys kept in Credential Manager.</p>
         </article>
         <article class="platform">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/><path d="M7 9l2.5 2L7 13M11 13h4" stroke-linecap="round"/></svg>
           <h3>Linux</h3>
           <span class="state ready">Nearly every Mac feature</span>
           <p>A native Qt 6 app with the same editing, scheduling, themes, and Claude assistant, sharing the Mac's test cases so both produce the same plan.</p>
+        </article>
+        <article class="platform">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M11 18.5h2"/></svg>
+          <h3>iPad</h3>
+          <span class="state partial">In progress · not in this release</span>
+          <p>Opens any chart from the Files app and draws it exactly as the Mac does, with Apple Intelligence built in. Editing designed for touch is next.</p>
         </article>
       </div>
     </div>
@@ -372,19 +378,25 @@
     <div class="wrap">
       <img src="assets/img/icon.svg" alt="">
       <h2>Draw your next plan.</h2>
-      <p class="lead">Gantlett 1.0 is free and open source, for Mac and Linux.</p>
+      <p class="lead">Gantlett 1.1 is free and open source, for Mac, Windows, and Linux.</p>
       <div class="downloads">
         <article class="download">
           <h3>Mac</h3>
           <p>macOS 27 or later, on Apple silicon. Signed, and notarised by Apple.</p>
-          <a class="btn btn-gold" href="https://github.com/brendonhumphrey/gantlett/releases/download/v1.0/Gantlett-1.0-mac.dmg">Download for Mac</a>
+          <a class="btn btn-gold" href="https://github.com/brendonhumphrey/gantlett/releases/download/v1.1/Gantlett-1.1-mac.dmg">Download for Mac</a>
           <p class="how">Open the disk image and drag Gantlett to Applications.</p>
+        </article>
+        <article class="download">
+          <h3>Windows</h3>
+          <p>Windows 10 (1809 or later) or Windows 11, 64-bit. Installs just for you, or for everyone.</p>
+          <a class="btn btn-gold" href="https://github.com/brendonhumphrey/gantlett/releases/download/v1.1/Gantlett-1.1-windows-x64.exe">Download for Windows</a>
+          <p class="how">It isn't signed, so Windows may say it protected your PC. Choose More info, then Run anyway.</p>
         </article>
         <article class="download">
           <h3>Linux</h3>
           <p>Ubuntu 24.04, or any desktop at least as recent. One file, nothing to install.</p>
-          <a class="btn btn-gold" href="https://github.com/brendonhumphrey/gantlett/releases/download/v1.0/Gantlett-1.0-x86_64.AppImage">Download for Linux</a>
-          <p class="how">Make the file executable, then open it. On ARM, get <a href="https://github.com/brendonhumphrey/gantlett/releases/download/v1.0/Gantlett-1.0-aarch64.AppImage">this one</a>.</p>
+          <a class="btn btn-gold" href="https://github.com/brendonhumphrey/gantlett/releases/download/v1.1/Gantlett-1.1-x86_64.AppImage">Download for Linux</a>
+          <p class="how">Make the file executable, then open it. On ARM, get <a href="https://github.com/brendonhumphrey/gantlett/releases/download/v1.1/Gantlett-1.1-aarch64.AppImage">this one</a>.</p>
         </article>
       </div>
       <p class="more"><a href="https://github.com/brendonhumphrey/gantlett/releases">Release notes and checksums</a> · <a href="https://github.com/brendonhumphrey/gantlett">Source code</a></p>
@@ -409,7 +421,7 @@
     <div class="footnotes" id="legal">
       <p>© 2026 Brendon Humphrey. Gantlett is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>. It is provided “as is, where is”, with all faults, and without warranties or conditions of any kind.</p>
       <p>A very large part of Gantlett was generated by AI: Anthropic’s Claude models, working under the direction of Brendon Humphrey. That doesn't imply that Anthropic endorses, supports, or is responsible for Gantlett.</p>
-      <p>Mac, iPad, Keynote, Siri, Spotlight, and Apple Intelligence are trademarks of Apple Inc. Microsoft, Excel, and PowerPoint are trademarks of the Microsoft group of companies. GitLab is a trademark of GitLab Inc. Linux is a trademark of Linus Torvalds. Claude is a trademark of Anthropic. Charts shown are examples.</p>
+      <p>Mac, iPad, Keynote, Siri, Spotlight, and Apple Intelligence are trademarks of Apple Inc. Microsoft, Windows, Excel, and PowerPoint are trademarks of the Microsoft group of companies. GitLab is a trademark of GitLab Inc. Linux is a trademark of Linus Torvalds. Claude is a trademark of Anthropic. Charts shown are examples.</p>
     </div>
   </div>
 </footer>

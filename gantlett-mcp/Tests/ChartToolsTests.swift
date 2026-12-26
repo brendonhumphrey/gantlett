@@ -152,18 +152,28 @@ private let isolatedThemes: Void = {
         let xml = ChartTools.call("export_chart", arguments: ["path": sampleURL.path, "format": "MSPDI"])
         #expect(xml.text.contains("<Project"))
         #expect(ChartTools.call("export_chart", arguments: ["path": sampleURL.path, "format": "pdf"]).isError)
-        // A picture, as the app's Copy Chart draws it.
-        let svg = ChartTools.call("export_chart", arguments: ["path": sampleURL.path, "format": "svg"])
-        #expect(!svg.isError)
-        let sample = try ChartFileFormat.decode(Data(contentsOf: sampleURL))
-        #expect(svg.text == ChartPicture.svgDocument(for: sample.activeChart).markup)
 
+        // The today line is drawn at this moment, time of day included, so two
+        // drawings of a plan under way can differ. This one is long finished.
         let scratch = try Scratch()
+        var past = try ChartFileFormat.decode(Data(contentsOf: sampleURL))
+        let length = past.activeChart.projectDurationDays
+        past.activeChart.projectStart = try #require(Calendar.current.date(from: DateComponents(year: 2001, month: 1, day: 1)))
+        past.activeChart.projectEnd = past.activeChart.date(forDay: length)
+        let pastPath = scratch.path("past.gantt")
+        try ChartFileFormat.encode(past).write(to: URL(fileURLWithPath: pastPath))
+        past = try ChartFileFormat.decode(Data(contentsOf: URL(fileURLWithPath: pastPath)))
+        // A picture, as the app's Copy Chart draws it.
+        let svg = ChartTools.call("export_chart", arguments: ["path": pastPath, "format": "svg"])
+        #expect(!svg.isError)
+        #expect(!svg.text.contains("stroke-dasharray=\"2,3\""), "there's a today line")
+        #expect(svg.text == ChartPicture.svgDocument(for: past.activeChart).markup)
+
         // A slide isn't text, so it has to have somewhere to go.
         #expect(ChartTools.call("export_chart", arguments: ["path": sampleURL.path, "format": "pptx"]).text.contains("output_path"))
         let slide = scratch.path("plan.pptx")
-        #expect(!ChartTools.call("export_chart", arguments: ["path": sampleURL.path, "format": "pptx", "output_path": slide]).isError)
-        #expect(try Data(contentsOf: URL(fileURLWithPath: slide)) == PPTXChartRenderer.package(for: sample.activeChart).data)
+        #expect(!ChartTools.call("export_chart", arguments: ["path": pastPath, "format": "pptx", "output_path": slide]).isError)
+        #expect(try Data(contentsOf: URL(fileURLWithPath: slide)) == PPTXChartRenderer.package(for: past.activeChart).data)
         let out = scratch.path("plan.csv")
         #expect(!ChartTools.call("export_chart", arguments: ["path": sampleURL.path, "format": "csv", "output_path": out]).isError)
         #expect(FileManager.default.fileExists(atPath: out))
