@@ -15,6 +15,8 @@ Gantlett is a visually oriented task planner that uses a Gantt chart as the plac
 
 The [releases page](https://github.com/brendonhumphrey/gantlett/releases) has checksums and earlier versions.
 
+What's planned is in the [roadmap](ROADMAP.md), where you can say what you'd like next.
+
 ## What's here
 
 | Folder | What it is |
