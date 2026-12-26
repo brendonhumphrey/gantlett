@@ -1,7 +1,7 @@
 <p align="center"><img src="website/assets/img/icon.svg" width="96" alt=""></p>
 <h1 align="center">Gantlett</h1>
 <p align="center">Plans, drawn. A Gantt chart you draw rather than fill in, for Mac, Windows, and Linux.</p>
-<p align="center"><img src="website/assets/img/app-mac.png" alt="Gantlett on the Mac: a website relaunch plan in four coloured phases, with linked tasks, the people on them, a risk marker, a callout, and a launch milestone with its deadline."></p>
+<p align="center"><img src="website/assets/img/demo.gif" alt="A plan being drawn in Gantlett on the Mac: three tasks and a launch milestone are added, named, and linked by dragging. Stretching one task moves the ones after it, and then two are coloured."></p>
 
 Gantlett is a visually oriented task planner that uses a Gantt chart as the place you both draw and edit a plan. A chart can be anything from a "cartoon style" picture for a slide to a formal schedule of linked tasks, resources, and baselines.
 
