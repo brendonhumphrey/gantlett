@@ -11,6 +11,3 @@ xcuserdata/
 
 # The Linux port's build
 /linux_qt/build*/
-
-# The Mac download
-/build-mac/

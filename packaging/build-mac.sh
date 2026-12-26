@@ -8,11 +8,12 @@
 #   NOTARY_PROFILE                               a profile kept by `notarytool store-credentials`
 #   NOTARY_KEY, NOTARY_KEY_ID, NOTARY_ISSUER     an App Store Connect API key's file and its IDs
 #
-# Needs macOS 27 and Xcode 27. Everything lands in build-mac/.
+# Needs macOS 27 and Xcode 27. Everything lands in .build/mac, since the MCP server's
+# build takes anything in a folder that isn't hidden for its own.
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-WORK=${GANTLETT_MAC_WORK:-$ROOT/build-mac}
+WORK=${GANTLETT_MAC_WORK:-$ROOT/.build/mac}
 IDENTITY=${SIGN_IDENTITY:--}
 
 say() { printf '\n== %s\n' "$*"; }
@@ -114,5 +115,6 @@ if [ ${#notary[@]} -gt 0 ]; then
     xcrun stapler staple "$OUT"
     spctl --assess --type open --context context:primary-signature "$OUT" || die "macOS wouldn't open it"
 fi
+echo "$OUT"
 (cd "$WORK" && shasum -a 256 "$(basename "$OUT")" | tee "$(basename "$OUT").sha256")
 if [ ${#notary[@]} -eq 0 ]; then echo "Not notarised, so it's for trying out, not for giving out."; fi

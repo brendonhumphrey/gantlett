@@ -60,8 +60,9 @@ jobs:
           -resultBundlePath "$RUNNER_TEMP/tests.xcresult" CODE_SIGN_IDENTITY=- -only-testing:gantlettTests
           '-skip-testing:gantlettTests/PicturePlanTests/visionReadsAPrintedTable()'
           '-skip-testing:gantlettTests/PicturePlanTests/visionReadsAPictureOfAPlan()'
-      # These read a picture with the Mac's own text recognition, and fail on GitHub's Macs, which
-      # are virtual. They pass on a real one, so they're run here to see, without stopping the build.
+      # These read a picture with the Mac's own text recognition, which gives an
+      # "unknown error" on GitHub's Macs, being virtual. They pass on a real one, so they're run
+      # here to see, without stopping the build.
       - name: Test reading pictures
         id: pictures
         continue-on-error: true
@@ -121,7 +122,8 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mac
-          path: build-mac/Gantlett-*.dmg*
+          path: .build/mac/Gantlett-*.dmg*
+          include-hidden-files: true   # .build is one
           if-no-files-found: ignore
 
   release:
