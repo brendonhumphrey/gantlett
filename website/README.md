@@ -9,7 +9,8 @@ A static, single-page marketing site. No build step and no dependencies: open `i
 - `index.html`: the page. Sections are Hero, Spectrum (cartoon to critical path), Features, Structure (swimlanes, deadlines, repeats, baselines), Resources and levelling, Themes, Assistant, In the box, Formats and MCP, Platforms, the downloads, and the footnotes. The footnotes carry the licence, the AI credit, and the disclaimer in the About box's words (`gantlett/AboutBox.swift`): change them together.
 - `assets/css/site.css`: all styling. Colours are the brand's (`gantlett/Branding.swift`). It follows the system's dark mode, and a `data-theme="light|dark"` attribute on `<html>` overrides that.
 - `assets/img/icon.svg`, `mark.svg`: the app icon and the bare mark, assembled from `gantlett/AppIcon.icon`'s layers. Change them when the icon changes.
-- `assets/img/app-mac.png`: the screenshot at the top of the page and of the repository's README. `social.jpg` is the same picture cropped to 1200 × 630 for link previews. Replace both together.
+- `assets/img/app-mac.png`: the screenshot at the top of the page and of the repository's README. Replace it when the app's look changes.
+- `assets/img/social.jpg`: the link preview picture (1280 × 640, the size GitHub asks for), **drawn** from `tools/social.html` by `swift website/tools/draw_social.swift`, on a Mac. GitHub keeps its own copy for links to the repository, so upload a new one there too, in Settings ▸ General ▸ Social preview.
 - `assets/img/*.svg` (the rest): chart illustrations **generated** by `tools/draw_illustrations.py`. Don't edit them by hand.
 
 ## Illustrations
