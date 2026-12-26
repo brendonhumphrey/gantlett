@@ -5,7 +5,10 @@
 {{mac}}<h2>Gantlett</h2>
 <table>
   <tr><td>Settings…</td><td>{{key:cmd+,}}</td><td>Choose who answers the assistant. See <a href="assistant.html">The assistant</a>.</td></tr>
-</table>{{/mac}}
+</table>{{/mac}}{{oldmac}}<h2>Gantlett</h2>
+<table>
+  <tr><td>Settings…</td><td>{{key:cmd+,}}</td><td>Choose who answers the assistant. See <a href="assistant.html">The assistant</a>.</td></tr>
+</table>{{/oldmac}}
 
 <h2>File</h2>
 <table>
@@ -32,12 +35,12 @@
   <tr><td>Review Changes for GitLab…</td><td></td><td>Choose which of your changes to send to its issues.</td></tr>
 {{linux}}  <tr><td>Print…</td><td>{{key:cmd+P}}</td><td>Print the chart, or the selection.</td></tr>
   <tr><td>Close</td><td>{{key:cmd+W}}</td><td></td></tr>
-  <tr><td>Quit</td><td>{{key:cmd+Q}}</td><td></td></tr>{{/linux}}
+{{other}}  <tr><td>Quit</td><td>{{key:cmd+Q}}</td><td></td></tr>{{/other}}{{/linux}}
 </table>
 
 <h2>Edit</h2>
 <table>
-  <tr><td>Undo, Redo</td><td>{{key:cmd+Z}}, {{mac}}{{key:cmd+shift+Z}}{{/mac}}{{linux}}{{key:cmd+Y}}{{/linux}}</td><td>Each names what it will undo or redo.</td></tr>
+  <tr><td>Undo, Redo</td><td>{{key:cmd+Z}}, {{mac}}{{key:cmd+shift+Z}}{{/mac}}{{linux}}{{other}}{{key:cmd+Y}}{{/other}}{{oldmac}}{{key:cmd+shift+Z}}{{/oldmac}}{{/linux}}</td><td>Each names what it will undo or redo.</td></tr>
   <tr><td>Cut, Copy, Paste</td><td>{{key:cmd+X}}, {{key:cmd+C}}, {{key:cmd+V}}</td><td>Objects, within a chart or between tabs and documents.</td></tr>
   <tr><td>Copy Chart</td><td>{{key:cmd+shift+C}}</td><td>Copy the whole chart as a picture, for a slide or document.</td></tr>
   <tr><td>Copy Style, Paste Style</td><td>{{key:cmd+alt+C}}, {{key:cmd+alt+V}}</td><td>Copy one object's look onto others.</td></tr>
@@ -52,7 +55,7 @@
   <tr><td>Add Baseline</td><td></td><td>Record the plan as a further baseline, keeping the others.</td></tr>
   <tr><td>Compare With</td><td></td><td>Choose which baseline the chart is compared with.</td></tr>
   <tr><td>Clear Baseline</td><td></td><td>Forget the baseline being compared.</td></tr>
-{{linux}}  <tr><td>Preferences…</td><td>{{key:cmd+,}}</td><td>Choose who answers the assistant.</td></tr>{{/linux}}
+{{linux}}{{other}}  <tr><td>Preferences…</td><td>{{key:cmd+,}}</td><td>Choose who answers the assistant.</td></tr>{{/other}}{{/linux}}
 </table>
 
 <h2>Insert</h2>
@@ -94,5 +97,5 @@
 {{mac}}<p>Items that show something read Hide instead of Show while it's showing (and Show Weekends while weekends are hidden).</p>{{/mac}}{{linux}}<p>Items that show something are ticked while it's showing. The assistant is opened and closed from its own heading.</p>{{/linux}}
 
 <h2>Help</h2>
-<p>Gantlett Help{{linux}} ({{key:F1}}){{/linux}} opens this help{{mac}}; the Help menu's search field finds pages in it and commands in the menus{{/mac}}.</p>
-<p>About Gantlett{{mac}}, in the Gantlett menu,{{/mac}} gives the version, the licence, the credit for the AI that wrote most of Gantlett, and the disclaimer of warranty.</p>
+<p>Gantlett Help{{linux}} ({{other}}{{key:F1}}{{/other}}{{oldmac}}{{key:cmd+?}}{{/oldmac}}){{/linux}} opens this help{{mac}}; the Help menu's search field finds pages in it and commands in the menus{{/mac}}.</p>
+<p>About Gantlett{{mac}}, in the Gantlett menu,{{/mac}}{{oldmac}}, in the Gantlett menu,{{/oldmac}} gives the version, the licence, the credit for the AI that wrote most of Gantlett, and the disclaimer of warranty.</p>

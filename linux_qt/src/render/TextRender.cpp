@@ -17,6 +17,12 @@ namespace TextRender {
 
 QString defaultFamily()
 {
+#ifdef Q_OS_MACOS
+    // gantlett-mcp and the tests run without the desktop, where Qt doesn't know its font, and
+    // have to measure text as the app does.
+    if (QGuiApplication::platformName() == QLatin1String("offscreen"))
+        return QStringLiteral(".AppleSystemUIFont");
+#endif
     return QFontDatabase::systemFont(QFontDatabase::GeneralFont).family();
 }
 

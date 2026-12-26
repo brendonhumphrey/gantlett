@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The inspector</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<h1>The inspector</h1>
+
+<p>The inspector shows the details of what's selected, divided into tabs. The tab you chose last is kept as you select other things, when they have it. Each change you make in it is one step to undo. With several objects selected, what you change applies to all of them.</p>
+
+<table>
+  <tr><th>Selected</th><th>Tabs</th></tr>
+  <tr><td>Task, milestone, or summary</td><td>Schedule, Text, Style</td></tr>
+  <tr><td>Text, separator, time bar, callout, text box, box, or arrow</td><td>Text, Style, Arrange</td></tr>
+  <tr><td>Several objects</td><td>Style, Arrange</td></tr>
+  <tr><td>Nothing (empty space clicked)</td><td>Chart, Style</td></tr>
+  <tr><td>A link, a resource, a marker, or a swimlane</td><td>One page of its own</td></tr>
+</table>
+
+<h2>Schedule</h2>
+<ul>
+  <li><strong>Timing</strong>: start, duration, and finish (a summary's are read-only), and <strong>Slack</strong>. See <a href="scheduling.html">Durations, working days, and progress</a>.</li>
+  <li><strong>Repeat</strong> (tasks and milestones): how often it happens, and until when. See <a href="scheduling.html">Durations, working days, and progress</a>.</li>
+  <li><strong>Deadline</strong>: the day it must finish by, and whether it does. See <a href="critical-path-and-baseline.html">Critical path, slack, and baselines</a>.</li>
+  <li><strong>Baseline</strong>: the planned dates and the variance, and Set or Update Baseline.</li>
+  <li><strong>Markers</strong>: every marker, with a switch or level and a note saying why.</li>
+  <li><strong>Resources</strong> (tasks): who's on it, each with a remove button, and a way to add more.</li>
+  <li><strong>Effort</strong> (tasks): <strong>Duration from hours of work</strong>, and the hours.</li>
+  <li><strong>Progress</strong>: percent complete (a summary's is worked out for it).</li>
+  <li><strong>Placement</strong>: its row, its parent phase, and whether it shows on the timeline.</li>
+  <li><strong>Lock</strong>: Locked.</li>
+</ul>
+
+<h2>Text</h2>
+<ul>
+  <li>The name (or, for a callout or text box, its text), and for a schedule item where its label goes.</li>
+  <li><strong>Font</strong>: family, typeface, size, bold, italic, underline, strikethrough, and colour.</li>
+  <li><strong>Alignment</strong>, and for a callout or text box, vertical alignment and line spacing.</li>
+  <li><strong>Notes</strong>: anything longer you want to keep with the object.</li>
+</ul>
+<p>A box has only a name and notes here, since it has no label.</p>
+
+<h2>Style</h2>
+<ul>
+  <li><strong>Shape Styles</strong>: the theme's colours, saying whether the object follows the theme or has its own colour; then the colour well for any other colour.</li>
+  <li><strong>Opacity</strong>.</li>
+  <li><strong>Size</strong> (schedule items): how much of its row it fills.</li>
+  <li>For an arrow, its line <strong>Weight</strong>. For a box, its <strong>Fill</strong>, <strong>Outline</strong> weight, and <strong>Gradient</strong>.</li>
+</ul>
+
+<h2>Arrange</h2>
+<ul>
+  <li><strong>Position</strong>: its start date and row.</li>
+  <li><strong>Size</strong>: width and height, or a box's days and rows.</li>
+  <li><strong>Rotate</strong> (text and arrows).</li>
+  <li><strong>Lock</strong>: Locked.</li>
+</ul>
+<p>With several objects selected, Arrange aligns their edges or centres, distributes three or more evenly, makes them the same width or height, and groups them into a phase.</p>
+
+<h2>A link</h2>
+<p>Where it runs from and to, its <strong>Type</strong>, and its <strong>Lag</strong>: the working days between the two items, which you can set to close or open the gap. See <a href="linking.html">Link tasks, and close or open gaps</a>.</p>
+
+<h2>A resource</h2>
+<p>Its name, <strong>Availability</strong>, <strong>Work Calendar</strong> (hours a day and working days), <strong>Leave</strong>, badge colour, and notes. See <a href="resources.html">People, teams, and their time</a>.</p>
+
+<h2>A marker</h2>
+<p>Its name, kind (Flag or Level) and levels, glyph and colour, and what it means. See <a href="markers.html">Markers</a>.</p>
+
+<h2>The chart</h2>
+<p>Click empty space to see the chart's own settings.</p>
+<ul>
+  <li><strong>Chart</strong> tab: the plan's <strong>Summary</strong>; <strong>Design</strong> (Check Design); <strong>Holidays</strong>; the <strong>Project</strong>'s start and end; the <strong>Page</strong> (title block, slide frame, label column, default label position, and label details); the <strong>Time Scale</strong>; and switches and summaries for the <strong>Timeline</strong>, <strong>Resource Graph</strong>, <strong>Baseline</strong>, and <strong>Critical Path</strong>. A View group sets the zoom and row height.</li>
+  <li><strong>Style</strong> tab: the theme gallery and saved themes, <strong>Colour By</strong>, and every part of the theme: palette, object colours, text, bars, links, and page. See <a href="themes.html">Themes, colours, and styles</a>.</li>
+</ul>
+
+<h2>A swimlane</h2>
+<p>Its name and colour, how many rows it has, Move Up and Move Down, and Delete. See <a href="arranging.html">Select, move, resize, and arrange</a>.</p>
+<p class="pager"><a href="index.html">Contents</a> · <a href="shortcuts.html">‹ Keyboard shortcuts and gestures</a> · <a href="toolbar.html">The toolbar ›</a></p>
+</body>
+</html>

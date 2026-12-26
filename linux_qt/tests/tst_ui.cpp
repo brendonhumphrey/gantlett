@@ -41,6 +41,11 @@
 #include "ui/ChatPane.h"
 #include "ui/Navigator.h"
 #include "ui/PreferencesDialog.h"
+#include "doc/FileWatcher.h"
+#include "model/Platform.h"
+#include "ui/FileOpener.h"
+#include <QFileOpenEvent>
+#include <QSignalSpy>
 #include "ui/MarkerPalette.h"
 #include "ui/Palette.h"
 #include "ui/ResourcePalette.h"
@@ -242,8 +247,9 @@ private slots:
         }
         // The port's pages name its own keys.
         HelpWindow::show(QStringLiteral("shortcuts"));
-        QVERIFY(browser->toPlainText().contains(QStringLiteral("Ctrl+Alt+G")));
-        QVERIFY(!browser->toPlainText().contains(QStringLiteral("⌘")));
+        QCOMPARE(browser->toPlainText().contains(QStringLiteral("⌥⌘G")), Platform::kIsMac);
+        QCOMPARE(browser->toPlainText().contains(QStringLiteral("Ctrl+Alt+G")), !Platform::kIsMac);
+        QCOMPARE(browser->toPlainText().contains(QStringLiteral("⌘")), Platform::kIsMac);
         help->close();
     }
 
@@ -1324,9 +1330,21 @@ private slots:
 
     // What a copy offers other applications: LibreOffice's own drawing format wrapping the
     // SVG (the one Impress will paste from outside), the SVG itself, and a bitmap of bounded
-    // size, but no PDF, which Impress would take first and then insert at zero size.
+    // size, but no PDF, which Impress would take first and then insert at zero size. On a Mac
+    // it's the PDF that everything pastes, LibreOffice included, so that comes first there.
     void clipboardOffersWhatLibreOfficeCanPaste()
     {
+#ifdef Q_OS_MACOS
+        auto sample = FileFormat::load(QStringLiteral(GANTLETT_SAMPLES_DIR "/Autonomous Vehicle Retrofit.gantt"));
+        QVERIFY(sample.project);
+        std::unique_ptr<QMimeData> copied(ClipboardExport::chartMimeData(sample.project->activeChart()));
+        QCOMPARE(copied->formats().first(), QStringLiteral("application/pdf"));
+        QVERIFY(copied->data(QStringLiteral("application/pdf")).startsWith("%PDF-"));
+        QVERIFY(copied->data(QStringLiteral("image/svg+xml")).startsWith("<?xml"));
+        QVERIFY(copied->hasImage());
+        QVERIFY(!copied->hasFormat(QString::fromLatin1(ClipboardExport::kLibreOfficeDrawingMime)));
+        return;
+#endif
         auto r = FileFormat::load(QStringLiteral(GANTLETT_SAMPLES_DIR "/Autonomous Vehicle Retrofit.gantt"));
         QVERIFY(r.project);
         std::unique_ptr<QMimeData> mime(ClipboardExport::chartMimeData(r.project->activeChart()));
@@ -3631,6 +3649,240 @@ private slots:
         strip->setMaximumWidth(strip->minimumSizeHint().width());
         QTRY_VERIFY(button("filterShowOnly")->isVisible() && !button("filterResource")->isVisible());
         undo->setClean();
+    }
+
+    // An open chart follows its file: the Mac's DocumentFileTests, case for case.
+    static ChartProject filePlan(const QStringList &names)
+    {
+        ChartProject p = ChartProject::make();
+        for (int i = 0; i < names.size(); ++i)
+            addTask(p, names[i], i);
+        return p;
+    }
+    static void addTask(ChartProject &p, const QString &name, int row)
+    {
+        GanttItem it;
+        it.id = QUuid::createUuid();
+        it.kind = ItemKind::Task;
+        it.name = name;
+        it.row = row;
+        it.start = p.activeChart().projectStart;
+        it.duration = 5;
+        p.activeChart().items.append(it);
+    }
+    // As another program reads, edits, and writes it.
+    static ChartProject edited(const ChartProject &p, const QString &name)
+    {
+        ChartProject copy = *FileFormat::decode(FileFormat::encode(p), {}).project;
+        addTask(copy, name, 9);
+        return *FileFormat::decode(FileFormat::encode(copy), {}).project;
+    }
+    static QStringList names(const Document &doc)
+    {
+        QStringList out;
+        for (const GanttItem &it : doc.model().items)
+            out << it.name;
+        return out;
+    }
+
+    void aWindowsOwnSaveIsIgnored()
+    {
+        using Change = Document::ExternalChange;
+        for (const ChartProject &opened :
+             {filePlan({"Design"}), *FileFormat::load(QStringLiteral(GANTLETT_SAMPLES_DIR "/Autonomous Vehicle Retrofit.gantt")).project}) {
+            Document doc(opened);
+            QCOMPARE(doc.externalChange(opened), Change::None);
+            doc.apply("Add", [](ChartModel &m) { m.items.first().name = "Renamed"; });
+            const auto saved = *FileFormat::decode(FileFormat::encode(doc.project()), {}).project;
+            doc.markSaved();
+            QCOMPARE(doc.externalChange(saved), Change::None);
+            // Nor does an edit made since turn that save into someone else's.
+            doc.apply("Rename", [](ChartModel &m) { m.items.first().name = "Again"; });
+            QCOMPARE(doc.externalChange(saved), Change::None);
+        }
+    }
+
+    void aWindowWithNothingUnsavedReloads()
+    {
+        const ChartProject opened = filePlan({"Design"});
+        Document doc(opened);
+        const ChartProject fromServer = edited(opened, "Build");
+        QCOMPARE(doc.externalChange(fromServer), Document::ExternalChange::Reload);
+        doc.reload(fromServer);
+        QCOMPARE(names(doc), QStringList({"Design", "Build"}));
+        QVERIFY(!doc.isModified());
+        QCOMPARE(doc.externalChange(fromServer), Document::ExternalChange::None);
+        // One undoable step, after which what's here isn't what's in the file.
+        QCOMPARE(doc.undoStack()->undoText(), QStringLiteral("Reload from Disk"));
+        doc.undoStack()->undo();
+        QCOMPARE(names(doc), QStringList({"Design"}));
+        QVERIFY(doc.isModified());
+    }
+
+    void unsavedEditsAndAChangedFileConflict()
+    {
+        const ChartProject opened = filePlan({"Design"});
+        Document doc(opened);
+        doc.applyProject("Add", [](ChartProject &p) { addTask(p, "Mine", 3); });
+        const ChartProject fromServer = edited(opened, "Theirs");
+        QCOMPARE(doc.externalChange(fromServer), Document::ExternalChange::Conflict);
+        doc.keepOver(fromServer);
+        QCOMPARE(doc.externalChange(fromServer), Document::ExternalChange::None);
+        // Undone to where it was opened, it still differs from the file, so it's still unsaved.
+        doc.undoStack()->undo();
+        QVERIFY(doc.isModified());
+    }
+
+    void switchingTabsIsntAnUnsavedEdit()
+    {
+        ChartProject opened = filePlan({"Design"});
+        const QUuid first = opened.activeSheetID, second = opened.addSheet();
+        opened.activeSheetID = first;
+        Document doc(opened);
+        doc.setActiveSheet(second);
+        QCOMPARE(doc.externalChange(opened), Document::ExternalChange::None);
+        const ChartProject fromServer = edited(opened, "Build");
+        QCOMPARE(doc.externalChange(fromServer), Document::ExternalChange::Reload);
+        doc.reload(fromServer);
+        QCOMPARE(doc.project().activeSheetID, second);
+    }
+
+    void theWatcherFollowsAFileThroughSafeSaves()
+    {
+        QTemporaryDir dir;
+        const QString path = dir.filePath("Plan.gantt");
+        QCOMPARE(FileFormat::write(path, "one"), QString());
+        FileWatcher watcher;
+        watcher.setPath(path);
+        QSignalSpy changed(&watcher, &FileWatcher::changed);
+        // Each replaces the file, so a watch on the old one alone would miss the second.
+        for (const char *text : {"two, longer", "three, longer still"}) {
+            changed.clear();
+            QCOMPARE(FileFormat::write(path, text), QString());
+            QTRY_COMPARE(changed.size(), 1);
+        }
+        // Written in place.
+        changed.clear();
+        QFile file(path);
+        QVERIFY(file.open(QIODevice::Append));
+        file.write(" and more");
+        file.close();
+        QTRY_COMPARE(changed.size(), 1);
+        // Another file in the folder isn't this one.
+        changed.clear();
+        QCOMPARE(FileFormat::write(dir.filePath("Other.gantt"), "x"), QString());
+        QTest::qWait(FileWatcher::kSettleMs * 3);
+        QCOMPARE(changed.size(), 0);
+    }
+
+    // The same in a window: it reloads by itself, asks when there are edits, and never saves
+    // over a change without asking.
+    void anOpenChartFollowsItsFile()
+    {
+        QTemporaryDir dir;
+        const QString path = dir.filePath("Plan.gantt");
+        ChartProject plan = filePlan({"Design"});
+        QCOMPARE(FileFormat::save(path, plan), QString());
+        QPointer<MainWindow> w = MainWindow::open(path);
+        QVERIFY(w);
+        Document *doc = w->document();
+        plan = edited(plan, "Build");
+        QCOMPARE(FileFormat::save(path, plan), QString());
+        QTRY_COMPARE(names(*doc), QStringList({"Design", "Build"}));
+        QVERIFY(!w->isWindowModified());
+
+        int asked = 0;
+        const auto answer = [&](const QString &button) {
+            auto *timer = new QTimer(w);
+            connect(timer, &QTimer::timeout, w, [&asked, timer, button] {
+                auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+                if (!box)
+                    return;
+                timer->stop();
+                timer->deleteLater();
+                ++asked;
+                if (button.isEmpty())
+                    box->button(QMessageBox::Cancel)->click();
+                else
+                    box->findChild<QPushButton *>(button)->click();
+            });
+            timer->start(20);
+        };
+        QAction *save = nullptr;
+        for (QAction *a : w->findChildren<QAction *>())
+            if (a->text() == QStringLiteral("&Save"))
+                save = a;
+        QVERIFY(save);
+        const auto onDisk = [&] {
+            Document d(*FileFormat::load(path).project);
+            return names(d);
+        };
+
+        // Edits here and there: keeping mine replaces theirs at the next save, unasked.
+        doc->applyProject("Add", [](ChartProject &p) { addTask(p, "Mine", 5); });
+        answer("keepMine");
+        QCOMPARE(FileFormat::save(path, edited(plan, "Theirs")), QString());
+        QTRY_COMPARE(asked, 1);
+        QCOMPARE(names(*doc), QStringList({"Design", "Build", "Mine"}));
+        QCOMPARE(onDisk(), QStringList({"Design", "Build", "Theirs"}));
+        save->trigger();
+        QCOMPARE(asked, 1);
+        QCOMPARE(onDisk(), QStringList({"Design", "Build", "Mine"}));
+        QTest::qWait(FileWatcher::kSettleMs * 3); // its own save asks nothing
+        QCOMPARE(asked, 1);
+
+        // Saved before the change was noticed: asked first. Cancel leaves both alone.
+        plan = doc->project();
+        doc->applyProject("Add", [](ChartProject &p) { addTask(p, "Unsaved", 6); });
+        QCOMPARE(FileFormat::save(path, edited(plan, "Server")), QString());
+        answer({});
+        save->trigger();
+        QCOMPARE(asked, 2);
+        QCOMPARE(onDisk(), QStringList({"Design", "Build", "Mine", "Server"}));
+        QVERIFY(names(*doc).contains("Unsaved") && doc->isModified());
+        // The file's version, which an undo takes back.
+        answer("useFile");
+        save->trigger();
+        QCOMPARE(asked, 3);
+        QCOMPARE(names(*doc), QStringList({"Design", "Build", "Mine", "Server"}));
+        QVERIFY(!doc->isModified());
+        doc->undoStack()->undo();
+        QVERIFY(names(*doc).contains("Unsaved"));
+        doc->markSaved();
+        w->close();
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+        QSettings().remove(QStringLiteral("window"));
+    }
+
+    // A chart opened from a Mac's Finder arrives as an event. It takes the blank window's
+    // place, and opened again it's brought forward rather than opened twice.
+    void aChartOpenedFromFinder()
+    {
+        QTemporaryDir dir;
+        const QString path = dir.filePath("Plan.gantt");
+        QCOMPARE(FileFormat::save(path, filePlan({"Design"})), QString());
+        const auto windows = [] {
+            QList<MainWindow *> out;
+            for (QWidget *w : QApplication::topLevelWidgets())
+                if (auto *m = qobject_cast<MainWindow *>(w); m && m->isVisible())
+                    out << m;
+            return out;
+        };
+        QVERIFY(windows().isEmpty());
+        FileOpener opener;
+        qApp->installEventFilter(&opener);
+        (new MainWindow)->show();
+        QFileOpenEvent event(path);
+        QCoreApplication::sendEvent(qApp, &event);
+        QCOMPARE(windows().size(), 1);
+        MainWindow *opened = windows().first();
+        QCOMPARE(names(*opened->document()), QStringList({"Design"}));
+        QFileOpenEvent again(path);
+        QCoreApplication::sendEvent(qApp, &again);
+        QCOMPARE(windows(), QList<MainWindow *>{opened});
+        opened->close();
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+        QSettings().remove(QStringLiteral("window"));
     }
 };
 

@@ -11,7 +11,7 @@ class QMimeData;
 // Vector representations of a chart (or a selection) for the clipboard: SVG under
 // image/svg+xml, the same SVG wrapped as a LibreOffice drawing, and a PNG fallback. All are
 // painted by ChartRenderer at the current on-screen zoom. renderPdf makes a true vector PDF,
-// but it isn't offered on the clipboard (see libreOfficeDrawing).
+// which only a Mac's clipboard offers, in place of the LibreOffice drawing.
 //
 // The LibreOffice drawing is what makes pasting into Impress or Draw work on Linux. There,
 // Ctrl+V ignores image/svg+xml from another application, and takes application/pdf but inserts

@@ -9,6 +9,7 @@
 
 class CanvasView;
 class ChartTabBar;
+class FileWatcher;
 class FilterStrip;
 class FindStrip;
 class GitLabSync;
@@ -29,7 +30,8 @@ public:
     explicit MainWindow(ChartProject project = ChartProject::make(), const QString &path = {});
     ~MainWindow() override;
 
-    // Opens `path` in a new window (reusing this one if it is an untouched new chart).
+    // Opens `path` in a new window (reusing this one if it is an untouched new chart), or
+    // brings forward the window that already has it.
     static MainWindow *open(const QString &path, MainWindow *reuse = nullptr);
 
     // Shows `project` as a new, untitled chart, near `from` and in place of it when that's an
@@ -73,12 +75,19 @@ private:
     void print();
     void about();
     bool maybeSave();
+    // The file changed on disk: shows it, or asks when there are unsaved edits here too.
+    void noticeFileChange();
+    // The same before saving over it, which can come before the change is noticed. False when
+    // the person took the file's version, or cancelled, so there's nothing to save.
+    bool settleWithFile(bool saving);
 
     static QStringList recentFiles();
     static void addRecentFile(const QString &path);
     void fillRecentMenu();
 
     Document *m_doc;
+    FileWatcher *m_watcher;
+    QTimer m_fileRetry; // a change noticed while the person was busy
     QString m_templateName; // see suggestedTemplateName
     CanvasView *m_canvas;
     ChartTabBar *m_tabBar;

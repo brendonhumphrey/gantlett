@@ -21,8 +21,10 @@
 #include "PreferencesDialog.h"
 #include "ResourcePalette.h"
 #include "TemplateChooser.h"
+#include "doc/FileWatcher.h"
 #include "model/FileFormat.h"
 #include "model/Interchange.h"
+#include "model/Platform.h"
 #include "model/TemplateLibrary.h"
 #include "render/ChartRenderer.h"
 #include "render/ChartPicture.h"
@@ -213,6 +215,15 @@ MainWindow::MainWindow(ChartProject project, const QString &path)
     });
     armMidnight();
 
+    // An open chart follows its file.
+    m_watcher = new FileWatcher(this);
+    m_watcher->setPath(m_doc->filePath());
+    connect(m_doc, &Document::filePathChanged, m_watcher, [this] { m_watcher->setPath(m_doc->filePath()); });
+    connect(m_watcher, &FileWatcher::changed, this, &MainWindow::noticeFileChange);
+    m_fileRetry.setSingleShot(true);
+    m_fileRetry.setInterval(500);
+    connect(&m_fileRetry, &QTimer::timeout, this, &MainWindow::noticeFileChange);
+
     resize(1360, 820);
     restoreLayout();
     updateTitle();
@@ -259,6 +270,17 @@ MainWindow::~MainWindow()
 
 MainWindow *MainWindow::open(const QString &path, MainWindow *reuse)
 {
+    // Two windows on one file would each save over the other.
+    const QString canonical = QFileInfo(path).canonicalFilePath();
+    for (QWidget *w : QApplication::topLevelWidgets())
+        if (auto *m = qobject_cast<MainWindow *>(w); m && m->isVisible() && !canonical.isEmpty()
+            && QFileInfo(m->document()->filePath()).canonicalFilePath() == canonical) {
+            if (m->isMinimized())
+                m->showNormal();
+            m->raise();
+            m->activateWindow();
+            return m;
+        }
     const FileFormat::LoadResult result = FileFormat::load(path);
     if (!result.project) {
         QMessageBox::warning(reuse, QStringLiteral("Couldn't Open Chart"), result.error);
@@ -268,10 +290,11 @@ MainWindow *MainWindow::open(const QString &path, MainWindow *reuse)
     if (reuse) {
         w->move(reuse->pos());
         w->resize(reuse->size());
-        if (reuse->document()->isPristine())
-            reuse->close();
     }
+    // Shown before the blank one closes, or closing the last window would quit.
     w->show();
+    if (reuse && reuse->document()->isPristine())
+        reuse->close();
     addRecentFile(QFileInfo(path).absoluteFilePath());
     return w;
 }
@@ -496,7 +519,8 @@ void MainWindow::buildMenus()
     file->addAction(QStringLiteral("&Print…"), QKeySequence::Print, this, &MainWindow::print);
     file->addSeparator();
     file->addAction(QStringLiteral("&Close"), QKeySequence::Close, this, &QWidget::close);
-    file->addAction(QStringLiteral("&Quit"), QKeySequence::Quit, qApp, &QApplication::closeAllWindows);
+    // On a Mac these three move to the app's own menu.
+    file->addAction(QStringLiteral("&Quit"), QKeySequence::Quit, qApp, &QApplication::closeAllWindows)->setMenuRole(QAction::QuitRole);
 
     QMenu *edit = menuBar()->addMenu(QStringLiteral("&Edit"));
     edit->addAction(m_undo);
@@ -533,7 +557,9 @@ void MainWindow::buildMenus()
     connect(m_compareBaseline, &QMenu::aboutToShow, this, &MainWindow::fillCompareBaselineMenu);
     edit->addAction(m_clearBaseline);
     edit->addSeparator();
-    edit->addAction(QStringLiteral("Pre&ferences…"), QKeySequence(QStringLiteral("Ctrl+,")), this, [this] { PreferencesDialog(this).exec(); });
+    edit->addAction(Platform::kIsMac ? QStringLiteral("Settings…") : QStringLiteral("Pre&ferences…"), QKeySequence(QStringLiteral("Ctrl+,")), this,
+                    [this] { PreferencesDialog(this).exec(); })
+        ->setMenuRole(QAction::PreferencesRole);
 
     // Insert: the palette's kinds in its order, a keyboard route to adding one (v0.68).
     QMenu *insert = menuBar()->addMenu(QStringLiteral("&Insert"));
@@ -613,11 +639,36 @@ void MainWindow::buildMenus()
     view->addAction(m_toggleInspector);
     view->addAction(m_togglePalette);
 
+#ifdef Q_OS_MACOS
+    // Filled as it opens, with the windows there are.
+    QMenu *windows = menuBar()->addMenu(QStringLiteral("Window"));
+    windows->addAction(QStringLiteral("Minimise"), QKeySequence(QStringLiteral("Ctrl+M")), this, &QWidget::showMinimized);
+    windows->addAction(QStringLiteral("Zoom"), this, [this] { isMaximized() ? showNormal() : showMaximized(); });
+    windows->addSeparator();
+    connect(windows, &QMenu::aboutToShow, this, [this, windows, fixed = windows->actions().size()] {
+        while (windows->actions().size() > fixed)
+            windows->removeAction(windows->actions().last());
+        for (QWidget *w : QApplication::topLevelWidgets()) {
+            auto *m = qobject_cast<MainWindow *>(w);
+            if (!m || !m->isVisible())
+                continue;
+            QAction *a = windows->addAction(m->windowTitle().remove(QStringLiteral("[*]")).replace(QLatin1Char('&'), QLatin1String("&&")), m, [m] {
+                if (m->isMinimized())
+                    m->showNormal();
+                m->raise();
+                m->activateWindow();
+            });
+            a->setCheckable(true);
+            a->setChecked(m == this);
+        }
+    });
+#endif
+
     QMenu *help = menuBar()->addMenu(QStringLiteral("&Help"));
     QAction *helpContents = help->addAction(QStringLiteral("Gantlett &Help"), this, [] { HelpWindow::show(); });
     helpContents->setShortcut(QKeySequence::HelpContents);
     help->addSeparator();
-    help->addAction(QStringLiteral("&About Gantlett"), this, &MainWindow::about);
+    help->addAction(QStringLiteral("&About Gantlett"), this, &MainWindow::about)->setMenuRole(QAction::AboutRole);
 }
 
 void MainWindow::buildToolbar()
@@ -634,7 +685,7 @@ void MainWindow::buildToolbar()
     m_zoomLabel = new QLabel;
     m_zoomLabel->setMinimumWidth(48);
     m_zoomLabel->setAlignment(Qt::AlignCenter);
-    m_zoomLabel->setToolTip(QStringLiteral("Horizontal zoom (Ctrl+scroll)"));
+    m_zoomLabel->setToolTip(Platform::kIsMac ? QStringLiteral("Horizontal zoom (⌘-scroll)") : QStringLiteral("Horizontal zoom (Ctrl+scroll)"));
     tb->addWidget(m_zoomLabel);
     tb->addAction(m_zoomIn);
     tb->addAction(m_zoomToFit);
@@ -666,7 +717,9 @@ void MainWindow::updateTitle()
 {
     const QString path = m_doc->filePath();
     setWindowFilePath(path);
-    setWindowTitle(QStringLiteral("%1[*] — Gantlett").arg(path.isEmpty() ? QStringLiteral("Untitled") : QFileInfo(path).completeBaseName()));
+    // A Mac's title bar names the document alone: the menu bar says whose it is.
+    setWindowTitle((Platform::kIsMac ? QStringLiteral("%1[*]") : QStringLiteral("%1[*] — Gantlett"))
+                       .arg(path.isEmpty() ? QStringLiteral("Untitled") : QFileInfo(path).completeBaseName()));
     setWindowModified(m_doc->isModified());
 }
 
@@ -772,10 +825,12 @@ MainWindow *MainWindow::startFrom(const ChartProject &project, const QString &te
     if (from && from->document()->isPristine()) {
         w->move(from->pos());
         w->resize(from->size());
+        w->show();
         from->close();
-    } else if (from) {
-        w->move(from->pos() + QPoint(28, 28));
+        return w;
     }
+    if (from)
+        w->move(from->pos() + QPoint(28, 28));
     w->show();
     return w;
 }
@@ -855,8 +910,66 @@ bool MainWindow::saveAs()
     return writeTo(path);
 }
 
+void MainWindow::noticeFileChange()
+{
+    if (m_doc->filePath().isEmpty())
+        return;
+    // Not under a drag, an open menu, or a question already being asked.
+    if (QApplication::activeModalWidget() || QApplication::activePopupWidget() || QGuiApplication::mouseButtons() != Qt::NoButton) {
+        m_fileRetry.start();
+        return;
+    }
+    settleWithFile(false);
+}
+
+bool MainWindow::settleWithFile(bool saving)
+{
+    // One that can't be read is half written, or gone: there's nothing to show yet.
+    const FileFormat::LoadResult disk = FileFormat::load(m_doc->filePath());
+    if (!disk.project || m_doc->externalChange(*disk.project) == Document::ExternalChange::None)
+        return true;
+    // A name being typed is an edit too.
+    m_canvas->finishEditing();
+    switch (m_doc->externalChange(*disk.project)) {
+    case Document::ExternalChange::None:
+        return true;
+    case Document::ExternalChange::Reload:
+        m_doc->reload(*disk.project);
+        return true;
+    case Document::ExternalChange::Conflict:
+        break;
+    }
+    // The Mac's words (ContentView).
+    QMessageBox box(QMessageBox::Warning, QStringLiteral("Changed on Disk"),
+                    QStringLiteral("“%1” was changed by another application").arg(QFileInfo(m_doc->filePath()).completeBaseName()),
+                    QMessageBox::NoButton, this);
+    box.setInformativeText(QStringLiteral("This window has changes that haven’t been saved. Keep them, and they replace the file’s changes "
+                                          "when the chart is next saved, or use the file’s version, which %1 can undo.")
+                               .arg(Platform::keys("Ctrl+Z")));
+    QPushButton *mine = box.addButton(QStringLiteral("Keep My Version"), QMessageBox::AcceptRole);
+    QPushButton *theirs = box.addButton(QStringLiteral("Use the File’s Version"), QMessageBox::ActionRole);
+    mine->setObjectName(QStringLiteral("keepMine"));
+    theirs->setObjectName(QStringLiteral("useFile"));
+    box.setDefaultButton(mine);
+    if (saving)
+        box.setEscapeButton(box.addButton(QMessageBox::Cancel));
+    else
+        box.setEscapeButton(mine);
+    box.exec();
+    if (box.clickedButton() == theirs) {
+        m_doc->reload(*disk.project);
+        return false;
+    }
+    if (box.clickedButton() != mine)
+        return false;
+    m_doc->keepOver(*disk.project);
+    return true;
+}
+
 bool MainWindow::writeTo(const QString &path)
 {
+    if (QFileInfo(path).absoluteFilePath() == m_doc->filePath() && !settleWithFile(true))
+        return false;
     const QString error = FileFormat::save(path, m_doc->project());
     if (!error.isEmpty()) {
         QMessageBox::warning(this, QStringLiteral("Couldn't Save Chart"),

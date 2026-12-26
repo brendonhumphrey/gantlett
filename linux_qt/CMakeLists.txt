@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(Gantlett VERSION 1.1 LANGUAGES CXX)
+project(Gantlett VERSION 1.2 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -25,6 +25,7 @@ endif()
 # applier, and snapshot, and the layout geometry that settling anchored annotations needs.
 # gantlett-mcp is built on this alone.
 add_library(gantlett_model STATIC
+    src/model/Platform.h
     src/model/Types.h src/model/Types.cpp
     src/model/GanttItem.h src/model/GanttItem.cpp
     src/model/Recurrence.h src/model/Recurrence.cpp
@@ -95,6 +96,8 @@ add_library(gantlett_core STATIC
     src/doc/Document.h src/doc/Document.cpp
     src/net/GitLabClient.h src/net/GitLabClient.cpp
     src/net/Keyring.h src/net/Keyring.cpp
+    src/doc/FileWatcher.h src/doc/FileWatcher.cpp
+    src/ui/FileOpener.h src/ui/FileOpener.cpp
     src/ai/Backend.h src/ai/Settings.h src/ai/Settings.cpp
     src/ai/ClaudeBackends.h src/ai/ClaudeBackends.cpp
     src/ai/Conversation.h src/ai/Conversation.cpp
@@ -120,12 +123,24 @@ add_library(gantlett_core STATIC
     src/ui/TemplateChooser.h src/ui/TemplateChooser.cpp
 )
 target_include_directories(gantlett_core PUBLIC src)
+if(APPLE)
+    # The system's own Keychain, and its names for what's copied.
+    target_sources(gantlett_core PRIVATE
+        src/net/KeychainMac.h src/net/KeychainMac.cpp
+        src/render/PasteboardMac.h src/render/PasteboardMac.cpp
+        src/ui/MacLook.h src/ui/MacLook.cpp)
+    target_link_libraries(gantlett_core PUBLIC "-framework Security" "-framework CoreFoundation")
+endif()
 # The help pages, generated from help/ at the repository's root by help/build.py
 # and compiled in under :/help.
+# A Mac's have its own keys and menus.
+set(GANTLETT_HELP_DIR ${CMAKE_CURRENT_SOURCE_DIR}/help)
+if(APPLE)
+    set(GANTLETT_HELP_DIR ${CMAKE_CURRENT_SOURCE_DIR}/help-mac)
+endif()
 file(GLOB GANTLETT_HELP_FILES CONFIGURE_DEPENDS
-    ${CMAKE_CURRENT_SOURCE_DIR}/help/*.html ${CMAKE_CURRENT_SOURCE_DIR}/help/*.css
-    ${CMAKE_CURRENT_SOURCE_DIR}/help/contents.json)
-qt_add_resources(gantlett_core gantlett_help PREFIX "/help" BASE help FILES ${GANTLETT_HELP_FILES})
+    ${GANTLETT_HELP_DIR}/*.html ${GANTLETT_HELP_DIR}/*.css ${GANTLETT_HELP_DIR}/contents.json)
+qt_add_resources(gantlett_core gantlett_help PREFIX "/help" BASE ${GANTLETT_HELP_DIR} FILES ${GANTLETT_HELP_FILES})
 # The built-in templates, the same files the Mac app is built with, compiled in under
 # :/templates.
 set(GANTLETT_TEMPLATES_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../gantlett/Templates)
@@ -133,7 +148,9 @@ file(GLOB GANTLETT_TEMPLATE_FILES CONFIGURE_DEPENDS ${GANTLETT_TEMPLATES_DIR}/*.
 qt_add_resources(gantlett_core gantlett_templates PREFIX "/templates" BASE ${GANTLETT_TEMPLATES_DIR}
     FILES ${GANTLETT_TEMPLATE_FILES})
 target_link_libraries(gantlett_core PUBLIC gantlett_model Qt6::Widgets Qt6::Svg Qt6::PrintSupport Qt6::Network)
-if(Qt6Keychain_FOUND)
+if(APPLE)
+    message(STATUS "Assistant API key: stored in the Keychain")
+elseif(Qt6Keychain_FOUND)
     target_link_libraries(gantlett_core PUBLIC Qt6Keychain::Qt6Keychain)
     target_compile_definitions(gantlett_core PUBLIC GANTLETT_HAVE_QTKEYCHAIN)
     message(STATUS "Assistant API key: stored with QtKeychain")
@@ -148,6 +165,18 @@ if(WIN32)
     enable_language(RC)
     configure_file(packaging/gantlett.rc.in gantlett.rc @ONLY)
     target_sources(gantlett PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/gantlett.rc)
+endif()
+if(APPLE)
+    # What packaging/build-mac.sh signs and puts in the disk image. Its identifier isn't the
+    # SwiftUI app's, so the two keep their own settings and Keychain entries.
+    set(GANTLETT_BUNDLE_ID org.flatnet.gantlett.qt CACHE STRING "The Mac app's bundle identifier")
+    set(GANTLETT_ICON ${CMAKE_CURRENT_SOURCE_DIR}/packaging/gantlett.icns)
+    target_sources(gantlett PRIVATE ${GANTLETT_ICON})
+    set_source_files_properties(${GANTLETT_ICON} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+    set_target_properties(gantlett PROPERTIES
+        MACOSX_BUNDLE ON
+        OUTPUT_NAME Gantlett
+        MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/packaging/Info.plist.in)
 endif()
 target_link_libraries(gantlett PRIVATE gantlett_core)
 
@@ -165,8 +194,10 @@ target_link_libraries(gantlett-mcp PRIVATE gantlett_mcp)
 # `cmake --install`: the programs, and what tells the desktop about them and .gantt files.
 # packaging/build-appimage.sh starts from this too.
 include(GNUInstallDirs)
-install(TARGETS gantlett gantlett-mcp RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-if(WIN32)
+install(TARGETS gantlett gantlett-mcp RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR} BUNDLE DESTINATION .)
+if(APPLE)
+    # The rest is in the bundle, which packaging/build-mac.sh finishes.
+elseif(WIN32)
     # Windows has none of that; instead what the programs need goes beside them (Qt's DLLs and
     # plugins, and the compiler's runtime), with windeployqt, so the folder runs anywhere.
     qt_generate_deploy_script(TARGET gantlett OUTPUT_SCRIPT gantlett_deploy_script CONTENT "

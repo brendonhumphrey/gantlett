@@ -22,7 +22,7 @@ What's planned is in the [roadmap](ROADMAP.md), where you can say what you'd lik
 | Folder | What it is |
 |---|---|
 | `gantlett/` | The macOS and iPad app (SwiftUI), and the reference implementation. Build it with `gantlett.xcodeproj`. |
-| `linux_qt/` | The Linux and Windows port (C++20, Qt 6 Widgets). [Its README](linux_qt/README.md) covers building it. |
+| `linux_qt/` | The Linux and Windows port (C++20, Qt 6 Widgets), which is also the app for older Macs. [Its README](linux_qt/README.md) covers building it. |
 | `gantlett-mcp/` | An MCP server that reads and edits `.gantt` files. See [its README](gantlett-mcp/README.md). |
 | `docs/spec/` | The product's specification, one file per area. |
 | `help/` | The source of both apps' help pages. |
@@ -52,6 +52,8 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ./build/gantlett
 ```
+
+**Older Macs.** The Linux and Windows port also builds as a Mac app, for macOS 13 and later on Intel or Apple silicon. `linux_qt/packaging/build-mac.sh` builds it, tests it, and makes its disk image. [The port's README](linux_qt/README.md) has the details.
 
 **Windows.** Needs Git, Inno Setup 6, and Qt 6's MinGW kit from Qt's installer. `linux_qt/packaging/build-windows.ps1` builds the app, tests it, and makes its installer. [The port's README](linux_qt/README.md) has the details.
 

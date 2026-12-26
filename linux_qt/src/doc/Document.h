@@ -67,6 +67,19 @@ public:
     bool isModified() const { return !m_undo.isClean() || m_changedOutsideUndo; }
     // Saved: clean again, including any change made outside the undo stack.
     void markSaved();
+
+    // What a change to this document's file, made outside this window, calls for: nothing
+    // (it's this window's own save, or says what the window already does), showing the file,
+    // or, with unsaved edits here as well, asking the person which to keep.
+    enum class ExternalChange { None, Reload, Conflict };
+    ExternalChange externalChange(const ChartProject &disk) const;
+    // Shows the file's version, as one undoable step, on the tab already in front if it still
+    // exists. Leaves the document saved.
+    void reload(const ChartProject &disk);
+    // Records `disk` as what the file holds without showing it, so this window's own version
+    // replaces it at the next save without asking again.
+    void keepOver(const ChartProject &disk);
+
     // At a new day: each tab coloured by status re-evaluated for `today`, not as an undo
     // step. Marks the document edited only when a colour changed; returns whether one did.
     bool refreshForToday(const QDate &today);
@@ -96,4 +109,6 @@ private:
     bool m_changedOutsideUndo = false;
     Selection m_selection;
     QString m_filePath;
+    // The tabs as the file last held them, from this window's own reading or saving.
+    ChartProject m_saved;
 };

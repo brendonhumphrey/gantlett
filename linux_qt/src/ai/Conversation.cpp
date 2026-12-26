@@ -6,6 +6,7 @@
 #include "PromptBuilder.h"
 #include "Settings.h"
 #include "doc/Document.h"
+#include "model/Platform.h"
 #include "model/Scheduler.h"
 #include "model/ThemeLibrary.h"
 
@@ -74,7 +75,7 @@ void Conversation::send(const QString &raw)
     if (!m_codebase.isEmpty() && !backend->readsCodebases()) {
         const QString name = backend->displayName();
         backend->deleteLater();
-        fail(QStringLiteral("%1 can't read a codebase. Choose the Claude Code CLI in Preferences, or remove the attached folder.").arg(name));
+        fail(QStringLiteral("%1 can't read a codebase. Choose the Claude Code CLI in %2, or remove the attached folder.").arg(name, Platform::settingsName()));
         return;
     }
 

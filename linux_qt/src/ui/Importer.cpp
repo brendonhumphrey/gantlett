@@ -1,5 +1,7 @@
 #include "Importer.h"
 
+#include "model/Platform.h"
+
 #include <QFile>
 #include <QFileInfo>
 #include <QHBoxLayout>
@@ -182,13 +184,13 @@ Importer::Answer Importer::ask(const Pending &p)
         if (p.cameFromFile && !p.plan.source.keyProblem.isEmpty())
             message = QStringLiteral("The chart can't be updated from this file. ") + p.plan.source.keyProblem
                 + QStringLiteral(" Every row needs an ID of its own.\n\n");
-        message += replacing + QStringLiteral(" This can be undone with Ctrl+Z.");
+        message += replacing + QStringLiteral(" This can be undone with %1.").arg(Platform::keys("Ctrl+Z"));
     } else {
         question = QStringLiteral("Update this chart from “") + p.name + QStringLiteral("”, or replace it?");
         if (p.trial.looksDifferent)
             message = QStringLiteral("Most of this file's rows aren't the tasks that had the same IDs, so it may be a different plan.\n\n");
         message += QStringLiteral("Updating keeps what you've done on the chart, except where the file has changed the same thing. ")
-            + FileImport::forecast(p.trial) + QStringLiteral("\n\n") + replacing + QStringLiteral(" Either can be undone with Ctrl+Z.");
+            + FileImport::forecast(p.trial) + QStringLiteral("\n\n") + replacing + QStringLiteral(" Either can be undone with %1.").arg(Platform::keys("Ctrl+Z"));
     }
     QMessageBox box(QMessageBox::Warning, QStringLiteral("Import"), question, QMessageBox::Cancel, window());
     box.setTextFormat(Qt::PlainText); // a file's name and its rows' are somebody else's

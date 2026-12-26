@@ -143,11 +143,18 @@ namespace {
 
 void fillVector(QMimeData *mime, const ChartModel &m, const ChartMetrics &cm, const QRectF &region, const RenderOptions &opt)
 {
+#ifdef Q_OS_MACOS
+    // What a Mac's applications take, best first: Keynote, PowerPoint, and LibreOffice there
+    // all paste the PDF as a drawing.
+    mime->setData(QStringLiteral("application/pdf"), renderPdf(m, cm, region, opt));
+    mime->setData(QStringLiteral("image/svg+xml"), renderSvg(m, cm, region, opt));
+#else
     const QByteArray svg = renderSvg(m, cm, region, opt);
     mime->setData(QString::fromLatin1(kLibreOfficeDrawingMime), libreOfficeDrawing(svg, region.size()));
     mime->setData(QStringLiteral("image/svg+xml"), svg);
     // No application/pdf: LibreOffice ranks it above its own drawing format and then inserts
     // it at zero size, so offering it is what broke pasting there.
+#endif
     mime->setImageData(renderImage(m, cm, region, opt, bitmapScale(region.size())));
 }
 

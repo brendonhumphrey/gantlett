@@ -4,6 +4,7 @@
 #include "Icons.h"
 #include "doc/Document.h"
 #include "model/Folding.h"
+#include "model/Platform.h"
 
 #include <QHBoxLayout>
 #include <QKeyEvent>
@@ -78,8 +79,8 @@ FindStrip::FindStrip(Document *doc, CanvasView *canvas, QWidget *parent) : QWidg
         l->addWidget(b);
         return b;
     };
-    m_previous = arrow(Qt::LeftArrow, QStringLiteral("Find Previous (Ctrl+Shift+G)"), true);
-    m_next = arrow(Qt::RightArrow, QStringLiteral("Find Next (Ctrl+G)"), false);
+    m_previous = arrow(Qt::LeftArrow, QStringLiteral("Find Previous (%1)").arg(Platform::keys("Ctrl+Shift+G")), true);
+    m_next = arrow(Qt::RightArrow, QStringLiteral("Find Next (%1)").arg(Platform::keys("Ctrl+G")), false);
     auto *done = new QPushButton(QStringLiteral("Done"));
     l->addWidget(done);
     connect(done, &QPushButton::clicked, this, &FindStrip::close);

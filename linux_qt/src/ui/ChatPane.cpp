@@ -4,6 +4,7 @@
 #include "InspectorWidgets.h"
 #include "ai/Conversation.h"
 #include "ai/Settings.h"
+#include "model/Platform.h"
 
 #include <QBuffer>
 #include <QFileDialog>
@@ -163,10 +164,10 @@ AI::Conversation *ChatPane::conversation()
                 report.replacesChart
                     ? QStringLiteral("The assistant wants to replace everything on this chart with the imported plan, including "
                                      "text, callouts, and other decorations, which the file can't carry. You can undo this "
-                                     "afterward with Ctrl+Z.")
+                                     "afterward with %1.").arg(Platform::keys("Ctrl+Z"))
                     : QStringLiteral("The assistant wants to delete %1 item(s) from the chart. You can undo this afterward "
-                                     "with Ctrl+Z.")
-                          .arg(report.destructiveCount));
+                                     "with %2.")
+                          .arg(QString::number(report.destructiveCount), Platform::keys("Ctrl+Z")));
             QPushButton *go = box.addButton(report.replacesChart ? QStringLiteral("Replace Chart") : QStringLiteral("Delete"),
                                             QMessageBox::DestructiveRole);
             box.exec();

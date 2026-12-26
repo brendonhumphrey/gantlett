@@ -1,6 +1,7 @@
 #include "Document.h"
 
 #include "model/ChartCommand.h"
+#include "model/FileFormat.h"
 #include "model/Folding.h"
 
 #include <utility>
@@ -49,13 +50,28 @@ private:
     QString m_mergeKey;
 };
 
+// A project as a document holds it.
+ChartProject settled(ChartProject p)
+{
+    p.syncTabNames();
+    for (ChartSheet &s : p.sheets)
+        Scheduler::normalize(s.chart);
+    return p;
+}
+
+// What a project would be saved as, but for the tab in front: switching tabs isn't an edit
+// anyone would want to protect. The models themselves can't be compared, since each keeps the
+// JSON it was read from, which an edit made here and the same edit read back don't share.
+QByteArray contents(ChartProject p)
+{
+    p.activeSheetID = p.sheets.isEmpty() ? QUuid() : p.sheets.first().id;
+    return FileFormat::encode(p);
+}
+
 } // namespace
 
-Document::Document(ChartProject project, QObject *parent) : QObject(parent), m_project(std::move(project))
+Document::Document(ChartProject project, QObject *parent) : QObject(parent), m_project(settled(std::move(project))), m_saved(m_project)
 {
-    m_project.syncTabNames();
-    for (ChartSheet &s : m_project.sheets)
-        Scheduler::normalize(s.chart);
     connect(&m_undo, &QUndoStack::cleanChanged, this, &Document::filePathChanged);
 }
 
@@ -99,8 +115,33 @@ bool Document::applyProject(const QString &undoName, const std::function<void(Ch
     return true;
 }
 
+Document::ExternalChange Document::externalChange(const ChartProject &disk) const
+{
+    const QByteArray theirs = contents(settled(disk));
+    if (theirs == contents(m_saved) || theirs == contents(m_project))
+        return ExternalChange::None;
+    return isModified() ? ExternalChange::Conflict : ExternalChange::Reload;
+}
+
+void Document::reload(const ChartProject &disk)
+{
+    ChartProject next = settled(disk);
+    if (next.indexOf(m_project.activeSheetID) >= 0)
+        next.activeSheetID = m_project.activeSheetID;
+    m_undo.push(new SnapshotCommand(this, QStringLiteral("Reload from Disk"), m_project, std::move(next), {}));
+    markSaved();
+}
+
+void Document::keepOver(const ChartProject &disk)
+{
+    m_saved = settled(disk);
+    // Undoing back to what was last saved no longer matches the file.
+    m_undo.resetClean();
+}
+
 void Document::markSaved()
 {
+    m_saved = m_project;
     m_undo.setClean();
     if (std::exchange(m_changedOutsideUndo, false))
         emit filePathChanged(); // the title's edited mark

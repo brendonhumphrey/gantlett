@@ -1,6 +1,6 @@
 Gantlett for Linux
 ==========================
-This is the Linux port of Gantlett: a C++20 / Qt 6 Widgets reimplementation of the macOS app in `../gantlett/`. The same sources build for Windows (see Windows below), and what's said of Linux here holds there unless it says otherwise. It reads and writes the same `.gantt` files.
+This is the Linux port of Gantlett: a C++20 / Qt 6 Widgets reimplementation of the macOS app in `../gantlett/`. The same sources build for Windows (see Windows below) and for Macs older than macOS 27 (see Older Macs), and what's said of Linux here holds there unless it says otherwise. It reads and writes the same `.gantt` files.
 
 What the product does is specified once for every platform, in [`../docs/spec/`](../docs/spec/). This file covers only what is specific to the port: how it's built and structured, how the specification's Swift names map onto Qt, and where the port deliberately differs. Where the two disagree about behaviour, the specification wins.
 
@@ -53,6 +53,25 @@ MSVC has its flags in `CMakeLists.txt` but hasn't been built. The installed fold
 - The assistant's CLI backend runs only a real `claude.exe` (Claude Code's native installer), never npm's `claude.cmd`, since `cmd.exe` would re-parse its arguments. The prompt goes to it on stdin and the system prompt as a file on every platform, which also keeps it under Windows' 32K command line. The CLI names files natively (`C:\…\main.cpp`), so its progress lines are made relative to the codebase ignoring separators and case.
 - `gantlett-mcp` runs on Qt's `windows` platform rather than `offscreen`, which finds no fonts there. It opens no windows. Its stdio is binary, so line endings aren't translated.
 - The assistant's API key and a GitLab token are kept in Credential Manager, through QtKeychain, which Qt's installer doesn't provide, so a build made by hand goes without. Credential Manager files a secret under its key alone, so there the key starts with "Gantlett".
+
+Older Macs
+==========================
+The SwiftUI app needs macOS 27. For macOS 13 to 26, on Intel and Apple silicon, `packaging/build-mac.sh` builds this port as `build-mac/Gantlett-<version>-mac-older.dmg`, and its checksum:
+```
+packaging/build-mac.sh                                                  # signed for this Mac only
+SIGN_IDENTITY="Developer ID Application" NOTARY_PROFILE=<profile> packaging/build-mac.sh   # to give out
+```
+It needs Xcode, CMake, Ninja, and the Qt Company's own Qt for macOS (`QT_DIR` says where), which is built for both kinds of Mac. The tests run on the way. The finished app is checked for anything that needs a newer macOS, isn't built for both, or comes from the Mac it was built on.
+
+What differs there is marked `Q_OS_MACOS`:
+- Its identifier is `org.flatnet.gantlett.qt`, so it keeps its own settings and Keychain entries. The app's name is the SwiftUI app's, so dragging that one to Applications after moving to macOS 27 replaces it.
+- Finder hands over a chart as an event, not an argument (`FileOpener`).
+- Secrets go in the Keychain through Security.framework (`KeychainMac`), so it doesn't use QtKeychain.
+- The clipboard carries a PDF first, then the SVG and a bitmap, under a Mac's names for them (`PasteboardMac`), and no LibreOffice drawing.
+- `model/Platform.h` has the words that change ("Settings", ⌘Z), `MacLook` what Qt's Mac style leaves short, and `help-mac/` the help with a Mac's keys. All its text is measured in the system font, off screen too.
+- `gantlett-mcp` is in the app's `Contents/MacOS`, where it finds the bundle's Qt plugins.
+
+It has no Quick Look previews, Apple Intelligence, App Intents, or import of a picture of a plan.
 
 Architecture
 ==========================
@@ -113,10 +132,11 @@ Mapping from the macOS app
 | `ChartOperation`, `ChartOperationApplier`, `ChartHandleTable`, `ChartSnapshotEncoder`, `JSONExtractor` | `AI::ChartOperation`, `AI::apply`, `AI::HandleTable`, `AI::ChartSnapshot`, `AI::JsonExtractor` in `src/ai/` |
 | `AIPromptBuilder` (`assistantPreamble`, `chartGuide`) | `AI::PromptBuilder` (the same two parts), generated word for word from the Swift source so both assistants are instructed identically; change the two together |
 | `ChartOperationDescriber` | `AI::Describer` |
-| `gantlett-mcp` (`MCPServer`, `ChartTools`, `ChartToolDefinitions`) | `gantlett-mcp` (`McpServer`, `ChartTools`, `ChartToolDefinitions`), in `src/mcp/`. The instructions differ in one paragraph, since the port's app doesn't yet follow its file |
+| `gantlett-mcp` (`MCPServer`, `ChartTools`, `ChartToolDefinitions`) | `gantlett-mcp` (`McpServer`, `ChartTools`, `ChartToolDefinitions`), in `src/mcp/`. |
 | `AIConversation`, `AIChatPaneView`, `AISettingsView` | `AI::Conversation` (one per tab), `ChatPane` under the palettes, and `PreferencesDialog` (Edit ▸ Preferences…, Ctrl+,) |
 | `AnthropicAPIBackend`, `ClaudeCLIBackend` via `ProcessRunner` | `AI::AnthropicBackend` (`QNetworkAccessManager`) and `AI::ClaudeCliBackend` (`QProcess`), in `ClaudeBackends` |
-| Keychain (assistant API key) | The desktop keyring through QtKeychain, when the build finds it (`qtkeychain-qt6-devel`). Without it the API-key backend explains itself and the CLI still works |
+| `FileChangeMonitor`, `GanttDocument.externalChange(to:)` | `FileWatcher` (`QFileSystemWatcher` on the file and its folder), `Document::externalChange`, `reload`, and `keepOver`. Projects are compared as they'd be saved, since a model keeps the JSON it was read from |
+| Keychain (assistant API key) | The desktop keyring through QtKeychain, when the build finds it (`qtkeychain-qt6-devel`); the Keychain itself on a Mac. Without it the API-key backend explains itself and the CLI still works |
 
 Port-specific behaviour
 ==========================

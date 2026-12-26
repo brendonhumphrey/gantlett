@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds Gantlett's help for both platforms from one source.
+"""Builds Gantlett's help for every platform from one source.
 
     python3 help/build.py
 
@@ -9,12 +9,15 @@ below, and writes:
   gantlett/Gantlett.help   an Apple Help Book for the Mac (indexed for search
                            with hiutil when it's available)
   linux_qt/help/           the port's pages and contents, which its CMake compiles in
+  linux_qt/help-mac/       the same for the port on a Mac, with a Mac's keys and menus
 
 Markers, usable anywhere in a page:
   {{key:cmd+shift+L}}      a shortcut: ⇧⌘L on the Mac, Ctrl+Shift+L on the port
   {{menu:File>Export}}     a menu path: File ▸ Export
   {{mac}}…{{/mac}}         text only the Mac's help keeps
-  {{linux}}…{{/linux}}     text only the port's help keeps
+  {{linux}}…{{/linux}}     text only the port's help keeps, on a Mac too
+  {{other}}…{{/other}}     text only the port's help on Linux and Windows keeps
+  {{oldmac}}…{{/oldmac}}   text only the port's help on a Mac keeps
   {{cmd}}                  the command key's name: ⌘ (Command) or Ctrl
   <a href="page.html">     links between pages, by slug
 
@@ -82,7 +85,12 @@ NAMED = {
 }
 
 
+# What each platform's help keeps of the text marked for some of them.
+KEEPS = {"mac": {"mac"}, "linux": {"linux", "other"}, "oldmac": {"linux", "oldmac"}}
+
+
 def shortcut(spec, platform):
+    platform = "linux" if platform == "linux" else "mac"
     parts = [p.strip().lower() for p in spec.split("+") if p.strip()]
     key = spec.split("+")[-1].strip()
     mods = [p for p in parts[:-1]]
@@ -96,15 +104,18 @@ def shortcut(spec, platform):
 
 
 def expand(text, platform):
-    other = "linux" if platform == "mac" else "mac"
-    text = re.sub(r"\{\{%s\}\}.*?\{\{/%s\}\}" % (other, other), "", text, flags=re.S)
-    text = re.sub(r"\{\{/?%s\}\}" % platform, "", text)
+    # The two that can be inside {{linux}} come first.
+    for mark in ("other", "oldmac", "linux", "mac"):
+        if mark in KEEPS[platform]:
+            text = re.sub(r"\{\{/?%s\}\}" % mark, "", text)
+        else:
+            text = re.sub(r"\{\{%s\}\}.*?\{\{/%s\}\}" % (mark, mark), "", text, flags=re.S)
     text = re.sub(r"\{\{key:([^}]+)\}\}",
                   lambda m: "<kbd>%s</kbd>" % html.escape(shortcut(m.group(1), platform)), text)
     text = re.sub(r"\{\{menu:([^}]+)\}\}",
                   lambda m: '<span class="menu">%s</span>' % " ▸ ".join(
                       html.escape(p.strip()) for p in m.group(1).split(">")), text)
-    text = text.replace("{{cmd}}", "⌘ (Command)" if platform == "mac" else "Ctrl")
+    text = text.replace("{{cmd}}", "Ctrl" if platform == "linux" else "⌘ (Command)")
     leftover = re.findall(r"\{\{[^}]*\}\}", text)
     if leftover:
         sys.exit("unexpanded markers: %s" % leftover)
@@ -197,8 +208,8 @@ def write_mac(pages):
         print("hiutil not found: the Help Book's search index wasn't rebuilt; run this on a Mac if its pages changed")
 
 
-def write_linux(pages):
-    folder = ROOT / "linux_qt" / "help"
+def write_port(pages, name):
+    folder = ROOT / "linux_qt" / name
     if folder.exists():
         shutil.rmtree(folder)
     folder.mkdir(parents=True)
@@ -245,5 +256,6 @@ MAC_INFO_PLIST = """<?xml version="1.0" encoding="UTF-8"?>
 
 if __name__ == "__main__":
     write_mac(render("mac"))
-    write_linux(render("linux"))
+    write_port(render("linux"), "help")
+    write_port(render("oldmac"), "help-mac")
     print("help written for %d pages" % (len(flat_pages()) + 1))

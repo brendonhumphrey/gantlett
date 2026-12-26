@@ -16,7 +16,7 @@ public:
     // the newest, per the spec's negotiation.
     static const QStringList &supportedProtocolVersions();
     static inline const QString kServerName = QStringLiteral("gantlett");
-    static inline const QString kServerVersion = QStringLiteral("1.1");
+    static inline const QString kServerVersion = QStringLiteral("1.2");
 
     // Reads requests until stdin closes.
     void run();

@@ -1,6 +1,7 @@
 #include "PreferencesDialog.h"
 
 #include "ai/Settings.h"
+#include "model/Platform.h"
 #include "net/Keyring.h"
 
 #include <QCheckBox>
@@ -19,7 +20,7 @@ using AI::Settings::BackendKind;
 
 PreferencesDialog::PreferencesDialog(QWidget *parent) : QDialog(parent)
 {
-    setWindowTitle(QStringLiteral("Preferences"));
+    setWindowTitle(Platform::settingsName());
     setMinimumWidth(480);
 
     auto *assistant = new QGroupBox(QStringLiteral("Assistant"));

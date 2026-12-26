@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link tasks, and close or open gaps</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<h1>Link tasks, and close or open gaps</h1>
+
+<p>A link says one item can't start (or finish) until another has. Once two items are linked, moving the first pushes the second along when it needs to.</p>
+
+<h2>Draw a link</h2>
+<ol>
+  <li>Point at the first task or milestone. A hollow handle appears off its left end (its start) and a filled one off its right end (its finish).</li>
+  <li>Drag from one of those handles to the second item.</li>
+  <li>As you pass over the second item, its handles appear, and the one the link will join is filled and enlarged. Drop on it.</li>
+</ol>
+<p>You don't need to hit the handle exactly: dropping anywhere on a bar joins its nearer end. Dropping anywhere on a milestone joins its start; drop on its right-hand handle if you really mean its finish.</p>
+
+<h2>The four kinds of link</h2>
+<p>Which handles you drag between decides the kind:</p>
+<table>
+  <tr><th>Drag from</th><th>Drop on</th><th>Link</th><th>Means</th></tr>
+  <tr><td>Finish</td><td>Start</td><td>Finish to start</td><td>The second starts once the first finishes. The usual one.</td></tr>
+  <tr><td>Start</td><td>Start</td><td>Start to start</td><td>The second can't start before the first starts.</td></tr>
+  <tr><td>Finish</td><td>Finish</td><td>Finish to finish</td><td>The second can't finish before the first finishes.</td></tr>
+  <tr><td>Start</td><td>Finish</td><td>Start to finish</td><td>The second can't finish before the first starts.</td></tr>
+</table>
+<p>To change a link's kind afterwards, click the arrow and choose a <strong>Type</strong> in the inspector.</p>
+
+<h2>What a link does</h2>
+<p>A link only ever holds the second item back. If you move the first item later, the second is pushed later too, keeping whatever gap there was between them. If you move the first item earlier, the second stays where it is. Anything linked after the second item moves with it.</p>
+<p>A link can't make a loop (A before B before A), and two items can only be linked once.</p>
+
+<h2>Gaps between linked tasks</h2>
+<p>Click a link's arrow and the inspector shows its <strong>Lag</strong>: how many working days lie between the two items. Tasks that follow straight on read 0, and so do a Friday finish and a Monday start, since nobody works the weekend between them. Holidays don't count either.</p>
+<ul>
+  <li><strong>Close a gap:</strong> set Lag to 0. The second item moves up to follow straight on, and everything after it moves too.</li>
+  <li><strong>Open or change a gap:</strong> type the number of working days you want. The second item moves to leave exactly that many, starting on a working day.</li>
+</ul>
+<p>Lag follows the chart, so dragging either item changes it. It can't go below 0, because a link never lets the second item start before the first allows.</p>
+
+<h2>Delete a link</h2>
+<p>Click the arrow to select it and press <kbd>⌫</kbd>. Deleting a link doesn't move anything.</p>
+<p class="pager"><a href="index.html">Contents</a> · <a href="text-and-labels.html">‹ Names, text, and labels</a> · <a href="scheduling.html">Durations, working days, and progress ›</a></p>
+</body>
+</html>

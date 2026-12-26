@@ -7,7 +7,6 @@ Where Gantlett is heading, roughly in order. It's a small project, so there are 
 ## Next
 
 - **[Install the MCP server in Claude Desktop with one click.](https://github.com/brendonhumphrey/gantlett/issues/2)** It comes with Gantlett already, but connecting it means editing a settings file.
-- **[Notice when an open chart changes on disk, on Linux and Windows.](https://github.com/brendonhumphrey/gantlett/issues/3)** The Mac app does this already.
 - **[Switch tabs from the keyboard](https://github.com/brendonhumphrey/gantlett/issues/4)**
 
 ## Later

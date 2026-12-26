@@ -1,5 +1,6 @@
 #include "Settings.h"
 
+#include "model/Platform.h"
 #include "net/Keyring.h"
 
 #include <QDir>
@@ -34,7 +35,7 @@ QString displayName(BackendKind kind)
     return kind == BackendKind::ApiKey ? QStringLiteral("Anthropic API Key") : QStringLiteral("Claude Code CLI (subscription)");
 }
 
-// The CLI by default on Linux: it needs no key, and the API key needs a keyring.
+// The CLI by default: it needs no key, and the API key needs a keyring.
 BackendKind backendKind()
 {
     return QSettings().value(kBackend, QStringLiteral("claudeCLI")).toString() == QLatin1String("apiKey") ? BackendKind::ApiKey
@@ -86,13 +87,14 @@ QString locateCli(const QString &override)
     return isUsable(found) ? found : QString();
 #else
     for (const QString &path : {home + QStringLiteral("/.claude/local/claude"), home + QStringLiteral("/.local/bin/claude"),
+                                QStringLiteral("/opt/homebrew/bin/claude"),
                                 QStringLiteral("/usr/local/bin/claude"), QStringLiteral("/usr/bin/claude"),
                                 home + QStringLiteral("/.npm-global/bin/claude")})
         if (isUsable(path))
             return path;
     // A fixed lookup command only: nothing from a prompt or attachment ever reaches it.
     QProcess shell;
-    const QString sh = qEnvironmentVariable("SHELL", QStringLiteral("/bin/bash"));
+    const QString sh = qEnvironmentVariable("SHELL", Platform::kIsMac ? QStringLiteral("/bin/zsh") : QStringLiteral("/bin/bash"));
     shell.start(sh, {QStringLiteral("-lic"), QStringLiteral("command -v claude")});
     if (!shell.waitForFinished(5000) || shell.exitCode() != 0)
         return {};

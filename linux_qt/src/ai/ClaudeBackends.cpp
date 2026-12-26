@@ -3,6 +3,7 @@
 #include "JsonExtractor.h"
 #include "PromptBuilder.h"
 #include "Settings.h"
+#include "model/Platform.h"
 #include "net/Keyring.h"
 
 #include <QDir>
@@ -28,9 +29,9 @@ AnthropicBackend::AnthropicBackend(QString apiKey, QString modelID, QObject *par
 QString AnthropicBackend::preflight() const
 {
     if (!Settings::keyringAvailable())
-        return QStringLiteral("There's nowhere safe to keep an API key. %1 Or choose the Claude Code CLI in Preferences.")
-            .arg(Keyring::unavailable());
-    return m_apiKey.isEmpty() ? QStringLiteral("No Anthropic API key is set. Add one in Preferences.") : QString();
+        return QStringLiteral("There's nowhere safe to keep an API key. %1 Or choose the Claude Code CLI in %2.")
+            .arg(Keyring::unavailable(), Platform::settingsName());
+    return m_apiKey.isEmpty() ? QStringLiteral("No Anthropic API key is set. Add one in %1.").arg(Platform::settingsName()) : QString();
 }
 
 void AnthropicBackend::send(const TurnRequest &request)
@@ -137,7 +138,7 @@ ClaudeCliBackend::ClaudeCliBackend(QString pathOverride, QString modelID, QObjec
 QString ClaudeCliBackend::preflight() const
 {
     return Settings::locateCli(m_pathOverride).isEmpty()
-             ? QStringLiteral("Couldn't find the Claude Code CLI. Install it, or set its path in Preferences.")
+             ? QStringLiteral("Couldn't find the Claude Code CLI. Install it, or set its path in %1.").arg(Platform::settingsName())
              : QString();
 }
 
@@ -161,7 +162,7 @@ void ClaudeCliBackend::send(const TurnRequest &request)
 {
     const QString executable = Settings::locateCli(m_pathOverride);
     if (executable.isEmpty()) {
-        emit failed(QStringLiteral("Couldn't find the Claude Code CLI. Install it, or set its path in Preferences."));
+        emit failed(QStringLiteral("Couldn't find the Claude Code CLI. Install it, or set its path in %1.").arg(Platform::settingsName()));
         return;
     }
     m_workDir = std::make_unique<QTemporaryDir>();

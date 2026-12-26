@@ -3,8 +3,7 @@
 #include <QString>
 
 // Secrets in the desktop keyring (on Windows, Credential Manager), through QtKeychain when the
-// build has it: the assistant's
-// API key and trackers' tokens. Never in a settings file, and never in a chart.
+// build has it, or in the Mac's Keychain directly: the assistant's API key and trackers' tokens. Never in a settings file, and never in a chart.
 namespace Keyring {
 
 bool isAvailable();

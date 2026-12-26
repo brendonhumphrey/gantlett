@@ -18,7 +18,7 @@ extension ChartTools {
     edit can follow; read again whenever you need fresh handles, and always after deleting items. \
     create_chart makes a new file, and export_chart turns a chart into CSV or Microsoft Project XML, a picture of it as SVG, or a PowerPoint slide.
 
-    Paths are absolute. A chart open in the Gantlett app on the Mac shows an edit as soon as it's saved \
+    Paths are absolute. A chart open in the Gantlett app shows an edit as soon as it's saved \
     here, so the person can watch the plan change; if that window has unsaved changes of its own, the app \
     asks them which version to keep. edit_chart refuses to act on a revision that is no longer what's on \
     disk, rather than guess, so an edit the app has saved meanwhile is never overwritten.

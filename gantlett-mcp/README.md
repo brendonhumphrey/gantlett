@@ -36,11 +36,11 @@ cmake --build build --target gantlett-mcp tst_mcp   # → build/gantlett-mcp
 ./build/tst_mcp
 ```
 
-It needs only QtCore, QtGui, and QtXml, and runs on Qt's offscreen platform, so it works without a display (over SSH, say). The Linux app doesn't yet notice a chart changing on disk, so a chart open there won't show an edit made here until it's reopened, and saving it from the app would overwrite the edit. The server's instructions tell the client to ask the person to close a chart before it's edited.
+It needs only QtCore, QtGui, and QtXml, and runs on Qt's offscreen platform, so it works without a display (over SSH, say).
 
 ### Windows
 
-Built with the rest of the Qt port (see `linux_qt/README.md`). `cmake --install` puts it beside the app with the Qt DLLs it needs, which is the copy to point a client at, since the one in the build folder only runs with Qt on `PATH`. It uses Qt's native Windows platform rather than the offscreen one, which finds no fonts on Windows; it opens no windows. The same caveat about open charts applies as on Linux.
+Built with the rest of the Qt port (see `linux_qt/README.md`). `cmake --install` puts it beside the app with the Qt DLLs it needs, which is the copy to point a client at, since the one in the build folder only runs with Qt on `PATH`. It uses Qt's native Windows platform rather than the offscreen one, which finds no fonts on Windows; it opens no windows.
 
 ## Connect it
 
@@ -55,6 +55,8 @@ From a downloaded Gantlett there's nothing to build, since the server is inside 
 ```
 claude mcp add --scope user gantlett -- /Applications/Gantlett.app/Contents/Helpers/gantlett-mcp
 ```
+
+In the app for Macs older than macOS 27, it's at `Contents/MacOS/gantlett-mcp` instead.
 
 On Linux, the AppImage runs it with `--mcp`:
 

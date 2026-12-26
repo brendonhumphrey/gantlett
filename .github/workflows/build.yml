@@ -109,6 +109,8 @@ jobs:
       - name: Test the MCP server
         run: swift test
       - name: Package, unsigned
+        env:
+          PLAIN_IMAGE: 1   # nobody will open this one, so Finder needn't lay it out
         run: packaging/build-mac.sh
 
   # Whether there's a certificate to sign with, asked on a machine that's easy to come by. GitHub

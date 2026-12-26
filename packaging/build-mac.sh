@@ -107,8 +107,10 @@ fi
 
 say "Making the disk image"
 OUT=$WORK/Gantlett-$VERSION-mac.dmg
-ln -s /Applications "$WORK/image/Applications"
-hdiutil create -quiet -ov -volname "Gantlett $VERSION" -srcfolder "$WORK/image" -fs APFS -format ULFO "$OUT"
+NEEDS="It needs macOS 27 or later, on Apple silicon." \
+ASSISTANT="You choose whether Apple Intelligence or Anthropic’s Claude answers, and nothing goes to Anthropic until you allow it." \
+OTHERS="" \
+    "$ROOT/packaging/disk-image.sh" "$APP" "$VERSION" APFS ULFO "$OUT"
 if [ "$IDENTITY" != - ]; then codesign --force --sign "$IDENTITY" --timestamp "$OUT"; fi
 if [ ${#notary[@]} -gt 0 ]; then
     notarise "$OUT"

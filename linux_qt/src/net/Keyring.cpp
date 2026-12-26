@@ -4,7 +4,9 @@
 #include <QHash>
 #include <optional>
 
-#ifdef GANTLETT_HAVE_QTKEYCHAIN
+#if defined(Q_OS_MACOS)
+#include "KeychainMac.h"
+#elif defined(GANTLETT_HAVE_QTKEYCHAIN)
 #include <qt6keychain/keychain.h>
 #endif
 
@@ -17,7 +19,7 @@ std::optional<QHash<QString, QString>> memory;
 
 QString trackerAccount(const QString &server) { return QStringLiteral("tracker-token ") + server; }
 
-#ifdef GANTLETT_HAVE_QTKEYCHAIN
+#if defined(GANTLETT_HAVE_QTKEYCHAIN) && !defined(Q_OS_MACOS)
 void run(QKeychain::Job &job, const QString &account)
 {
     job.setAutoDelete(false);
@@ -41,7 +43,7 @@ void useMemoryForTests() { memory.emplace(); }
 
 bool isAvailable()
 {
-#ifdef GANTLETT_HAVE_QTKEYCHAIN
+#if defined(Q_OS_MACOS) || defined(GANTLETT_HAVE_QTKEYCHAIN)
     return true;
 #else
     return memory.has_value();
@@ -52,6 +54,8 @@ QString place()
 {
 #ifdef Q_OS_WIN
     return QStringLiteral("Windows Credential Manager");
+#elif defined(Q_OS_MACOS)
+    return QStringLiteral("the Keychain");
 #else
     return QStringLiteral("the desktop keyring");
 #endif
@@ -70,7 +74,9 @@ QString read(const QString &account)
 {
     if (memory)
         return memory->value(account);
-#ifdef GANTLETT_HAVE_QTKEYCHAIN
+#if defined(Q_OS_MACOS)
+    return KeychainMac::read(kService, account);
+#elif defined(GANTLETT_HAVE_QTKEYCHAIN)
     QKeychain::ReadPasswordJob job(kService);
     run(job, account);
     return job.error() == QKeychain::NoError ? job.textData() : QString();
@@ -88,7 +94,9 @@ QString write(const QString &account, const QString &secret)
             memory->insert(account, secret);
         return {};
     }
-#ifdef GANTLETT_HAVE_QTKEYCHAIN
+#if defined(Q_OS_MACOS)
+    return KeychainMac::write(kService, account, secret);
+#elif defined(GANTLETT_HAVE_QTKEYCHAIN)
     if (secret.isEmpty()) {
         QKeychain::DeletePasswordJob job(kService);
         run(job, account);
