@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 280 812 506" role="img" aria-label="Gantlett">
+  <!-- The mark without its field, cropped to the artwork (GantlettMark.artBounds).
+       For use on the dark indigo field only: the links are white. -->
+  <g fill="none" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 468 350 H 490 V 512 H 500"/>
+    <path d="M 196 402 V 676 H 256"/>
+    <path d="M 700 676 H 722"/>
+  </g>
+  <g fill="#FFFFFF" fill-opacity=".85">
+    <path d="M 532 512 L 492 487 L 492 537 Z"/>
+    <path d="M 288 676 L 248 651 L 248 701 Z"/>
+    <path d="M 754 676 L 714 651 L 714 701 Z"/>
+  </g>
+  <rect x="152" y="294" width="316" height="112" rx="56" fill="#5EE1FF"/>
+  <rect x="534" y="456" width="330" height="112" rx="56" fill="#5FE3A1"/>
+  <rect x="290" y="620" width="410" height="112" rx="56" fill="#FF6FA8"/>
+  <path d="M 842 580 L 938 676 L 842 772 L 746 676 Z" fill="#FFC53D" stroke="#FFC53D" stroke-width="24" stroke-linejoin="round"/>
+</svg>

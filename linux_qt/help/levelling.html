@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resource graph and levelling</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<h1>Resource graph and levelling</h1>
+
+<h2>The resource graph</h2>
+<p>Click the resource graph button in the toolbar, or choose <span class="menu">View ▸ Show Resource Graph</span>. A graph appears along the bottom of the page, lined up with the dates above it.</p>
+<ul>
+  <li>Each day has a bar, stacked one band per resource in their badge colours, showing how much work the plan asks of them.</li>
+  <li>A dashed line shows what they could deliver that day. It drops to nothing at weekends, holidays, and leave.</li>
+  <li>A resource booked on two tasks at once is over-allocated, and its band is hatched in red.</li>
+</ul>
+<p>Choose whether the graph counts <strong>hours per day</strong> or <strong>full-time people</strong> in the Chart tab's Resource Graph group (click empty space to see it). The graph is part of the page, so it's saved with the chart and goes onto the clipboard and paper with it.</p>
+
+<h2>Level resources</h2>
+<p>Levelling moves tasks so that nobody is booked on two tasks at once, and nobody sits idle while their next task waits.</p>
+<ul>
+  <li>To level the whole chart, click the levelling button in the toolbar with nothing selected, or choose <span class="menu">Edit ▸ Level Resources</span> (<kbd>Ctrl+Alt+L</kbd>).</li>
+  <li>To level just some tasks, select them and click the same button, or choose <span class="menu">Edit ▸ Level Selected Tasks</span> (<kbd>Ctrl+Alt+Shift+L</kbd>).</li>
+</ul>
+<p>Each task is given the earliest day on which everyone on it is free for its whole length. Levelling never:</p>
+<ul>
+  <li>moves anything earlier than the earliest start among the tasks it's levelling,</li>
+  <li>breaks a link: every link still holds, though a gap after one can close up,</li>
+  <li>starts a task on a day nobody on it works,</li>
+  <li>moves milestones, summaries, or tasks with nobody on them.</li>
+</ul>
+<p>Tasks outside a levelled selection don't move, but their people's time is taken into account. However many tasks move, one <kbd>Ctrl+Z</kbd> undoes it.</p>
+<p class="pager"><a href="index.html">Contents</a> · <a href="resources.html">‹ People, teams, and their time</a> · <a href="critical-path-and-baseline.html">Critical path, slack, and baselines ›</a></p>
+</body>
+</html>

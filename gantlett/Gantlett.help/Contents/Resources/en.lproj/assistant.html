@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The assistant</title>
+<link rel="stylesheet" href="help.css">
+<meta name="description" content="The assistant draws and changes plans from what you tell it. It sits at the bottom of the left column; click its heading to open it, or choose View ▸ Show Assistant (⌥⌘A). Type a request and press ↩. ">
+</head>
+<body>
+<h1>The assistant</h1>
+
+<p>The assistant draws and changes plans from what you tell it. It sits at the bottom of the left column; click its heading to open it, or choose <span class="menu">View ▸ Show Assistant</span> (<kbd>⌥⌘A</kbd>). Type a request and press <kbd>↩</kbd>. While it works, <strong>Cancel</strong> stops it.</p>
+
+<h2>What to ask</h2>
+<ul>
+  <li><strong>Draw a plan:</strong> "Three weeks of design, then six weeks of build, with a go-live milestone at the end."</li>
+  <li><strong>Change it:</strong> "Move testing a week later", "Put Ana on all the design tasks", "Close the gap before launch".</li>
+  <li><strong>Ask about it:</strong> "What's on the critical path?", "Who's overbooked in October?", "How many people is this?"</li>
+  <li><strong>Tidy it:</strong> "Colour this by phase", "Sort the rows", "Make this ready for the steering committee".</li>
+  <li><strong>Judge it:</strong> "Which tasks look risky?" It can rate tasks with your markers, always with a note saying why.</li>
+</ul>
+<p>Everything the assistant does in one reply is one step: <kbd>⌘Z</kbd> takes it all back. If a reply would delete a lot, or replace the chart, it asks first.</p>
+
+<h2>Show it a sketch</h2>
+<p>Click the paperclip to attach a picture of a rough plan, and ask it to draw it.</p>
+
+<h2>Plan against code</h2>
+<p>Click the folder button beside the paperclip, or drop a folder on the text field, to attach a codebase. Ask it to "plan the changes for X, Y, and Z" and it reads the code (never changing it) to name tasks after the real pieces of work, size them, and note the files each will touch. This needs the Claude Code backend, below, so it isn't in the App Store's copy of Gantlett, and a large codebase can take several minutes; it says what it's reading as it goes.</p>
+
+<h2>Who answers</h2>
+<p>Choose who answers in <span class="menu">Gantlett ▸ Settings…</span>:</p>
+<ul>
+  <li><strong>Anthropic API Key</strong>: Claude, with your own API key, kept in the Keychain and billed by Anthropic.</li>
+  <li><strong>Claude Code CLI (subscription)</strong>: Claude, through the Claude Code command-line tool and your Claude subscription. Only this one can plan against a codebase. The App Store's copy of Gantlett can't run another program, so it doesn't offer this one; a copy downloaded directly does.</li>
+  <li><strong>Apple Intelligence (on device)</strong>: on your Mac, needing no account. It handles focused changes to smaller charts, and lists every change for you to approve before it's made. For a large chart it suggests switching to Claude.</li>
+</ul>
+<p>For Claude, <strong>Model</strong> names the model it uses; change it if requests start failing because a model has been retired.</p>
+<p>The first time you send Claude a message, Gantlett asks whether it may: answering means sending Anthropic what you type, any picture you attach, and the chart's contents. Nothing is sent until you allow it. To withdraw it, turn off <strong>Allow sending charts to Anthropic</strong> in Settings, and it asks again next time. Apple Intelligence doesn't ask, since it doesn't send your chart to anyone else.</p>
+
+<h2>What it sees</h2>
+<p>The assistant sees your conversation and the chart: the tab in front in full, and the others in outline. It can add, rename, and duplicate tabs, but never deletes one. Each tab has its own conversation.</p>
+<p class="pager"><a href="index.html">Contents</a> · <a href="import-export.html">‹ Import and export schedules</a> · <a href="design-check.html">Check the design ›</a></p>
+</body>
+</html>

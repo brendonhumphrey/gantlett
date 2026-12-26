@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical path, slack, and baselines</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<h1>Critical path, slack, and baselines</h1>
+
+<h2>The critical path</h2>
+<p>The critical path is the chain of tasks and milestones that decides when the plan finishes: delay any of them and the finish moves. Click the critical path button in the toolbar, or choose <span class="menu">View ▸ Show Critical Path</span>, to outline them in red, along with the links between them that do the deciding.</p>
+
+<h2>Slack</h2>
+<p>Every task and milestone's <strong>Slack</strong> shows in its Schedule tab, whether or not the critical path is showing: how far it could slip before the finish moves or a deadline is missed. Critical items read "None (critical)".</p>
+<p>For a task with people on it, slack is counted in working days: a task that finishes on a Friday, followed by one starting on the Monday, has no slack, since the weekend between them isn't time anyone could use.</p>
+<div class="note">The critical path follows the dates as they're drawn. If two linked tasks have a gap between them that isn't needed, the first one has that gap as slack and isn't critical. Close the gap to see the path run through it. See <a href="linking.html">Link tasks, and close or open gaps</a>.</div>
+
+<h2>Deadlines</h2>
+<p>A deadline is the day a task, milestone, or summary must be finished by. Select it, and in the inspector's Schedule tab turn on <strong>Finish By</strong> and choose the day. Finishing on that day meets it. A deadline never moves anything: it only tells you when the plan breaks it.</p>
+<ul>
+  <li><strong>On the chart:</strong> a small marker stands at the end of the day. Once the item finishes later, it turns red, with a dashed line on to the item's end. Drag the item and you see it change as you go.</li>
+  <li><strong>Slack</strong> is measured to the deadline when that comes before the plan's finish, for the item and for everything it depends on. An item right on its deadline is critical; one past it reads, for example, "2 days over (critical)".</li>
+  <li><strong>A summary's deadline</strong> covers everything inside it. A closed summary still shows any missed deadlines it hides.</li>
+  <li><strong>All of them:</strong> click an empty part of the chart, and the Chart tab's Summary counts the deadlines. Click the number missed to select what misses them.</li>
+</ul>
+<div class="note">A milestone linked after a task sits on the day after the task's last day, so give the deadline to the task, or to the summary they're in, when it's the work that has to be done by then.</div>
+
+<h2>Baselines</h2>
+<p>A baseline records the plan you've committed to, so you can see later how far it has slipped.</p>
+<ul>
+  <li><strong>Set:</strong> choose <span class="menu">Edit ▸ Set Baseline</span> (<kbd>Ctrl+Alt+B</kbd>). Every task, milestone, and summary's current dates are recorded, and the baseline is shown.</li>
+  <li><strong>Set for some:</strong> select items and choose <span class="menu">Edit ▸ Set Baseline for Selection</span> (<kbd>Ctrl+Alt+Shift+B</kbd>), for example after adding new work.</li>
+  <li><strong>Clear:</strong> choose <span class="menu">Edit ▸ Clear Baseline</span>.</li>
+</ul>
+<p>Each baselined item's planned dates are drawn as a thin bar (or hollow diamond) beneath it, edged in red once it finishes late. Its Schedule tab gives the planned dates and the variance in days, and the Chart tab summarises the slippage. Show or hide the marks with the baseline button in the toolbar. Work added after the baseline has none, and reads as unplanned.</p>
+
+<h3>Keeping more than one</h3>
+<p>When the plan is agreed again, after a change of scope for example, you can record it without losing the first baseline.</p>
+<ul>
+  <li><strong>Add:</strong> choose <span class="menu">Edit ▸ Add Baseline</span>. The plan is recorded as a further baseline, and the chart is compared with it. (Set Baseline replaces the one you're comparing with instead.)</li>
+  <li><strong>Compare:</strong> choose one from <span class="menu">Edit ▸ Compare With</span>. The marks, the variances, and the summary are all for that one.</li>
+  <li><strong>Name:</strong> click an empty part of the chart, and type a name in the Chart tab's Baseline group, such as "Kickoff".</li>
+  <li><strong>Clear:</strong> Clear Baseline forgets just the one you're comparing with, and the latest of the others takes its place.</li>
+</ul>
+<p>A Microsoft Project file carries them all, up to eleven. A CSV file carries the one you're comparing with.</p>
+<p class="pager"><a href="index.html">Contents</a> · <a href="levelling.html">‹ Resource graph and levelling</a> · <a href="markers.html">Markers: risk, difficulty, and flags ›</a></p>
+</body>
+</html>

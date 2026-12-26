@@ -1,0 +1,853 @@
+{
+  "activeSheetID" : "1DF80001-F3B5-4904-A4E7-1AE96622661A",
+  "formatVersion" : 2,
+  "sheets" : [
+    {
+      "chart" : {
+        "dependencies" : [
+          {
+            "fromID" : "75A1ADC8-677A-4B58-8958-92B7369AB216",
+            "id" : "7198C381-4667-473E-92A1-D86F4FDA2B24",
+            "toID" : "3BB47FC3-8E33-4BA3-B63C-E8CBC73324B1",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "3BB47FC3-8E33-4BA3-B63C-E8CBC73324B1",
+            "id" : "293B8779-87B0-4BBA-A3A9-360C7196ED17",
+            "toID" : "E13E3615-62F4-4338-A0BB-B1B6C7EC417F",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "E13E3615-62F4-4338-A0BB-B1B6C7EC417F",
+            "id" : "6849B93D-7E4D-46CE-AC82-90D09E597ED7",
+            "toID" : "67B8BEE0-4BD3-4F29-A4F9-71577AE981FE",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "67B8BEE0-4BD3-4F29-A4F9-71577AE981FE",
+            "id" : "D0BB69BC-BDA1-4CF5-B22B-065FB50C6B3D",
+            "toID" : "123A40C6-9B3E-47C9-A987-2D75463CF3E5",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "123A40C6-9B3E-47C9-A987-2D75463CF3E5",
+            "id" : "92C46DE0-EFCB-448C-8C27-7441BEDBD4C8",
+            "toID" : "78700726-2BC3-4374-8C2A-A6D99FC553FA",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "78700726-2BC3-4374-8C2A-A6D99FC553FA",
+            "id" : "F8CEC010-CC43-4FBC-8EA8-9323539148A5",
+            "toID" : "C6992D04-71E7-412D-8BD0-D183F2CDF0AC",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "C6992D04-71E7-412D-8BD0-D183F2CDF0AC",
+            "id" : "441E85DC-F14A-4F67-8074-BDFAC5AA0195",
+            "toID" : "F234BEC6-EE53-4FEE-8A21-C186BCC96A3D",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "F234BEC6-EE53-4FEE-8A21-C186BCC96A3D",
+            "id" : "DCEEDCDA-4861-4159-8D00-413DF7E6486B",
+            "toID" : "891ED19F-4910-43BB-9A91-F6499D339E39",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "891ED19F-4910-43BB-9A91-F6499D339E39",
+            "id" : "F2C6A090-E585-4160-97B7-7343DD7F2E71",
+            "toID" : "D812B536-1752-4A14-B5FC-87EABCF7F31C",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "D812B536-1752-4A14-B5FC-87EABCF7F31C",
+            "id" : "F53F2AE5-A114-47C0-BF98-5B8C578D30CA",
+            "toID" : "87C9B31A-E690-49ED-8C0B-D8B1D6415AE3",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "21A63248-5DA8-4F81-A8A9-3A1CA1C75EDF",
+            "id" : "267C1936-2A03-4D91-96C4-771C6D510BD1",
+            "toID" : "F234BEC6-EE53-4FEE-8A21-C186BCC96A3D",
+            "type" : "finishToStart"
+          }
+        ],
+        "holidays" : [
+
+        ],
+        "items" : [
+          {
+            "color" : {
+              "blue" : 0.2,
+              "green" : 0.2,
+              "opacity" : 1,
+              "red" : 0.2
+            },
+            "durationDays" : 12,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "40A178F3-15CC-4996-BD67-6E270B178FE5",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "summary",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Planning",
+            "notes" : "",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 0,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 0,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.6980392156862745,
+              "green" : 0.4470588235294118,
+              "opacity" : 1,
+              "red" : 0
+            },
+            "durationDays" : 5,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "75A1ADC8-677A-4B58-8958-92B7369AB216",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Goals and budget",
+            "notes" : "",
+            "parentID" : "40A178F3-15CC-4996-BD67-6E270B178FE5",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 1,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 0,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.6980392156862745,
+              "green" : 0.4470588235294118,
+              "opacity" : 1,
+              "red" : 0
+            },
+            "deadline" : "2026-01-23",
+            "durationDays" : 5,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "3BB47FC3-8E33-4BA3-B63C-E8CBC73324B1",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Book the venue",
+            "notes" : "",
+            "parentID" : "40A178F3-15CC-4996-BD67-6E270B178FE5",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 2,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 7,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.2,
+              "green" : 0.2,
+              "opacity" : 1,
+              "red" : 0.2
+            },
+            "durationDays" : 19,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "9C22BE37-F519-4203-97FC-49A381FFCEBB",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "summary",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Programme",
+            "notes" : "",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 3,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 14,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.6980392156862745,
+              "green" : 0.4470588235294118,
+              "opacity" : 1,
+              "red" : 0
+            },
+            "deadline" : "2026-02-06",
+            "durationDays" : 12,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "E13E3615-62F4-4338-A0BB-B1B6C7EC417F",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Invite speakers",
+            "notes" : "",
+            "parentID" : "9C22BE37-F519-4203-97FC-49A381FFCEBB",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 4,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 14,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.6980392156862745,
+              "green" : 0.4470588235294118,
+              "opacity" : 1,
+              "red" : 0
+            },
+            "durationDays" : 5,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "67B8BEE0-4BD3-4F29-A4F9-71577AE981FE",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Set programme",
+            "notes" : "",
+            "parentID" : "9C22BE37-F519-4203-97FC-49A381FFCEBB",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 5,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 28,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.2,
+              "green" : 0.2,
+              "opacity" : 1,
+              "red" : 0.2
+            },
+            "durationDays" : 36,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "7DC8DACA-03A9-4DB0-9B2C-8D8FA1DA3957",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "summary",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Promotion",
+            "notes" : "",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 6,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 35,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0,
+              "green" : 0.3686274509803922,
+              "opacity" : 1,
+              "red" : 0.8352941176470589
+            },
+            "durationDays" : 0,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "123A40C6-9B3E-47C9-A987-2D75463CF3E5",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "milestone",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Sign-up opens",
+            "notes" : "",
+            "parentID" : "7DC8DACA-03A9-4DB0-9B2C-8D8FA1DA3957",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 7,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 35,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.6980392156862745,
+              "green" : 0.4470588235294118,
+              "opacity" : 1,
+              "red" : 0
+            },
+            "durationDays" : 32,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "78700726-2BC3-4374-8C2A-A6D99FC553FA",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Promote the event",
+            "notes" : "",
+            "parentID" : "7DC8DACA-03A9-4DB0-9B2C-8D8FA1DA3957",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 8,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 36,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0,
+              "green" : 0.3686274509803922,
+              "opacity" : 1,
+              "red" : 0.8352941176470589
+            },
+            "durationDays" : 0,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "C6992D04-71E7-412D-8BD0-D183F2CDF0AC",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "milestone",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Sign-up closes",
+            "notes" : "",
+            "parentID" : "7DC8DACA-03A9-4DB0-9B2C-8D8FA1DA3957",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 9,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 71,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.2,
+              "green" : 0.2,
+              "opacity" : 1,
+              "red" : 0.2
+            },
+            "durationDays" : 38,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "A27DC6FA-B619-4C37-BEC0-336BF077C3E1",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "summary",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Logistics",
+            "notes" : "",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 10,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 49,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.6980392156862745,
+              "green" : 0.4470588235294118,
+              "opacity" : 1,
+              "red" : 0
+            },
+            "deadline" : "2026-03-06",
+            "durationDays" : 5,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "21A63248-5DA8-4F81-A8A9-3A1CA1C75EDF",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Book catering",
+            "notes" : "",
+            "parentID" : "A27DC6FA-B619-4C37-BEC0-336BF077C3E1",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 11,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 49,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.6980392156862745,
+              "green" : 0.4470588235294118,
+              "opacity" : 1,
+              "red" : 0
+            },
+            "durationDays" : 5,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "F234BEC6-EE53-4FEE-8A21-C186BCC96A3D",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Badges and signs",
+            "notes" : "",
+            "parentID" : "A27DC6FA-B619-4C37-BEC0-336BF077C3E1",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 12,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 77,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.6980392156862745,
+              "green" : 0.4470588235294118,
+              "opacity" : 1,
+              "red" : 0
+            },
+            "durationDays" : 3,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "891ED19F-4910-43BB-9A91-F6499D339E39",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Brief team",
+            "notes" : "",
+            "parentID" : "A27DC6FA-B619-4C37-BEC0-336BF077C3E1",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 13,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 84,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0,
+              "green" : 0.3686274509803922,
+              "opacity" : 1,
+              "red" : 0.8352941176470589
+            },
+            "durationDays" : 0,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "D812B536-1752-4A14-B5FC-87EABCF7F31C",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "milestone",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Event day",
+            "notes" : "",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 14,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 90,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.6980392156862745,
+              "green" : 0.4470588235294118,
+              "opacity" : 1,
+              "red" : 0
+            },
+            "durationDays" : 3,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "87C9B31A-E690-49ED-8C0B-D8B1D6415AE3",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Review",
+            "notes" : "",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 15,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 92,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          }
+        ],
+        "markers" : [
+
+        ],
+        "page" : {
+          "date" : "none",
+          "fiscalYearStartMonth" : 1,
+          "hidesWeekends" : false,
+          "labelPosition" : "automatic",
+          "labelShowsDates" : false,
+          "labelShowsDuration" : false,
+          "labelShowsProgress" : false,
+          "showsLabelColumn" : false,
+          "showsTitleBlock" : false,
+          "slideFrame" : "none",
+          "subtitle" : "",
+          "weekLabels" : "date"
+        },
+        "projectEnd" : "2026-04-13T00:00:00Z",
+        "projectStart" : "2026-01-05T00:00:00Z",
+        "resourceGraphUnit" : "hoursPerDay",
+        "resources" : [
+
+        ],
+        "rowCount" : 17,
+        "rowScale" : 1,
+        "showsBaseline" : false,
+        "showsCriticalPath" : false,
+        "showsMarkers" : true,
+        "showsResourceGraph" : false,
+        "showsTimeline" : false,
+        "theme" : {
+          "barCorners" : "rounded",
+          "barHeight" : 1,
+          "baseID" : "colorBlindSafe",
+          "gridStrength" : 1,
+          "kindColors" : {
+            "arrow" : {
+              "blue" : 0.3333333333333333,
+              "green" : 0.3333333333333333,
+              "opacity" : 1,
+              "red" : 0.3333333333333333
+            },
+            "box" : {
+              "blue" : 0.9725490196078431,
+              "green" : 0.9254901960784314,
+              "opacity" : 1,
+              "red" : 0.8431372549019608
+            },
+            "callout" : {
+              "blue" : 0.7843137254901961,
+              "green" : 0.9647058823529412,
+              "opacity" : 1,
+              "red" : 0.984313725490196
+            },
+            "milestone" : {
+              "blue" : 0,
+              "green" : 0.3686274509803922,
+              "opacity" : 1,
+              "red" : 0.8352941176470589
+            },
+            "separator" : {
+              "blue" : 0.6,
+              "green" : 0.6,
+              "opacity" : 1,
+              "red" : 0.6
+            },
+            "summary" : {
+              "blue" : 0.2,
+              "green" : 0.2,
+              "opacity" : 1,
+              "red" : 0.2
+            },
+            "task" : {
+              "blue" : 0.6980392156862745,
+              "green" : 0.4470588235294118,
+              "opacity" : 1,
+              "red" : 0
+            },
+            "text" : {
+              "blue" : 0.13333333333333333,
+              "green" : 0.13333333333333333,
+              "opacity" : 1,
+              "red" : 0.13333333333333333
+            },
+            "textBox" : {
+              "blue" : 1,
+              "green" : 1,
+              "opacity" : 1,
+              "red" : 1
+            },
+            "timeBar" : {
+              "blue" : 0,
+              "green" : 0.6235294117647059,
+              "opacity" : 1,
+              "red" : 0.9019607843137255
+            }
+          },
+          "linkCorners" : "square",
+          "linkWidth" : 1.5,
+          "milestoneShape" : "diamond",
+          "name" : "Colour-blind Safe",
+          "pageBackground" : {
+            "blue" : 1,
+            "green" : 1,
+            "opacity" : 1,
+            "red" : 1
+          },
+          "palette" : [
+            {
+              "blue" : 0.6980392156862745,
+              "green" : 0.4470588235294118,
+              "opacity" : 1,
+              "red" : 0
+            },
+            {
+              "blue" : 0,
+              "green" : 0.6235294117647059,
+              "opacity" : 1,
+              "red" : 0.9019607843137255
+            },
+            {
+              "blue" : 0.45098039215686275,
+              "green" : 0.6196078431372549,
+              "opacity" : 1,
+              "red" : 0
+            },
+            {
+              "blue" : 0,
+              "green" : 0.3686274509803922,
+              "opacity" : 1,
+              "red" : 0.8352941176470589
+            },
+            {
+              "blue" : 0.6549019607843137,
+              "green" : 0.4745098039215686,
+              "opacity" : 1,
+              "red" : 0.8
+            },
+            {
+              "blue" : 0.9137254901960784,
+              "green" : 0.7058823529411765,
+              "opacity" : 1,
+              "red" : 0.33725490196078434
+            },
+            {
+              "blue" : 0.25882352941176473,
+              "green" : 0.8941176470588236,
+              "opacity" : 1,
+              "red" : 0.9411764705882353
+            },
+            {
+              "blue" : 0,
+              "green" : 0,
+              "opacity" : 1,
+              "red" : 0
+            }
+          ],
+          "progressStyle" : "darkenDone",
+          "statusColors" : {
+            "behind" : {
+              "blue" : 0,
+              "green" : 0.3686274509803922,
+              "opacity" : 1,
+              "red" : 0.8352941176470589
+            },
+            "complete" : {
+              "blue" : 0.45098039215686275,
+              "green" : 0.6196078431372549,
+              "opacity" : 1,
+              "red" : 0
+            },
+            "notStarted" : {
+              "blue" : 0.7333333333333333,
+              "green" : 0.7333333333333333,
+              "opacity" : 1,
+              "red" : 0.7333333333333333
+            },
+            "onTrack" : {
+              "blue" : 0.6980392156862745,
+              "green" : 0.4470588235294118,
+              "opacity" : 1,
+              "red" : 0
+            }
+          },
+          "summaryStyle" : "bracket",
+          "textScale" : 1,
+          "todayLine" : {
+            "blue" : 0,
+            "green" : 0.3686274509803922,
+            "opacity" : 1,
+            "red" : 0.8352941176470589
+          }
+        },
+        "zoom" : 0.75
+      },
+      "id" : "1DF80001-F3B5-4904-A4E7-1AE96622661A",
+      "name" : "Event"
+    }
+  ],
+  "themesLinked" : false
+}

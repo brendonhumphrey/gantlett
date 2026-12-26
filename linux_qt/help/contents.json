@@ -1,0 +1,113 @@
+[
+ {
+  "section": "Getting started",
+  "pages": [
+   {
+    "slug": "welcome",
+    "title": "Welcome to Gantlett"
+   },
+   {
+    "slug": "window",
+    "title": "The Gantlett window"
+   },
+   {
+    "slug": "first-plan",
+    "title": "Build your first plan"
+   }
+  ]
+ },
+ {
+  "section": "Working with charts",
+  "pages": [
+   {
+    "slug": "adding-objects",
+    "title": "Add tasks, milestones, and other objects"
+   },
+   {
+    "slug": "arranging",
+    "title": "Select, move, resize, and arrange"
+   },
+   {
+    "slug": "text-and-labels",
+    "title": "Names, text, and labels"
+   },
+   {
+    "slug": "linking",
+    "title": "Link tasks, and close or open gaps"
+   },
+   {
+    "slug": "scheduling",
+    "title": "Durations, working days, and progress"
+   },
+   {
+    "slug": "resources",
+    "title": "People, teams, and their time"
+   },
+   {
+    "slug": "levelling",
+    "title": "Resource graph and levelling"
+   },
+   {
+    "slug": "critical-path-and-baseline",
+    "title": "Critical path, slack, and baselines"
+   },
+   {
+    "slug": "markers",
+    "title": "Markers: risk, difficulty, and flags"
+   },
+   {
+    "slug": "themes",
+    "title": "Themes, colours, and styles"
+   },
+   {
+    "slug": "time-scale-and-views",
+    "title": "Zoom, time scale, and views"
+   },
+   {
+    "slug": "tabs",
+    "title": "Several charts in one document"
+   },
+   {
+    "slug": "templates",
+    "title": "Start from a template"
+   },
+   {
+    "slug": "presenting",
+    "title": "Titles, slides, printing, and pictures"
+   },
+   {
+    "slug": "import-export",
+    "title": "Import and export schedules"
+   },
+   {
+    "slug": "assistant",
+    "title": "The assistant"
+   },
+   {
+    "slug": "design-check",
+    "title": "Check the design"
+   }
+  ]
+ },
+ {
+  "section": "Reference",
+  "pages": [
+   {
+    "slug": "menus",
+    "title": "Menus"
+   },
+   {
+    "slug": "shortcuts",
+    "title": "Keyboard shortcuts and gestures"
+   },
+   {
+    "slug": "inspector",
+    "title": "The inspector"
+   },
+   {
+    "slug": "toolbar",
+    "title": "The toolbar"
+   }
+  ]
+ }
+]

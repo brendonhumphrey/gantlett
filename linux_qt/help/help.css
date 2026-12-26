@@ -1,0 +1,76 @@
+/* Gantlett's help, shared by the Mac's Help Book and the port's help
+   window. Kept to plain selectors, since Qt's rich-text engine reads only
+   a subset of CSS. */
+
+:root {
+  --text: #1d1d1f;
+  --secondary: #5a5a60;
+  --accent: #2f6fdd;
+  --rule: #d8d8dc;
+  --panel: #f3f4f7;
+  --background: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #ececef;
+    --secondary: #a4a4ab;
+    --accent: #6ea3ff;
+    --rule: #3a3a40;
+    --panel: #26272c;
+    --background: #1c1c1f;
+  }
+}
+
+body {
+  font-family: -apple-system, "Helvetica Neue", "Segoe UI", "Noto Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--background);
+  margin: 0 auto;
+  padding: 20px 28px 28px;
+  max-width: 720px;
+}
+
+h1 { font-size: 24px; margin: 4px 0 12px; }
+h2 { font-size: 17px; margin: 24px 0 6px; }
+h3 { font-size: 14px; margin: 18px 0 4px; }
+p, ul, ol, table { margin: 0 0 10px; }
+li { margin: 2px 0; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+kbd {
+  font-family: -apple-system, "Helvetica Neue", "Segoe UI", sans-serif;
+  font-size: 12px;
+  padding: 1px 5px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--panel);
+  white-space: nowrap;
+}
+
+.menu { font-weight: 600; }
+
+.tip, .note {
+  background: var(--panel);
+  border-left: 3px solid var(--accent);
+  padding: 8px 12px;
+  margin: 12px 0;
+}
+
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--rule); }
+th { color: var(--secondary); font-weight: 600; font-size: 12px; }
+
+ul.contents { list-style: none; padding-left: 0; }
+ul.contents li { margin: 4px 0; }
+
+.pager {
+  margin-top: 28px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  color: var(--secondary);
+  font-size: 12px;
+}

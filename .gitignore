@@ -1,0 +1,16 @@
+# SwiftPM (gantlett-mcp)
+/.build/
+/.swiftpm/
+
+# Personal to each Mac: Xcode window state and scheme order, Finder view settings
+xcuserdata/
+.DS_Store
+
+# Your own signing settings (see Config/Local.xcconfig.example)
+/Config/Local.xcconfig
+
+# The Linux port's build
+/linux_qt/build*/
+
+# The Mac download
+/build-mac/

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <g transform="translate(512 512) scale(1.05) translate(-545 -533)">
+    <g fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+      <!-- finish-to-start: top bar into middle bar -->
+      <path d="M 468 350 H 490 V 512 H 500"/>
+      <!-- start-to-start: top bar's start down to bottom bar's start -->
+      <path d="M 196 402 V 676 H 256"/>
+      <!-- finish-to-start: bottom bar into the milestone -->
+      <path d="M 700 676 H 722"/>
+    </g>
+    <g fill="#FFFFFF">
+      <path d="M 532 512 L 492 487 L 492 537 Z"/>
+      <path d="M 288 676 L 248 651 L 248 701 Z"/>
+      <path d="M 754 676 L 714 651 L 714 701 Z"/>
+    </g>
+  </g>
+</svg>

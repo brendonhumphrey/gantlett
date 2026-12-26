@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durations, working days, and progress</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<h1>Durations, working days, and progress</h1>
+
+<h2>Set a task's dates</h2>
+<p>Drag a task to move it and drag its ends to change its length, or set <strong>Start</strong> and <strong>Duration</strong> in the inspector's Schedule tab. <strong>End</strong> shows the last day of the task.</p>
+
+<h2>Calendar days and working days</h2>
+<p>How a task's duration is counted depends on whether anyone is on it:</p>
+<ul>
+  <li><strong>Nobody on it:</strong> its duration is in calendar days. A five-day task is five columns long, weekends included. This keeps a quick sketch exactly as you drew it.</li>
+  <li><strong>People on it:</strong> its duration is in <em>working days</em>, the days those people work. A five-day task starting on a Thursday, for someone who works Monday to Friday, runs to the following Wednesday. The inspector shows both: "working days · 7 calendar days".</li>
+</ul>
+<p>A day counts when at least one person on the task works it, by their own working week, and it isn't a holiday or their leave. Putting the first person on a task keeps its number of days and reads them as working days, so the task stretches over any weekend inside it. Taking the last person off keeps its dates.</p>
+<p>Such a task never starts on a day nobody on it works: placed or pushed onto a weekend or a holiday, it moves on to the next working day.</p>
+
+<h2>Holidays</h2>
+<p>A chart has its own list of holidays, days nobody on the chart works. Click empty space, and in the Chart tab's <strong>Holidays</strong> group choose a date, give it a name, and click <strong>Add</strong>. Holidays are shaded on the chart like weekends, and working-day tasks, the resource graph, levelling, and links' lags all skip them.</p>
+<p>A person's own days off are their <strong>leave</strong>. See <a href="resources.html">People, teams, and their time</a>.</p>
+
+<h2>Tasks sized by hours of work</h2>
+<p>If you know how much work a task is rather than how long it takes, switch on <strong>Duration from hours of work</strong> in its Schedule tab and enter the hours. Its length is then worked out from who's on it: the hours divided by what they deliver in a day, spread over the days they work. Put a second person on and it gets shorter. The inspector spells out the arithmetic. With nobody on it, it assumes one full-time person.</p>
+<p>A task sized this way has no side handles, since its length isn't yours to drag; change the hours or the people instead.</p>
+
+<h2>Repeat a task</h2>
+<p>For something regular, such as a weekly meeting, make one task or milestone where the first one falls. In its Schedule tab, set <strong>Repeats</strong> to Daily, Weekly, or Monthly, then how often and when it ends. The rest appear on the same row.</p>
+<ul>
+  <li><strong>It's all one object.</strong> Move, resize, recolour, or rename it, and every occurrence follows. You can click or drag any of them.</li>
+  <li><strong>Weekends and holidays:</strong> one that falls on a day off is held on the next working day.</li>
+  <li><strong>Monthly</strong> can be the same date each month, or the same weekday, such as the second Tuesday.</li>
+  <li><strong>People</strong> on it are counted for every occurrence, and <strong>Progress</strong> is of the whole series.</li>
+  <li><strong>Links</strong> go to the first one.</li>
+</ul>
+<p>To change just one of them, choose <strong>Separate Occurrences</strong> in the inspector, or right-click the task and choose it there. Each then becomes a task of its own.</p>
+
+<h2>Progress</h2>
+<p>Set how far through a task or milestone is with <strong>Progress</strong> in its Schedule tab. The bar fills to match. A summary's progress is worked out from what's inside it.</p>
+
+<h2>Summaries</h2>
+<p>A summary's start, finish, and progress come from the items inside it, so it has no dates of its own to set. See <a href="arranging.html">Select, move, resize, and arrange</a>.</p>
+
+<h2>The plan at a glance</h2>
+<p>Click empty space to see the chart's <strong>Summary</strong> in the Chart tab: how many tasks, milestones, and phases it has, the staff, the hours of work, the full-time people that works out to, and how long the plan runs, in calendar and working days.</p>
+<p class="pager"><a href="index.html">Contents</a> · <a href="linking.html">‹ Link tasks, and close or open gaps</a> · <a href="resources.html">People, teams, and their time ›</a></p>
+</body>
+</html>

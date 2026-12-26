@@ -1,0 +1,846 @@
+{
+  "activeSheetID" : "DA02CE33-973F-44A3-B17F-EFC97BD726AE",
+  "formatVersion" : 2,
+  "sheets" : [
+    {
+      "chart" : {
+        "dependencies" : [
+          {
+            "fromID" : "B5F65765-3BD6-40FB-B4BA-45F36DDEA5D7",
+            "id" : "4A05DAED-EE55-4C96-894E-D09E5F05B5BD",
+            "toID" : "85A35A90-0A29-49E7-BFB1-70191538FF13",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "85A35A90-0A29-49E7-BFB1-70191538FF13",
+            "id" : "5669EB5C-19FC-4A82-9A62-8D5B93937899",
+            "toID" : "E2ABAEFC-25AA-4D5A-A7E1-32BCB218FC79",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "E2ABAEFC-25AA-4D5A-A7E1-32BCB218FC79",
+            "id" : "1C900A3F-3259-4823-829B-5B87D41D5F45",
+            "toID" : "96D026AF-471A-4C7E-90A2-DF8548238EEB",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "96D026AF-471A-4C7E-90A2-DF8548238EEB",
+            "id" : "E55827C1-77CA-4A8E-95EB-EC606BC02C35",
+            "toID" : "B24BF146-1D6C-4672-AE99-7A1973356CA5",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "B24BF146-1D6C-4672-AE99-7A1973356CA5",
+            "id" : "632B73C6-0358-43BD-9770-873F313E46CD",
+            "toID" : "32FB204E-B1BC-4647-B7A3-415BB038AA30",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "32FB204E-B1BC-4647-B7A3-415BB038AA30",
+            "id" : "43F4A9FB-4EBE-4DE1-A7B1-9EFD42BBBCD7",
+            "toID" : "BC0CF4C9-86BE-4C5A-933C-3044A4ED04E3",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "BC0CF4C9-86BE-4C5A-933C-3044A4ED04E3",
+            "id" : "BFBF7438-944A-4298-BFB2-A73DBB307195",
+            "toID" : "51C64738-0772-4CD2-90BF-3926962597CB",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "51C64738-0772-4CD2-90BF-3926962597CB",
+            "id" : "1420A91A-28C7-46E9-9884-BE0DD0F069AF",
+            "toID" : "91EA62A0-7985-4078-9608-2A5CFA2A6B57",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "91EA62A0-7985-4078-9608-2A5CFA2A6B57",
+            "id" : "0A804D2A-0EA7-4331-89A0-B311FCBB4FBB",
+            "toID" : "E1A3A234-9D68-4B8E-91AB-C664E06CF5C7",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "AA56A5B7-75EA-4230-9DD2-EBABF6D671B9",
+            "id" : "E111CB92-535E-4BE6-BA2F-E90CA68C0A4D",
+            "toID" : "32FB204E-B1BC-4647-B7A3-415BB038AA30",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "716DEDD2-B78C-42AD-ACBE-FCAEC1F38942",
+            "id" : "31C0E5F6-14F5-468C-A332-36A53B4493A9",
+            "toID" : "BC0CF4C9-86BE-4C5A-933C-3044A4ED04E3",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "BB815A5D-E4AD-44B3-8EDC-456FA3F4AF1E",
+            "id" : "E85A725A-1D2E-47B8-9F31-7A7A0708AD3A",
+            "toID" : "BC0CF4C9-86BE-4C5A-933C-3044A4ED04E3",
+            "type" : "finishToStart"
+          }
+        ],
+        "holidays" : [
+
+        ],
+        "items" : [
+          {
+            "color" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            "durationDays" : 5,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "B5F65765-3BD6-40FB-B4BA-45F36DDEA5D7",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Plan the release",
+            "notes" : "",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 0,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 0,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.29411764705882354,
+              "green" : 0.24705882352941178,
+              "opacity" : 1,
+              "red" : 0.22745098039215686
+            },
+            "durationDays" : 43,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "F15A8637-D8EB-41F0-A6CC-D56A6ED6648A",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "summary",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Development",
+            "notes" : "",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 1,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 7,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            "durationDays" : 12,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "85A35A90-0A29-49E7-BFB1-70191538FF13",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Sprint 1",
+            "notes" : "",
+            "parentID" : "F15A8637-D8EB-41F0-A6CC-D56A6ED6648A",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 2,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 7,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            "durationDays" : 12,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "E2ABAEFC-25AA-4D5A-A7E1-32BCB218FC79",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Sprint 2",
+            "notes" : "",
+            "parentID" : "F15A8637-D8EB-41F0-A6CC-D56A6ED6648A",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 3,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 21,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            "durationDays" : 12,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "96D026AF-471A-4C7E-90A2-DF8548238EEB",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Sprint 3",
+            "notes" : "",
+            "parentID" : "F15A8637-D8EB-41F0-A6CC-D56A6ED6648A",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 4,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 35,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.23921568627450981,
+              "green" : 0.3254901960784314,
+              "opacity" : 1,
+              "red" : 0.8784313725490196
+            },
+            "durationDays" : 0,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "B24BF146-1D6C-4672-AE99-7A1973356CA5",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "milestone",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Feature freeze",
+            "notes" : "",
+            "parentID" : "F15A8637-D8EB-41F0-A6CC-D56A6ED6648A",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 5,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 50,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.29411764705882354,
+              "green" : 0.24705882352941178,
+              "opacity" : 1,
+              "red" : 0.22745098039215686
+            },
+            "durationDays" : 40,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "7613678D-54CB-4D19-9D2B-F8917F78B084",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "summary",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Testing",
+            "notes" : "",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 6,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 21,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            "durationDays" : 12,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "AA56A5B7-75EA-4230-9DD2-EBABF6D671B9",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Write test plan",
+            "notes" : "",
+            "parentID" : "7613678D-54CB-4D19-9D2B-F8917F78B084",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 7,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 21,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            "durationDays" : 10,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "32FB204E-B1BC-4647-B7A3-415BB038AA30",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Regression testing",
+            "notes" : "",
+            "parentID" : "7613678D-54CB-4D19-9D2B-F8917F78B084",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 8,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 51,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            "durationDays" : 5,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "716DEDD2-B78C-42AD-ACBE-FCAEC1F38942",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Fix blockers",
+            "notes" : "",
+            "parentID" : "7613678D-54CB-4D19-9D2B-F8917F78B084",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 9,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 56,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.29411764705882354,
+              "green" : 0.24705882352941178,
+              "opacity" : 1,
+              "red" : 0.22745098039215686
+            },
+            "durationDays" : 19,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "C4AA9916-4AF4-433E-A5D0-504DDA4A805B",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "summary",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Go live",
+            "notes" : "",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 10,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 56,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            "durationDays" : 5,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "BB815A5D-E4AD-44B3-8EDC-456FA3F4AF1E",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Release notes",
+            "notes" : "",
+            "parentID" : "C4AA9916-4AF4-433E-A5D0-504DDA4A805B",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 11,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 56,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.23921568627450981,
+              "green" : 0.3254901960784314,
+              "opacity" : 1,
+              "red" : 0.8784313725490196
+            },
+            "durationDays" : 0,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "BC0CF4C9-86BE-4C5A-933C-3044A4ED04E3",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "milestone",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Go or no-go",
+            "notes" : "",
+            "parentID" : "C4AA9916-4AF4-433E-A5D0-504DDA4A805B",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 12,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 64,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            "durationDays" : 3,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "51C64738-0772-4CD2-90BF-3926962597CB",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Deploy",
+            "notes" : "",
+            "parentID" : "C4AA9916-4AF4-433E-A5D0-504DDA4A805B",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 13,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 65,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.23921568627450981,
+              "green" : 0.3254901960784314,
+              "opacity" : 1,
+              "red" : 0.8784313725490196
+            },
+            "durationDays" : 0,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "91EA62A0-7985-4078-9608-2A5CFA2A6B57",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "milestone",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Release",
+            "notes" : "",
+            "parentID" : "C4AA9916-4AF4-433E-A5D0-504DDA4A805B",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 14,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 71,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            "durationDays" : 3,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "E1A3A234-9D68-4B8E-91AB-C664E06CF5C7",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Support",
+            "notes" : "",
+            "parentID" : "C4AA9916-4AF4-433E-A5D0-504DDA4A805B",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 15,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 72,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          }
+        ],
+        "markers" : [
+
+        ],
+        "page" : {
+          "date" : "none",
+          "fiscalYearStartMonth" : 1,
+          "hidesWeekends" : false,
+          "labelPosition" : "automatic",
+          "labelShowsDates" : false,
+          "labelShowsDuration" : false,
+          "labelShowsProgress" : false,
+          "showsLabelColumn" : false,
+          "showsTitleBlock" : false,
+          "slideFrame" : "none",
+          "subtitle" : "",
+          "weekLabels" : "date"
+        },
+        "projectEnd" : "2026-03-30T00:00:00Z",
+        "projectStart" : "2026-01-05T00:00:00Z",
+        "resourceGraphUnit" : "hoursPerDay",
+        "resources" : [
+
+        ],
+        "rowCount" : 17,
+        "rowScale" : 1,
+        "showsBaseline" : false,
+        "showsCriticalPath" : false,
+        "showsMarkers" : true,
+        "showsResourceGraph" : false,
+        "showsTimeline" : false,
+        "theme" : {
+          "barCorners" : "rounded",
+          "barHeight" : 1,
+          "baseID" : "classic",
+          "gridStrength" : 1,
+          "kindColors" : {
+            "arrow" : {
+              "blue" : 0.39215686274509803,
+              "green" : 0.35294117647058826,
+              "opacity" : 1,
+              "red" : 0.3333333333333333
+            },
+            "box" : {
+              "blue" : 0.9686274509803922,
+              "green" : 0.9254901960784314,
+              "opacity" : 1,
+              "red" : 0.8901960784313725
+            },
+            "callout" : {
+              "blue" : 0.7215686274509804,
+              "green" : 0.9529411764705882,
+              "opacity" : 1,
+              "red" : 1
+            },
+            "milestone" : {
+              "blue" : 0.23921568627450981,
+              "green" : 0.3254901960784314,
+              "opacity" : 1,
+              "red" : 0.8784313725490196
+            },
+            "separator" : {
+              "blue" : 0.596078431372549,
+              "green" : 0.5607843137254902,
+              "opacity" : 1,
+              "red" : 0.5411764705882353
+            },
+            "summary" : {
+              "blue" : 0.29411764705882354,
+              "green" : 0.24705882352941178,
+              "opacity" : 1,
+              "red" : 0.22745098039215686
+            },
+            "task" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            "text" : {
+              "blue" : 0.13333333333333333,
+              "green" : 0.13333333333333333,
+              "opacity" : 1,
+              "red" : 0.13333333333333333
+            },
+            "textBox" : {
+              "blue" : 1,
+              "green" : 1,
+              "opacity" : 1,
+              "red" : 1
+            },
+            "timeBar" : {
+              "blue" : 0.13725490196078433,
+              "green" : 0.6509803921568628,
+              "opacity" : 1,
+              "red" : 0.9607843137254902
+            }
+          },
+          "linkCorners" : "square",
+          "linkWidth" : 1.5,
+          "milestoneShape" : "triangle",
+          "name" : "Classic",
+          "palette" : [
+            {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            {
+              "blue" : 0.4235294117647059,
+              "green" : 0.7215686274509804,
+              "opacity" : 1,
+              "red" : 0.3137254901960784
+            },
+            {
+              "blue" : 0.13725490196078433,
+              "green" : 0.6509803921568628,
+              "opacity" : 1,
+              "red" : 0.9607843137254902
+            },
+            {
+              "blue" : 0.23921568627450981,
+              "green" : 0.3254901960784314,
+              "opacity" : 1,
+              "red" : 0.8784313725490196
+            },
+            {
+              "blue" : 0.7843137254901961,
+              "green" : 0.41568627450980394,
+              "opacity" : 1,
+              "red" : 0.5568627450980392
+            },
+            {
+              "blue" : 0.6588235294117647,
+              "green" : 0.6901960784313725,
+              "opacity" : 1,
+              "red" : 0.16862745098039217
+            },
+            {
+              "blue" : 0.6392156862745098,
+              "green" : 0.43529411764705883,
+              "opacity" : 1,
+              "red" : 0.9098039215686274
+            },
+            {
+              "blue" : 0.29411764705882354,
+              "green" : 0.24705882352941178,
+              "opacity" : 1,
+              "red" : 0.22745098039215686
+            }
+          ],
+          "progressStyle" : "darkenDone",
+          "statusColors" : {
+            "behind" : {
+              "blue" : 0.23921568627450981,
+              "green" : 0.3254901960784314,
+              "opacity" : 1,
+              "red" : 0.8784313725490196
+            },
+            "complete" : {
+              "blue" : 0.4235294117647059,
+              "green" : 0.7215686274509804,
+              "opacity" : 1,
+              "red" : 0.3137254901960784
+            },
+            "notStarted" : {
+              "blue" : 0.7764705882352941,
+              "green" : 0.7450980392156863,
+              "opacity" : 1,
+              "red" : 0.7215686274509804
+            },
+            "onTrack" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            }
+          },
+          "summaryStyle" : "bracket",
+          "textScale" : 1
+        },
+        "zoom" : 0.75
+      },
+      "id" : "DA02CE33-973F-44A3-B17F-EFC97BD726AE",
+      "name" : "Software Release"
+    }
+  ],
+  "themesLinked" : false
+}

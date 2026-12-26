@@ -1,0 +1,129 @@
+# Builds and tests Gantlett for the Mac and Linux. A version's tag (v1.0) also drafts a release
+# with the downloads, to look over and publish by hand.
+#
+# The Mac app is signed and notarised when the "release" environment has these secrets. Without
+# them the draft has no Mac download, and packaging/build-mac.sh can make one to add.
+#   MAC_CERTIFICATE            a Developer ID Application certificate and its key (.p12), in base64
+#   MAC_CERTIFICATE_PASSWORD   the .p12's password
+#   NOTARY_KEY                 an App Store Connect API key (the .p8's text)
+#   NOTARY_KEY_ID, NOTARY_ISSUER
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+jobs:
+  linux:
+    name: Linux (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, runner: ubuntu-24.04 }
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build, test, and package
+        run: linux_qt/packaging/build-appimage.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-${{ matrix.arch }}
+          path: linux_qt/build-appimage/Gantlett-*.AppImage*
+          if-no-files-found: error
+
+  mac:
+    name: Mac
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the app
+        run: >
+          xcodebuild test -quiet -project gantlett.xcodeproj -scheme gantlett -destination 'platform=macOS'
+          -only-testing:gantlettTests CODE_SIGN_IDENTITY=-
+      - name: Test the MCP server
+        run: swift test
+      - name: Package, unsigned
+        run: packaging/build-mac.sh
+
+  mac-release:
+    name: Mac, signed
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: mac
+    runs-on: xcode-27
+    environment: release
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Sign, notarise, and package
+        env:
+          MAC_CERTIFICATE: ${{ secrets.MAC_CERTIFICATE }}
+          MAC_CERTIFICATE_PASSWORD: ${{ secrets.MAC_CERTIFICATE_PASSWORD }}
+          NOTARY_KEY_TEXT: ${{ secrets.NOTARY_KEY }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER: ${{ secrets.NOTARY_ISSUER }}
+        run: |
+          if [ -z "$MAC_CERTIFICATE" ]; then
+            echo "::warning::No signing certificate, so the release has no Mac download."
+            exit 0
+          fi
+          [ -n "$NOTARY_KEY_TEXT" ] || { echo "::error::There's a certificate but no NOTARY_KEY."; exit 1; }
+          umask 077
+          keychain=$RUNNER_TEMP/signing.keychain-db password=$(uuidgen)
+          trap 'security delete-keychain "$keychain" || true; rm -f "$RUNNER_TEMP"/signing.p12 "$RUNNER_TEMP"/notary.p8' EXIT
+          printf %s "$MAC_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/signing.p12"
+          printf '%s\n' "$NOTARY_KEY_TEXT" > "$RUNNER_TEMP/notary.p8"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 7200 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          security import "$RUNNER_TEMP/signing.p12" -k "$keychain" -P "$MAC_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" login.keychain-db
+          SIGN_IDENTITY="Developer ID Application" NOTARY_KEY="$RUNNER_TEMP/notary.p8" packaging/build-mac.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mac
+          path: build-mac/Gantlett-*.dmg*
+          if-no-files-found: ignore
+
+  release:
+    name: Draft the release
+    needs: [linux, mac-release]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: downloads
+          merge-multiple: true
+      - name: Draft it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          cd downloads
+          sha256sum --check ./*.sha256
+          for file in *.AppImage *.dmg; do
+            [ ! -e "$file" ] || [[ $file == Gantlett-"${TAG#v}"-* ]] || { echo "::error::$file isn't version ${TAG#v}"; exit 1; }
+          done
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "Gantlett ${TAG#v}" --generate-notes ./*

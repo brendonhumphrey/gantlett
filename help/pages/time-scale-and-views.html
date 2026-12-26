@@ -1,0 +1,44 @@
+<h1>Zoom, time scale, and views</h1>
+
+<h2>Zoom</h2>
+<ul>
+  <li>Zoom in and out with the toolbar's buttons, {{key:cmd+plus}} and {{key:cmd+minus}}{{mac}}, or by pinching on a trackpad{{/mac}}{{linux}}, Ctrl+scroll, or pinching on a touchpad{{/linux}}. {{key:cmd+0}} goes back to the actual size.</li>
+  <li>{{menu:View>Zoom to Fit}} ({{key:cmd+9}}) zooms so the whole plan is across the window, leaving the row height alone. {{menu:View>Go to Today}} ({{key:cmd+shift+T}}) brings today to the middle.</li>
+  <li>Make rows taller or shorter with the row height buttons{{linux}} or Ctrl+Shift+scroll{{/linux}}, independently of the zoom, so a long plan can be zoomed out to fit without its text shrinking.</li>
+</ul>
+<p>As you zoom out, the dates across the top go from days to weeks, months, quarters, and years.</p>
+
+<h2>Shape the time scale</h2>
+<p>Click empty space and use the <strong>Time Scale</strong> group in the Chart tab:</p>
+<ul>
+  <li><strong>Hide Weekends</strong> folds Saturdays and Sundays out of the chart, so a week is five columns. Only the drawing changes: dates and durations stay the same. Also {{menu:View>Hide Weekends}}.</li>
+  <li><strong>Week Labels</strong> names weeks by their Monday's date, or by week number ("W38").</li>
+  <li><strong>Fiscal Year Starts</strong> sets the month your year begins, so quarters and years are counted from it ("Q1 FY27").</li>
+</ul>
+
+<h2>The navigator</h2>
+<p>The navigator is a strip above the chart showing the whole plan shrunk to fit, with a box around the part on screen. Drag the box, or click anywhere in the strip, to go there. Drag the box's left or right edge to zoom. Show it with the navigator button in the toolbar or {{menu:View>Show Navigator}} ({{key:cmd+alt+N}}). It's a setting of the window, not part of the chart, so it's never printed.</p>
+
+<h2>The timeline</h2>
+<p>The timeline is a band across the top of the page showing just the items you pick out: the key dates at a glance. Add an item by right-clicking it and choosing <strong>Add to Timeline</strong>, or with the Timeline switch in its Schedule tab. Show the band with the timeline button in the toolbar. It's part of the page, so it's saved, copied, and printed with the chart. Click an item on it to select it on the chart.</p>
+
+<h2>Find an item</h2>
+<p>{{menu:Edit>Find>Find…}} ({{key:cmd+F}}) opens a strip above the chart. Type part of a name, and the first match is selected and brought into view.</p>
+<ul>
+  <li>{{key:return}} or {{key:cmd+G}} goes to the next match, and {{key:cmd+shift+G}} to the previous one.</li>
+  <li>Matches inside a collapsed phase, or hidden by a filter, are counted too. Going on to one shows it.</li>
+  <li>{{key:escape}} or <strong>Done</strong> closes the strip, leaving the match selected.</li>
+</ul>
+<p>It looks through the names of tasks, milestones, phases, time bars, and notes on the tab in front.</p>
+
+<h2>Show only what matches</h2>
+<p>{{menu:View>Show Filter}} ({{key:cmd+shift+F}}), or the toolbar's Filter button, opens a strip for choosing what to show: part of a name, whose tasks, which markers, and which status. An item has to meet every choice you make. The phases a match is in show with it, and so do the notes stuck to it.</p>
+<ul>
+  <li>Pictures, printing, and PowerPoint slides show the chart as filtered, so you can filter to one person and send them their part. CSV and Microsoft Project files always carry the whole plan.</li>
+  <li>Dates, progress, the critical path, and the resource graph are still worked out from the whole plan.</li>
+  <li>While a filter is on, you can move things in time but not to another row. Anything you add or change stays in view.</li>
+  <li>The filter belongs to the tab and is saved with it. Click <strong>Done</strong> to turn it off and see everything again.</li>
+</ul>
+
+<h2>Other things to show</h2>
+<p>The View menu also shows or hides the title block, the label column, the critical path, the baseline, the resource graph, markers, the lines joining notes to what they're stuck to, the inspector, and the palettes.</p>

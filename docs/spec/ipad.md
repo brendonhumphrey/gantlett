@@ -1,0 +1,18 @@
+iPad
+==========================
+The macOS target also builds for iPadOS (spike, v0.35 codebase). Everything platform-neutral compiles unchanged, including the model, scheduling, critical path, levelling, timeline, tabs, file format, CSV interchange, SVG renderer, and the assistant's API backend. A `.gantt` file opens from the Files app and renders exactly as on the Mac: tabs, timeline band, critical halos, and the header.
+Where AppKit and UIKit name the same thing differently, `PlatformSupport.swift` says it once: fonts (`PlatformFont`, `PlatformFonts`), colours, the page and workspace backgrounds, the pasteboard, the resize cursor, the Shift key, select-all, and the Escape and Delete keys. Code that genuinely behaves differently per platform stays with its feature behind `#if os(macOS)`, and any new AppKit use should go through the shim or behind such a guard, or the iPad build breaks.
+What the iPad build deliberately lacks, or only stubs, so far:
+- **MSPDI import/export** is built on Foundation's `XMLDocument`, which is macOS-only. On iPad it reports that the format is unavailable. The fix is to read with `XMLParser` and write by string building, both of which work on every platform.
+- **Import/Export file panels** are `NSOpenPanel`/`NSSavePanel` and do nothing on iPad. The fix is SwiftUI's `.fileImporter`/`.fileExporter`, which would then replace the panels on the Mac too.
+- **The Claude Code CLI backend** is macOS-only, since iPadOS doesn't allow launching another program. The iPad's assistant defaults instead to Apple Intelligence on device, which needs no key or account. The assistant's settings are a macOS `Settings` scene with no iPad entry point yet, so that default is also the only backend an iPad can reach, which leaves an iPad with no assistant at all for a chart too large for the on-device model. Attaching a codebase is Mac-only for the same reason. Attaching a sketch image is a file panel with no iPad equivalent yet (a `PhotosPicker`, or the camera, is the natural one).
+- **Templates** (see `templates.md`) have no chooser. The launch screen, beside New Chart, is the natural place for one.
+- **Finder previews and icons** (the Quick Look extensions) are Mac-only. The Files app has the same two extension points, so `ChartPreview` would serve an iPad too. The thumbnail would need a way to draw the SVG, since it relies on AppKit's `NSImage`.
+- **Printing** uses the system print sheet. Having no All/Selection choice, it prints the selection when there is one and the whole chart otherwise.
+Before editing is usable on iPad, rather than merely possible, the canvas needs a touch interaction model. These are design decisions to add to UI Style when they're made:
+- One finger has to mean both "scroll" and "move/marquee". Today a drag on empty canvas starts a marquee, so panning is left to the scroll view's own gesture competing with it.
+- Hover (the staged hover-then-select preview) doesn't exist for a finger, so handles show on selection only.
+- Handles are 7pt; touch needs roughly 44pt hit areas even if they look small.
+- Shift-click has no equivalent: `PlatformKeyboard.isShiftDown` is always false without a hardware keyboard, so multi-select needs its own mode or gesture.
+- Delete, Group, Align, Level, and the other keyboard-only commands need on-screen controls when there's no keyboard.
+- Layout: in 11" portrait the palette column takes about a fifth of the width, and the toolbar truncates its zoom readouts ("20…") and sends everything past row height into its overflow menu. The palette wants to become a "+" menu and the inspector a sheet on compact widths.

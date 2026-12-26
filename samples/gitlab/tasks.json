@@ -1,0 +1,95 @@
+{
+  "tasks": [
+    {
+      "id": 4301,
+      "iid": 11,
+      "title": "Draw it",
+      "state": "opened",
+      "issue_type": "task",
+      "type": "TASK",
+      "start_date": "2027-01-04",
+      "due_date": "2027-01-06",
+      "assignees": [],
+      "milestone": null,
+      "moved_to_id": null,
+      "web_url": "https://gitlab.example.com/tools/planner/-/work_items/11",
+      "task_completion_status": {
+        "count": 0,
+        "completed_count": 0
+      }
+    },
+    {
+      "id": 4302,
+      "iid": 12,
+      "title": "Write it",
+      "state": "opened",
+      "issue_type": "task",
+      "type": "TASK",
+      "start_date": "2027-01-07",
+      "due_date": "2027-01-12",
+      "assignees": [],
+      "milestone": null,
+      "moved_to_id": null,
+      "web_url": "https://gitlab.example.com/tools/planner/-/work_items/12",
+      "task_completion_status": {
+        "count": 0,
+        "completed_count": 0
+      }
+    },
+    {
+      "id": 4303,
+      "iid": 13,
+      "title": "In nothing",
+      "state": "opened",
+      "issue_type": "task",
+      "type": "TASK",
+      "start_date": null,
+      "due_date": null,
+      "assignees": [],
+      "milestone": null,
+      "moved_to_id": null,
+      "web_url": "https://gitlab.example.com/tools/planner/-/work_items/13",
+      "task_completion_status": {
+        "count": 0,
+        "completed_count": 0
+      }
+    },
+    {
+      "id": 4304,
+      "iid": 14,
+      "title": "In one not here",
+      "state": "opened",
+      "issue_type": "task",
+      "type": "TASK",
+      "start_date": "2027-01-11",
+      "due_date": "2027-01-12",
+      "assignees": [],
+      "milestone": {
+        "id": 71,
+        "iid": 1,
+        "project_id": 7,
+        "title": "Beta",
+        "description": "",
+        "state": "active",
+        "created_at": "2026-11-02T09:00:00.000Z",
+        "updated_at": "2026-11-02T09:00:00.000Z",
+        "due_date": "2027-01-29",
+        "start_date": "2027-01-04",
+        "expired": false,
+        "web_url": "https://gitlab.example.com/tools/planner/-/milestones/1"
+      },
+      "moved_to_id": null,
+      "web_url": "https://gitlab.example.com/tools/planner/-/work_items/14",
+      "task_completion_status": {
+        "count": 0,
+        "completed_count": 0
+      }
+    }
+  ],
+  "parents": {
+    "4301": "4201",
+    "4302": "4201",
+    "4303": "",
+    "4304": "9999"
+  }
+}

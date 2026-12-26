@@ -1,0 +1,72 @@
+<h1>Import and export schedules</h1>
+
+<p>To move a plan to or from another tool, Gantlett reads and writes two schedule formats, and reads Excel workbooks. These carry the schedule, not the drawing: every task, milestone, and phase, their dates, links, progress, notes, people, and hours of work. Notes and shapes, colours, fonts, and zoom stay behind. To move the chart as a picture instead, see <a href="presenting.html">Titles, slides, printing, and pictures</a>.</p>
+
+<table>
+  <tr><th>Format</th><th>Use it for</th></tr>
+  <tr><td>Comma-Separated Values (.csv)</td><td>Spreadsheets, ticket exports, and plans typed as a table. One row per task.</td></tr>
+  <tr><td>Microsoft Project XML (.xml)</td><td>Plans going to or from Microsoft Project, and other schedulers that read its XML. Nothing in the schedule is lost, including people's working weeks.</td></tr>
+  <tr><td>Excel workbook (.xlsx)</td><td>Plans kept in Excel. Import only: to give a plan to Excel, export CSV.</td></tr>
+</table>
+
+<h2>Export</h2>
+<p>Choose {{menu:File>Export}}, then the format. What's exported is the tab in front.</p>
+
+<h2>Import</h2>
+<p>Choose {{menu:File>Import…}} ({{key:cmd+shift+I}}) and pick a file. Importing <strong>replaces</strong> the chart on the tab in front, including its notes and shapes, and asks first if there's anything to lose. Other tabs are left alone. If you change your mind, {{key:cmd+Z}} brings the old chart back.</p>
+<p>A file's dates are kept exactly. Links come in as they are, and hold from your next change on.</p>
+
+<h2>A Microsoft Project file</h2>
+<p>Gantlett imports and exports Microsoft Project plans as XML. It doesn't read .mpp files: in Microsoft Project, save the plan as XML first, then choose {{menu:File>Import…}} and pick the .xml file.</p>
+
+<h2>A CSV table</h2>
+<p>The first row names the columns. Gantlett recognises the usual names, including Task (or Name), Start, Finish, Duration, % Complete, Resources (or Owner), Predecessors, Outline Level, and Notes; other columns are ignored.</p>
+<ul>
+  <li><strong>Outline Level</strong> nests rows: 1 is top level, and a row nests under the nearest row above it with a lower level.</li>
+  <li><strong>Predecessors</strong> names earlier rows by number and the kind of link: <code>3FS</code>, <code>3SS</code>.</li>
+  <li><strong>Resources</strong> can give availability as <code>Alice[50%]</code>.</li>
+  <li><strong>Deadline</strong> (or Finish By) is the day a row must finish by. Due Date is read as its finish.</li>
+  <li><strong>Repeats</strong> says how a row repeats, as <code>every 2 weeks until 2027-03-26</code> or <code>every month for 6 times</code>.</li>
+  <li>Markers get columns of their own, headed <code>Marker: Risk (Low / Medium / High)</code>.</li>
+</ul>
+<p>If a file can't be read, Gantlett says which columns or entries it expected.</p>
+
+<h2>An Excel workbook</h2>
+<p>{{menu:File>Import…}} reads the first sheet that has a plan on it, by the same column names as a CSV table. A title and notes can sit above the row of headings, and hidden sheets are passed over.</p>
+<ul>
+  <li>Without an Outline Level column, <strong>grouped rows</strong> nest under the row above them.</li>
+  <li><strong>Formulas</strong> are read as the answers Excel saved.</li>
+  <li>A row with no dates, such as a total, is left out, and you're told which.</li>
+</ul>
+<p>A workbook with a password, or in the older .xls format, has to be saved again as an ordinary .xlsx first.</p>
+
+<h2>Update the chart when the file changes</h2>
+<p>Choose {{menu:File>Update from}} “<em>file name</em>” to read the file again and bring in what's new. Importing a file into the chart again offers the same, as <strong>Update Chart</strong>.</p>
+<ul>
+  <li>Your own changes stay, along with colours, notes, and anything you've added. If the file has changed the same thing, the file's is used, and the strip above the chart lists it.</li>
+  <li>A task that has gone from the file stays on the chart. Click <strong>not in the file</strong> in the strip to select it.</li>
+  <li>A task you've deleted isn't brought back. To have it again, click empty canvas and choose <strong>Bring Them Back</strong> in the inspector.</li>
+</ul>
+<p>{{key:cmd+Z}} undoes an update. This needs an <strong>ID</strong> column with a different ID in every row, and each row has to keep its ID: numbers that only count the rows won't do once a row is added in the middle. To stop a chart being updated from its file, choose <strong>Disconnect</strong> in the same place.</p>
+
+{{mac}}<h2>A picture of a plan</h2>
+<p>{{menu:File>Import…}} also takes a picture: a photo of a whiteboard, a printed schedule, or a screenshot of someone else's plan (PNG, JPEG, HEIC, or TIFF). Its text is read on your Mac, nothing leaves it, and the result is imported like a CSV table:</p>
+<ul>
+  <li>A <strong>table</strong> is read by its column headings, or by what its columns hold.</li>
+  <li>Otherwise each <strong>line</strong> is a task. Two dates are its start and finish, a date and a length ("3 days", "2w") its start and duration, and a date alone makes a milestone. A line with no date follows the one before it. A line ending in a colon ("Build:") starts a phase.</li>
+</ul>
+<p>Reading the first picture can take up to a minute while macOS gets ready. Handwriting is read as well as macOS can read it, so check the result: {{key:cmd+Z}} undoes the import.</p>{{/mac}}
+
+<h2>Issues from GitLab</h2>
+<p>{{menu:File>Connect to GitLab…}} turns a GitLab project's issues into a plan on a new tab. Paste the project's address and an access token (<strong>Create Token…</strong> opens GitLab's page for making one that can only read), choose which issues you want, and press <strong>Connect</strong>. The token is kept in your {{mac}}Keychain{{/mac}}{{linux}}desktop keyring{{/linux}}, never in the chart.</p>
+<ul>
+  <li>Each issue is a task, and each milestone a summary around its issues, with a diamond on its due date.</li>
+  <li>Assignees become resources, a closed issue is 100% complete, and an open one follows its checklist.</li>
+  <li>An issue with a date missing is drawn five working days long.</li>
+</ul>
+<p>An issue that holds tasks in GitLab becomes a summary with those tasks inside it. Drag a task into another issue's summary, or out of one, to move it there too. An issue with no tasks yet isn't a summary, so give it its first one in GitLab, then refresh.</p>
+<p>{{menu:File>Refresh from GitLab}} brings in what has changed since. Your own changes stay. The strip above the chart says what happened; click a part of it to select those tasks. If something changed both here and in GitLab, <strong>Settle Clashes…</strong> lets you choose which to keep. While that list is open, a dashed outline on the chart shows GitLab's dates; click a task in the list to bring it into view. {{key:cmd+Z}} undoes a refresh.</p>
+<p>{{menu:File>Review Changes for GitLab…}} lists what you've changed since the last refresh. Tick what to send, then press <strong>Update</strong>. A dashed outline on the chart shows where GitLab has each ticked task now, with an arrow to where you've moved it. If somebody has changed the same thing in GitLab, it isn't overwritten: you're asked which to keep. This needs a token with the <strong>api</strong> scope, and undoing afterwards doesn't take back what was sent.</p>
+<p>Tasks you've added are listed there too, under <strong>New issues</strong>. Tick one to make an issue from it, with its dates, people, and milestone, and its notes as the description.</p>
+<p>Nothing else is ever sent: changing the plan, or deleting a task, leaves the issue as it was. A deleted task's issue isn't brought back by a refresh.</p>
+<p>Select a task to see its issue at the foot of the inspector's Schedule tab: a link to its page, what you've changed since the last refresh, and <strong>Disconnect</strong>, which keeps the task as an ordinary one. Click empty canvas to choose which issues a refresh brings in, to bring back issues whose tasks you deleted, or to disconnect the whole plan.</p>

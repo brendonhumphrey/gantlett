@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- The app's icon, as Icons::app() in src/ui/Icons.cpp draws it. Change them together. -->
+  <defs>
+    <linearGradient id="field" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1024">
+      <stop offset="0" stop-color="#3D54C7"/>
+      <stop offset="1" stop-color="#171F5C"/>
+    </linearGradient>
+  </defs>
+  <rect x="40" y="40" width="944" height="944" rx="210" fill="url(#field)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M468 350H490V512H500"/>
+    <path d="M196 402V676H256"/>
+    <path d="M700 676H722"/>
+  </g>
+  <g fill="#FFFFFF" fill-opacity=".85">
+    <path d="M532 512L492 487V537Z"/>
+    <path d="M288 676L248 651V701Z"/>
+    <path d="M754 676L714 651V701Z"/>
+  </g>
+  <rect x="152" y="294" width="316" height="112" rx="56" fill="#5EE1FF"/>
+  <rect x="534" y="456" width="330" height="112" rx="56" fill="#5FE3A1"/>
+  <rect x="290" y="620" width="410" height="112" rx="56" fill="#FF6FA8"/>
+  <g fill="#FFFFFF" fill-opacity=".35">
+    <rect x="170" y="304" width="280" height="22" rx="11"/>
+    <rect x="552" y="466" width="294" height="22" rx="11"/>
+    <rect x="308" y="630" width="374" height="22" rx="11"/>
+  </g>
+  <path d="M842 568.48L949.52 676L842 783.52L734.48 676Z" fill="#FFC53D"/>
+</svg>

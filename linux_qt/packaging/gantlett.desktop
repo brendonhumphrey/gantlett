@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Gantlett
+GenericName=Gantt Chart Planner
+Comment=Draw a plan as a Gantt chart
+Exec=gantlett %F
+Icon=gantlett
+Terminal=false
+Categories=Office;ProjectManagement;
+Keywords=gantt;plan;project;schedule;timeline;
+MimeType=application/x-gantlett;
+StartupWMClass=gantlett

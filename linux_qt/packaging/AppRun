@@ -1,0 +1,10 @@
+#!/bin/sh
+# What the AppImage runs: the app, or with --mcp the MCP server, which is in it too.
+here=$(dirname "$(readlink -f "$0")")
+# The desktop's own Qt plugins are for its Qt, not the one in here.
+unset QT_PLUGIN_PATH
+if [ "$1" = "--mcp" ]; then
+    shift
+    exec "$here/usr/bin/gantlett-mcp" "$@"
+fi
+exec "$here/usr/bin/gantlett" "$@"

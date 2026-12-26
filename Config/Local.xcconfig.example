@@ -1,0 +1,8 @@
+// Copy this to Local.xcconfig, which git ignores.
+
+// Your team's ID, from https://developer.apple.com/account (Membership details).
+DEVELOPMENT_TEAM = ABCDE12345
+
+// Only if you distribute your own build: an identifier that's yours. The
+// Quick Look extensions' are made from it.
+// GANTLETT_BUNDLE_ID = com.example.gantlett

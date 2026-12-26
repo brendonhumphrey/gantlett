@@ -1,0 +1,767 @@
+{
+  "activeSheetID" : "52AE1571-B565-44C6-A1DA-554104478EC5",
+  "formatVersion" : 2,
+  "sheets" : [
+    {
+      "chart" : {
+        "colorRule" : {
+          "kind" : "phase"
+        },
+        "dependencies" : [
+          {
+            "fromID" : "58B54F57-4075-44AB-BC27-43F1FCBF8419",
+            "id" : "DEE4835E-8FD0-42D1-BF6A-16200423122C",
+            "toID" : "C8ED6481-E3A9-42CC-ADE1-27633A13E55A",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "C8ED6481-E3A9-42CC-ADE1-27633A13E55A",
+            "id" : "11B9518D-89A5-4553-B5D9-25682A9736BB",
+            "toID" : "ACDF50AF-ECA9-45EC-A0CE-7B11229D11FB",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "ACDF50AF-ECA9-45EC-A0CE-7B11229D11FB",
+            "id" : "4A40C617-ED33-4A5E-BD9C-C2A9D612DD58",
+            "toID" : "DF595E96-4CA1-47C0-924F-432BD787316A",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "DF595E96-4CA1-47C0-924F-432BD787316A",
+            "id" : "5DABFCC9-2295-4D29-B67C-18ADE0911D58",
+            "toID" : "39643155-014B-4AAB-AFBD-606771EFF51C",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "F2379AD9-AE4D-4A83-9358-6D26583EC809",
+            "id" : "2358000C-E27F-4691-8E42-42219EFC1CA4",
+            "toID" : "DC8F597D-653E-4194-9F31-D1C5CD32A4FB",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "DC8F597D-653E-4194-9F31-D1C5CD32A4FB",
+            "id" : "A3F2319F-137C-401C-B0CB-EE1CFEA2C813",
+            "toID" : "E18835A6-BB8B-485C-B6CC-2A86E5DA03AB",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "E18835A6-BB8B-485C-B6CC-2A86E5DA03AB",
+            "id" : "092342E3-2E64-46F3-B2E3-8389276EB74B",
+            "toID" : "DF595E96-4CA1-47C0-924F-432BD787316A",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "5AD46727-FA3C-4C71-8AF5-6A71CE2F9FFE",
+            "id" : "3F972383-C6B3-4943-B285-03B4973F2A8E",
+            "toID" : "62C9DA20-EFBB-4302-8A9A-06C1B8C7843C",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "62C9DA20-EFBB-4302-8A9A-06C1B8C7843C",
+            "id" : "C1DC32C3-B27D-400F-9A93-D3699FE9B468",
+            "toID" : "8363D71B-B8D0-43F6-A23E-4E21954CB06D",
+            "type" : "finishToStart"
+          },
+          {
+            "fromID" : "8363D71B-B8D0-43F6-A23E-4E21954CB06D",
+            "id" : "EA74E8C0-7D46-45B8-AE4B-44EF39A0D58D",
+            "toID" : "DF595E96-4CA1-47C0-924F-432BD787316A",
+            "type" : "finishToStart"
+          }
+        ],
+        "holidays" : [
+
+        ],
+        "items" : [
+          {
+            "color" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            "durationDays" : 40,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "193B429C-6F66-4396-8E45-62CB9D38FA9B",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "summary",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Product",
+            "notes" : "",
+            "percentComplete" : 0,
+            "phaseSlot" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 0,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 0,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            "durationDays" : 19,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "58B54F57-4075-44AB-BC27-43F1FCBF8419",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Finish features",
+            "notes" : "",
+            "parentID" : "193B429C-6F66-4396-8E45-62CB9D38FA9B",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 1,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 0,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            "durationDays" : 12,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "C8ED6481-E3A9-42CC-ADE1-27633A13E55A",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Beta with customers",
+            "notes" : "",
+            "parentID" : "193B429C-6F66-4396-8E45-62CB9D38FA9B",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 2,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 21,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            "durationDays" : 5,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "ACDF50AF-ECA9-45EC-A0CE-7B11229D11FB",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Final fixes",
+            "notes" : "",
+            "parentID" : "193B429C-6F66-4396-8E45-62CB9D38FA9B",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 3,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 35,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.4235294117647059,
+              "green" : 0.7215686274509804,
+              "opacity" : 1,
+              "red" : 0.3137254901960784
+            },
+            "durationDays" : 40,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "D183082E-9E98-4FB5-AB35-868FC3C32C4C",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "summary",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Marketing",
+            "notes" : "",
+            "percentComplete" : 0,
+            "phaseSlot" : 1,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 4,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 0,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.4235294117647059,
+              "green" : 0.7215686274509804,
+              "opacity" : 1,
+              "red" : 0.3137254901960784
+            },
+            "durationDays" : 12,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "F2379AD9-AE4D-4A83-9358-6D26583EC809",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Positioning and messaging",
+            "notes" : "",
+            "parentID" : "D183082E-9E98-4FB5-AB35-868FC3C32C4C",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 5,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 0,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.4235294117647059,
+              "green" : 0.7215686274509804,
+              "opacity" : 1,
+              "red" : 0.3137254901960784
+            },
+            "durationDays" : 19,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "DC8F597D-653E-4194-9F31-D1C5CD32A4FB",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Website and materials",
+            "notes" : "",
+            "parentID" : "D183082E-9E98-4FB5-AB35-868FC3C32C4C",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 6,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 14,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.4235294117647059,
+              "green" : 0.7215686274509804,
+              "opacity" : 1,
+              "red" : 0.3137254901960784
+            },
+            "durationDays" : 5,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "E18835A6-BB8B-485C-B6CC-2A86E5DA03AB",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Press briefings",
+            "notes" : "",
+            "parentID" : "D183082E-9E98-4FB5-AB35-868FC3C32C4C",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 7,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 35,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.13725490196078433,
+              "green" : 0.6509803921568628,
+              "opacity" : 1,
+              "red" : 0.9607843137254902
+            },
+            "durationDays" : 40,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "55092B21-8F63-40F1-B252-F980D4DFCFD0",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "summary",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Sales",
+            "notes" : "",
+            "percentComplete" : 0,
+            "phaseSlot" : 2,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 8,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 0,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.13725490196078433,
+              "green" : 0.6509803921568628,
+              "opacity" : 1,
+              "red" : 0.9607843137254902
+            },
+            "durationDays" : 5,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "5AD46727-FA3C-4C71-8AF5-6A71CE2F9FFE",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Pricing",
+            "notes" : "",
+            "parentID" : "55092B21-8F63-40F1-B252-F980D4DFCFD0",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 9,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 0,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.13725490196078433,
+              "green" : 0.6509803921568628,
+              "opacity" : 1,
+              "red" : 0.9607843137254902
+            },
+            "durationDays" : 12,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "62C9DA20-EFBB-4302-8A9A-06C1B8C7843C",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Sales training",
+            "notes" : "",
+            "parentID" : "55092B21-8F63-40F1-B252-F980D4DFCFD0",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 10,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 21,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.13725490196078433,
+              "green" : 0.6509803921568628,
+              "opacity" : 1,
+              "red" : 0.9607843137254902
+            },
+            "durationDays" : 5,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "8363D71B-B8D0-43F6-A23E-4E21954CB06D",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "First customers",
+            "notes" : "",
+            "parentID" : "55092B21-8F63-40F1-B252-F980D4DFCFD0",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 11,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 35,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.23921568627450981,
+              "green" : 0.3254901960784314,
+              "opacity" : 1,
+              "red" : 0.8784313725490196
+            },
+            "durationDays" : 0,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "DF595E96-4CA1-47C0-924F-432BD787316A",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "milestone",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Launch",
+            "notes" : "",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 12,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 44,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          },
+          {
+            "color" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            "durationDays" : 5,
+            "heightRows" : 1,
+            "horizontalTextAlign" : "center",
+            "id" : "39643155-014B-4AAB-AFBD-606771EFF51C",
+            "isFilled" : true,
+            "isItalic" : false,
+            "isStruckThrough" : false,
+            "isUnderlined" : false,
+            "kind" : "task",
+            "lineSpacing" : 1,
+            "lineWeight" : 2,
+            "markers" : [
+
+            ],
+            "name" : "Review results",
+            "notes" : "",
+            "percentComplete" : 0,
+            "resourceIDs" : [
+
+            ],
+            "rotation" : 0,
+            "row" : 13,
+            "showsOnTimeline" : false,
+            "sizeScale" : 1,
+            "startDay" : 49,
+            "themeColor" : "kind",
+            "verticalTextAlign" : "center"
+          }
+        ],
+        "markers" : [
+
+        ],
+        "page" : {
+          "date" : "none",
+          "fiscalYearStartMonth" : 1,
+          "hidesWeekends" : false,
+          "labelPosition" : "automatic",
+          "labelShowsDates" : false,
+          "labelShowsDuration" : false,
+          "labelShowsProgress" : false,
+          "showsLabelColumn" : false,
+          "showsTitleBlock" : false,
+          "slideFrame" : "none",
+          "subtitle" : "",
+          "weekLabels" : "date"
+        },
+        "projectEnd" : "2026-03-09T00:00:00Z",
+        "projectStart" : "2026-01-05T00:00:00Z",
+        "resourceGraphUnit" : "hoursPerDay",
+        "resources" : [
+
+        ],
+        "rowCount" : 15,
+        "rowScale" : 1,
+        "showsBaseline" : false,
+        "showsCriticalPath" : false,
+        "showsMarkers" : true,
+        "showsResourceGraph" : false,
+        "showsTimeline" : false,
+        "theme" : {
+          "barCorners" : "rounded",
+          "barHeight" : 1,
+          "baseID" : "classic",
+          "gridStrength" : 1,
+          "kindColors" : {
+            "arrow" : {
+              "blue" : 0.39215686274509803,
+              "green" : 0.35294117647058826,
+              "opacity" : 1,
+              "red" : 0.3333333333333333
+            },
+            "box" : {
+              "blue" : 0.9686274509803922,
+              "green" : 0.9254901960784314,
+              "opacity" : 1,
+              "red" : 0.8901960784313725
+            },
+            "callout" : {
+              "blue" : 0.7215686274509804,
+              "green" : 0.9529411764705882,
+              "opacity" : 1,
+              "red" : 1
+            },
+            "milestone" : {
+              "blue" : 0.23921568627450981,
+              "green" : 0.3254901960784314,
+              "opacity" : 1,
+              "red" : 0.8784313725490196
+            },
+            "separator" : {
+              "blue" : 0.596078431372549,
+              "green" : 0.5607843137254902,
+              "opacity" : 1,
+              "red" : 0.5411764705882353
+            },
+            "summary" : {
+              "blue" : 0.29411764705882354,
+              "green" : 0.24705882352941178,
+              "opacity" : 1,
+              "red" : 0.22745098039215686
+            },
+            "task" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            "text" : {
+              "blue" : 0.13333333333333333,
+              "green" : 0.13333333333333333,
+              "opacity" : 1,
+              "red" : 0.13333333333333333
+            },
+            "textBox" : {
+              "blue" : 1,
+              "green" : 1,
+              "opacity" : 1,
+              "red" : 1
+            },
+            "timeBar" : {
+              "blue" : 0.13725490196078433,
+              "green" : 0.6509803921568628,
+              "opacity" : 1,
+              "red" : 0.9607843137254902
+            }
+          },
+          "linkCorners" : "square",
+          "linkWidth" : 1.5,
+          "milestoneShape" : "triangle",
+          "name" : "Classic",
+          "palette" : [
+            {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            },
+            {
+              "blue" : 0.4235294117647059,
+              "green" : 0.7215686274509804,
+              "opacity" : 1,
+              "red" : 0.3137254901960784
+            },
+            {
+              "blue" : 0.13725490196078433,
+              "green" : 0.6509803921568628,
+              "opacity" : 1,
+              "red" : 0.9607843137254902
+            },
+            {
+              "blue" : 0.23921568627450981,
+              "green" : 0.3254901960784314,
+              "opacity" : 1,
+              "red" : 0.8784313725490196
+            },
+            {
+              "blue" : 0.7843137254901961,
+              "green" : 0.41568627450980394,
+              "opacity" : 1,
+              "red" : 0.5568627450980392
+            },
+            {
+              "blue" : 0.6588235294117647,
+              "green" : 0.6901960784313725,
+              "opacity" : 1,
+              "red" : 0.16862745098039217
+            },
+            {
+              "blue" : 0.6392156862745098,
+              "green" : 0.43529411764705883,
+              "opacity" : 1,
+              "red" : 0.9098039215686274
+            },
+            {
+              "blue" : 0.29411764705882354,
+              "green" : 0.24705882352941178,
+              "opacity" : 1,
+              "red" : 0.22745098039215686
+            }
+          ],
+          "progressStyle" : "darkenDone",
+          "statusColors" : {
+            "behind" : {
+              "blue" : 0.23921568627450981,
+              "green" : 0.3254901960784314,
+              "opacity" : 1,
+              "red" : 0.8784313725490196
+            },
+            "complete" : {
+              "blue" : 0.4235294117647059,
+              "green" : 0.7215686274509804,
+              "opacity" : 1,
+              "red" : 0.3137254901960784
+            },
+            "notStarted" : {
+              "blue" : 0.7764705882352941,
+              "green" : 0.7450980392156863,
+              "opacity" : 1,
+              "red" : 0.7215686274509804
+            },
+            "onTrack" : {
+              "blue" : 0.8509803921568627,
+              "green" : 0.5647058823529412,
+              "opacity" : 1,
+              "red" : 0.2901960784313726
+            }
+          },
+          "summaryStyle" : "bracket",
+          "textScale" : 1
+        },
+        "zoom" : 0.65
+      },
+      "id" : "52AE1571-B565-44C6-A1DA-554104478EC5",
+      "name" : "Product Launch"
+    }
+  ],
+  "themesLinked" : false
+}

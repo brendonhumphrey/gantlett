@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select, move, resize, and arrange</title>
+<link rel="stylesheet" href="help.css">
+</head>
+<body>
+<h1>Select, move, resize, and arrange</h1>
+
+<h2>Select</h2>
+<ul>
+  <li>Click an object to select it. Pointing at an object shows its handles before you click.</li>
+  <li>Shift-click to add objects to the selection, or to take one out.</li>
+  <li>Drag across empty space to select everything the rectangle touches.</li>
+  <li><kbd>Ctrl+A</kbd> selects everything on the chart.</li>
+  <li>Click empty space to select nothing. The inspector then shows the chart's own settings.</li>
+</ul>
+
+<h2>Move</h2>
+<p>Drag an object to move it. Tasks and milestones move by whole days and rows, so an object steps from day to day as you drag. Anything linked to what you drag comes along with it, before and after, so the links you see are the ones that hold when you let go. A dashed box shows everything moving together.</p>
+<p>While you drag, yellow guides appear when an edge or centre lines up with another object, and the drag snaps to them.</p>
+<p>To nudge the selection a day or a row at a time, use the arrow keys.</p>
+<p>A task with people on it counts working days, so moving it can change how long it looks: it still takes the same number of working days from wherever it now starts. See <a href="scheduling.html">Durations, working days, and progress</a>.</p>
+
+<h2>Resize</h2>
+<p>Drag the small square handles on an object's edges and corners. Dragging a task's left or right edge changes its start or finish. A task whose length comes from its hours of work, and a summary, have no side handles, since their length is worked out for them.</p>
+<p>A text, callout, or text box can be made as tall as you like from its top and bottom handles. Tasks, milestones, and summaries stay within their row; their top and bottom handles make them bigger or smaller within it.</p>
+
+<h2>Group into a phase</h2>
+<ul>
+  <li><strong>Group:</strong> select two or more items and click the <strong>Group</strong> button that appears by them, or choose <span class="menu">Arrange ▸ Group as Summary Task</span> (<kbd>Ctrl+Alt+G</kbd>). A summary appears above them.</li>
+  <li><strong>Add to a phase:</strong> drag a task onto any of the phase's rows. They light up as one region, a gap opens where the task will go, and a tag says "Add to" the phase. Or select it and press <kbd>Tab</kbd> to put it in the phase above.</li>
+  <li><strong>Take out of a phase:</strong> drag the task clear of the phase's rows, until the tag says "Remove from" the phase. Or press Shift+<kbd>Tab</kbd>.</li>
+  <li><strong>See what's in a phase:</strong> point at its summary bar, or select it.</li>
+  <li><strong>Show the plan at one level:</strong> choose <span class="menu">Arrange ▸ Outline Level</span>. Level 1 shows only your outermost phases, and each level after that opens one more layer. Press <kbd>Ctrl+1</kbd>, <kbd>Ctrl+2</kbd>, and so on to switch quickly.</li>
+  <li><strong>Collapse a phase:</strong> click the round arrow before its summary bar, which shows when you point at the bar. Click it again to open the phase. <span class="menu">Arrange ▸ Collapse All</span> closes every phase, and <span class="menu">Arrange ▸ Expand All</span> opens them. Printing and exporting show the chart as you see it. Several links between a closed phase and the same item show as one line.</li>
+  <li><strong>Ungroup:</strong> select the summary and choose <span class="menu">Arrange ▸ Ungroup</span> (<kbd>Ctrl+Alt+Shift+G</kbd>). Its items stay where they are.</li>
+</ul>
+
+<h2>Split the chart into swimlanes</h2>
+<p>A swimlane is a named band across the whole chart, for one team, supplier, or strand of work. Its heading is at the left. Whatever sits on its rows is in it, so you put something in a lane by dragging it there. That doesn't change its dates, links, or people.</p>
+<ul>
+  <li><strong>Add one:</strong> choose <span class="menu">Insert ▸ Swimlane</span>, or double-click Swimlane in the palette, then type its name. If you select some objects first, the lane goes round them. If they're already in a lane, that lane is split in two. Otherwise you get an empty lane.</li>
+  <li><strong>Add one for each phase:</strong> choose <span class="menu">Insert ▸ Swimlanes from Phases</span>. It's available when the chart has phases and no lanes yet.</li>
+  <li><strong>Rename it:</strong> click its heading and type, or double-click the heading.</li>
+  <li><strong>Make it taller or shorter:</strong> drag the bottom edge of its heading. A lane directly beneath moves with it.</li>
+  <li><strong>Change the order:</strong> drag its heading up or down. Everything in the lane goes with it.</li>
+  <li><strong>Remove it:</strong> click its heading and press <kbd>Delete</kbd>. What was in it stays where it is.</li>
+</ul>
+<p>A lane grows by itself when you group things in it or add to a phase, so work stays in its own lane. Its colour comes from the theme until you choose another in the inspector.</p>
+
+<h2>Line things up</h2>
+<p>With several objects selected, the inspector's Arrange tab can align them, and make them the same width or height.</p>
+<ul>
+  <li><span class="menu">Arrange ▸ Distribute Horizontally</span> and <span class="menu">Arrange ▸ Distribute Vertically</span> space three or more objects evenly between the two outermost, by date or by row.</li>
+  <li><span class="menu">Arrange ▸ Sort Rows by Start Date</span> reorders the chart into a waterfall, each phase above its own items, keeping notes beside what they describe.</li>
+  <li><span class="menu">Arrange ▸ Remove Empty Rows</span> closes up the empty rows.</li>
+  <li><span class="menu">Arrange ▸ Bring to Front</span> and <span class="menu">Arrange ▸ Send to Back</span> change which object draws over which.</li>
+</ul>
+
+<h2>Lock</h2>
+<p>Choose <span class="menu">Arrange ▸ Lock</span> (<kbd>Ctrl+L</kbd>) to stop an object being moved, resized, or deleted by accident. A locked object can still be selected, and shows a dashed outline and no handles. Links, levelling, and the assistant can still move a locked task, since locking only protects it from your own mouse and keyboard. Choose <span class="menu">Arrange ▸ Unlock</span> to free it.</p>
+
+<h2>Copy, paste, and delete</h2>
+<ul>
+  <li><kbd>Ctrl+C</kbd> and <kbd>Ctrl+V</kbd> copy and paste objects, within a chart or to another tab or document.</li>
+  <li><kbd>Delete</kbd> deletes the selection. Deleting a task also deletes its links.</li>
+  <li><span class="menu">Edit ▸ Copy Style</span> (<kbd>Ctrl+Alt+C</kbd>) and <span class="menu">Edit ▸ Paste Style</span> (<kbd>Ctrl+Alt+V</kbd>) copy how an object looks (colour, opacity, font, line weight) to others, without its name or dates.</li>
+</ul>
+<p>Every change can be undone with <kbd>Ctrl+Z</kbd>.</p>
+<p class="pager"><a href="index.html">Contents</a> · <a href="adding-objects.html">‹ Add tasks, milestones, and other objects</a> · <a href="text-and-labels.html">Names, text, and labels ›</a></p>
+</body>
+</html>

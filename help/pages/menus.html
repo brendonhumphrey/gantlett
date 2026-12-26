@@ -1,0 +1,98 @@
+<h1>Menus</h1>
+
+<p>What each menu holds, in order. Shortcuts are listed on <a href="shortcuts.html">Keyboard shortcuts and gestures</a> too.</p>
+
+{{mac}}<h2>Gantlett</h2>
+<table>
+  <tr><td>Settings…</td><td>{{key:cmd+,}}</td><td>Choose who answers the assistant. See <a href="assistant.html">The assistant</a>.</td></tr>
+</table>{{/mac}}
+
+<h2>File</h2>
+<table>
+  {{mac}}<tr><td>New, Open…, Open Recent, Close, Save, Duplicate, Rename…, Move To…</td><td></td><td>The usual document commands.</td></tr>
+  <tr><td>New from Template…</td><td>{{key:cmd+shift+N}}</td><td>Start a chart from a ready-made plan or one of yours. See <a href="templates.html">Start from a template</a>.</td></tr>
+  <tr><td>Save as Template…</td><td></td><td>Keep this document to start new charts from.</td></tr>
+  <tr><td>Revert To</td><td></td><td>Go back to the last saved or last opened version. Undoable.</td></tr>
+  <tr><td>Print…</td><td>{{key:cmd+P}}</td><td>Print the chart, or the selection.</td></tr>{{/mac}}
+{{linux}}  <tr><td>New</td><td>{{key:cmd+N}}</td><td></td></tr>
+  <tr><td>New from Template…</td><td>{{key:cmd+shift+N}}</td><td>Start a chart from a ready-made plan or one of yours. See <a href="templates.html">Start from a template</a>.</td></tr>
+  <tr><td>Open…</td><td>{{key:cmd+O}}</td><td></td></tr>
+  <tr><td>Open Recent</td><td></td><td>Recent charts; Clear Menu empties the list.</td></tr>
+  <tr><td>Save</td><td>{{key:cmd+S}}</td><td></td></tr>
+  <tr><td>Save As…</td><td>{{key:cmd+shift+S}}</td><td></td></tr>
+  <tr><td>Save as Template…</td><td></td><td>Keep this document to start new charts from.</td></tr>{{/linux}}
+  <tr><td>Import…</td><td>{{key:cmd+shift+I}}</td><td>Make the chart from an Excel workbook, a CSV table, {{mac}}a Microsoft Project XML file, or a picture of a plan{{/mac}}{{linux}}or a Microsoft Project XML file{{/linux}}, or update it from one.</td></tr>
+  <tr><td>Update from “<em>file</em>”</td><td></td><td>Read the file the chart was imported from again, and bring in what has changed.</td></tr>
+  <tr><td>Export ▸ Comma-Separated Values (.csv)…</td><td></td><td rowspan="2">Save the schedule for a spreadsheet or another scheduler.</td></tr>
+  <tr><td>Export ▸ Microsoft Project XML (.xml)…</td><td></td></tr>
+  <tr><td>Export ▸ PowerPoint Slide (.pptx)…</td><td></td><td>Save the chart as a slide whose shapes can be edited in PowerPoint.</td></tr>
+  <tr><td>Export ▸ SVG Image, PDF Document, PNG Image…</td><td></td><td>Save the chart as a picture.</td></tr>
+  <tr><td>Connect to GitLab…</td><td></td><td>Make a plan from a GitLab project's issues, on a new tab.</td></tr>
+  <tr><td>Refresh from GitLab</td><td></td><td>Bring in what has changed there since.</td></tr>
+  <tr><td>Review Changes for GitLab…</td><td></td><td>Choose which of your changes to send to its issues.</td></tr>
+{{linux}}  <tr><td>Print…</td><td>{{key:cmd+P}}</td><td>Print the chart, or the selection.</td></tr>
+  <tr><td>Close</td><td>{{key:cmd+W}}</td><td></td></tr>
+  <tr><td>Quit</td><td>{{key:cmd+Q}}</td><td></td></tr>{{/linux}}
+</table>
+
+<h2>Edit</h2>
+<table>
+  <tr><td>Undo, Redo</td><td>{{key:cmd+Z}}, {{mac}}{{key:cmd+shift+Z}}{{/mac}}{{linux}}{{key:cmd+Y}}{{/linux}}</td><td>Each names what it will undo or redo.</td></tr>
+  <tr><td>Cut, Copy, Paste</td><td>{{key:cmd+X}}, {{key:cmd+C}}, {{key:cmd+V}}</td><td>Objects, within a chart or between tabs and documents.</td></tr>
+  <tr><td>Copy Chart</td><td>{{key:cmd+shift+C}}</td><td>Copy the whole chart as a picture, for a slide or document.</td></tr>
+  <tr><td>Copy Style, Paste Style</td><td>{{key:cmd+alt+C}}, {{key:cmd+alt+V}}</td><td>Copy one object's look onto others.</td></tr>
+  <tr><td>Delete</td><td>{{key:delete}}</td><td>Delete the selection.</td></tr>
+  <tr><td>Select All</td><td>{{key:cmd+A}}</td><td>Select everything on the chart.</td></tr>
+  <tr><td>Find ▸ Find…</td><td>{{key:cmd+F}}</td><td>Find an item by name. See <a href="time-scale-and-views.html">Zoom, time scale, and views</a>.</td></tr>
+  <tr><td>Find ▸ Find Next, Find Previous</td><td>{{key:cmd+G}}, {{key:cmd+shift+G}}</td><td>Go through the matches.</td></tr>
+  <tr><td>Level Resources</td><td>{{key:cmd+alt+L}}</td><td>Level the whole chart.</td></tr>
+  <tr><td>Level Selected Tasks</td><td>{{key:cmd+alt+shift+L}}</td><td>Level just the selected tasks.</td></tr>
+  <tr><td>Set Baseline</td><td>{{key:cmd+alt+B}}</td><td>Record every item's dates as the plan.</td></tr>
+  <tr><td>Set Baseline for Selection</td><td>{{key:cmd+alt+shift+B}}</td><td>Record just the selected items' dates.</td></tr>
+  <tr><td>Add Baseline</td><td></td><td>Record the plan as a further baseline, keeping the others.</td></tr>
+  <tr><td>Compare With</td><td></td><td>Choose which baseline the chart is compared with.</td></tr>
+  <tr><td>Clear Baseline</td><td></td><td>Forget the baseline being compared.</td></tr>
+{{linux}}  <tr><td>Preferences…</td><td>{{key:cmd+,}}</td><td>Choose who answers the assistant.</td></tr>{{/linux}}
+</table>
+
+<h2>Insert</h2>
+<p>Task, Milestone, Summary, Text, Separator, Time Bar, Callout, Text Box, Box, Arrow: each adds that object below everything else on the chart. See <a href="adding-objects.html">Add tasks, milestones, and other objects</a>. Swimlane adds a named band of rows, and Swimlanes from Phases adds one for each phase. See <a href="arranging.html">Select, move, resize, and arrange</a>.</p>
+
+<h2>Arrange</h2>
+<table>
+  <tr><td>Group as Summary Task</td><td>{{key:cmd+alt+G}}</td><td>Put the selected items in a new phase.</td></tr>
+  <tr><td>Ungroup</td><td>{{key:cmd+alt+shift+G}}</td><td>Dissolve the selected phase, keeping its items.</td></tr>
+  <tr><td>Indent, Outdent</td><td>{{key:tab}}, Shift+{{key:tab}}</td><td>Put the selected items in the phase above, or take them out a level.</td></tr>
+  <tr><td>Remove from Summary Task</td><td></td><td>Take the selected items out of their phase.</td></tr>
+  <tr><td>Collapse / Expand</td><td>{{key:cmd+E}}</td><td>Hide or show what's in the selected phase.</td></tr>
+  <tr><td>Collapse All, Expand All</td><td></td><td>The same for every phase.</td></tr>
+  <tr><td>Outline Level</td><td>{{key:cmd+1}} to {{key:cmd+8}}</td><td>Show the whole plan down to one level of phases.</td></tr>
+  <tr><td>Bring to Front, Send to Back</td><td>{{key:cmd+shift+]}}, {{key:cmd+shift+[}}</td><td>Change which object draws over which.</td></tr>
+  <tr><td>Lock / Unlock</td><td>{{key:cmd+L}}</td><td>Protect objects from being moved, resized, or deleted.</td></tr>
+  <tr><td>Distribute Horizontally, Distribute Vertically</td><td></td><td>Space three or more objects evenly by date or by row.</td></tr>
+  <tr><td>Sort Rows by Start Date</td><td></td><td>Reorder the chart into a waterfall.</td></tr>
+  <tr><td>Remove Empty Rows</td><td></td><td>Close up the empty rows.</td></tr>
+</table>
+
+<h2>View</h2>
+<table>
+  <tr><td>Zoom In, Zoom Out, Actual Size</td><td>{{key:cmd+plus}}, {{key:cmd+minus}}, {{key:cmd+0}}</td><td>Zoom the dates.</td></tr>
+  <tr><td>Zoom to Fit</td><td>{{key:cmd+9}}</td><td>Zoom the dates so the whole plan is across the window.</td></tr>
+  <tr><td>Go to Today</td><td>{{key:cmd+shift+T}}</td><td>Bring today to the middle of the window.</td></tr>
+  <tr><td>Taller Rows, Shorter Rows</td><td>{{mac}}{{key:cmd+alt+plus}}, {{key:cmd+alt+minus}}{{/mac}}{{linux}}{{key:cmd+alt+=}}, {{key:cmd+alt+minus}}{{/linux}}</td><td>Change the row height.</td></tr>
+  <tr><td>Show Navigator</td><td>{{key:cmd+alt+N}}</td><td>The whole chart in a strip above it.</td></tr>
+  <tr><td>Show Title Block, Show Label Column</td><td></td><td>Bands of the page. See <a href="presenting.html">Titles, slides, printing, and pictures</a> and <a href="text-and-labels.html">Names, text, and labels</a>.</td></tr>
+  <tr><td>Hide Weekends</td><td></td><td>Fold Saturdays and Sundays out of the chart.</td></tr>
+  <tr><td>Show Timeline, Show Critical Path, Show Baseline, Show Resource Graph, Show Markers</td><td></td><td>The chart's overlays and bands.</td></tr>
+  <tr><td>Show Filter</td><td>{{key:cmd+shift+F}}</td><td>Show only what matches a name, person, marker, or status. {{mac}}Hide Filter{{/mac}}{{linux}}Choosing it again{{/linux}} shows everything again.</td></tr>
+  <tr><td>Show All Anchor Lines</td><td></td><td>Lines from every note to what it's stuck to, not only the one you're pointing at.</td></tr>
+  <tr><td>Slide Frame ▸ None, Widescreen 16:9, Standard 4:3</td><td></td><td>Shape the chart's picture for a slide.</td></tr>
+  <tr><td>Show Inspector</td><td>{{key:cmd+alt+I}}</td><td></td></tr>
+  <tr><td>Show Palette</td><td></td><td>The palettes on the left.</td></tr>
+  {{mac}}<tr><td>Show Assistant</td><td>{{key:cmd+alt+A}}</td><td></td></tr>{{/mac}}
+</table>
+{{mac}}<p>Items that show something read Hide instead of Show while it's showing (and Show Weekends while weekends are hidden).</p>{{/mac}}{{linux}}<p>Items that show something are ticked while it's showing. The assistant is opened and closed from its own heading.</p>{{/linux}}
+
+<h2>Help</h2>
+<p>Gantlett Help{{linux}} ({{key:F1}}){{/linux}} opens this help{{mac}}; the Help menu's search field finds pages in it and commands in the menus{{/mac}}.</p>
+<p>About Gantlett{{mac}}, in the Gantlett menu,{{/mac}} gives the version, the licence, the credit for the AI that wrote most of Gantlett, and the disclaimer of warranty.</p>

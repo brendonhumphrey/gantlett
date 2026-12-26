@@ -1,0 +1,8 @@
+// Who the Mac app is signed by, and what it's called to the system. The
+// project's configurations are all based on this file. To use your own, copy
+// Local.xcconfig.example to Local.xcconfig, rather than changing this.
+
+GANTLETT_BUNDLE_ID = org.flatnet.gantlett
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

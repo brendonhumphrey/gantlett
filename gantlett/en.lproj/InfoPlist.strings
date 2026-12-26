@@ -1,0 +1,2 @@
+/* The name in the menu bar and About box. The bundle keeps its product name (gantlett), which its identifier and settings are keyed on. */
+"CFBundleName" = "Gantlett";
