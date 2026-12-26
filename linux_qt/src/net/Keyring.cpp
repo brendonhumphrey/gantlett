@@ -21,7 +21,13 @@ QString trackerAccount(const QString &server) { return QStringLiteral("tracker-t
 void run(QKeychain::Job &job, const QString &account)
 {
     job.setAutoDelete(false);
+#ifdef Q_OS_WIN
+    // Credential Manager files a secret under its key alone, whatever the service, so the key
+    // says whose it is.
+    job.setKey(kService + QLatin1Char(' ') + account);
+#else
     job.setKey(account);
+#endif
     QEventLoop loop;
     QObject::connect(&job, &QKeychain::Job::finished, &loop, &QEventLoop::quit);
     job.start();
@@ -39,6 +45,24 @@ bool isAvailable()
     return true;
 #else
     return memory.has_value();
+#endif
+}
+
+QString place()
+{
+#ifdef Q_OS_WIN
+    return QStringLiteral("Windows Credential Manager");
+#else
+    return QStringLiteral("the desktop keyring");
+#endif
+}
+
+QString unavailable()
+{
+#ifdef Q_OS_WIN
+    return QStringLiteral("This build can't use Windows Credential Manager, having been built without QtKeychain.");
+#else
+    return QStringLiteral("This build has no keyring support. Install QtKeychain (qtkeychain-qt6-devel) and rebuild.");
 #endif
 }
 
@@ -75,7 +99,7 @@ QString write(const QString &account, const QString &secret)
     run(job, account);
     return job.error() == QKeychain::NoError ? QString() : job.errorString();
 #else
-    return QStringLiteral("This build has no keyring support. Install QtKeychain (qtkeychain-qt6-devel) and rebuild.");
+    return unavailable();
 #endif
 }
 

@@ -232,7 +232,7 @@ bool GitLabSync::open(const Connection &c, const QString &why)
             return false;
         }
         if (const QString failed = Keyring::setToken(c.server, token); !failed.isEmpty()) {
-            stop(QStringLiteral("The token couldn't be saved in the keyring: %1").arg(failed));
+            stop(QStringLiteral("The token couldn't be saved in %1: %2").arg(Keyring::place(), failed));
             return false;
         }
     }

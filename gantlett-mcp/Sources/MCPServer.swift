@@ -10,7 +10,7 @@ struct MCPServer {
     /// anything else is offered the newest, per the spec's negotiation.
     static let supportedProtocolVersions = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
     static let serverName = "gantlett"
-    static let serverVersion = "1.0"
+    static let serverVersion = "1.1"
 
     /// Reads requests until stdin closes.
     func run() {

@@ -1,6 +1,7 @@
 #include "PreferencesDialog.h"
 
 #include "ai/Settings.h"
+#include "net/Keyring.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -102,11 +103,10 @@ void PreferencesDialog::updateState()
     const bool api = BackendKind(m_backend->currentData().toInt()) == BackendKind::ApiKey;
     m_apiKey->setEnabled(api && AI::Settings::keyringAvailable());
     if (!AI::Settings::keyringAvailable())
-        m_keyStatus->setText(QStringLiteral("This build has no keyring support, so it can't store an API key. Install "
-                                            "QtKeychain (qtkeychain-qt6-devel) and rebuild."));
+        m_keyStatus->setText(QStringLiteral("There's nowhere safe to keep an API key. ") + Keyring::unavailable());
     else if (api)
         m_keyStatus->setText(AI::Settings::apiKey().isEmpty() ? QStringLiteral("No key saved.")
-                                                              : QStringLiteral("A key is saved in the desktop keyring."));
+                                                              : QStringLiteral("A key is saved in %1.").arg(Keyring::place()));
     else
         m_keyStatus->setText(QStringLiteral("Only used with the Anthropic API Key backend."));
 

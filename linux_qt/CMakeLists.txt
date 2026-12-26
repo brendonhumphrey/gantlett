@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(Gantlett VERSION 1.0 LANGUAGES CXX)
+project(Gantlett VERSION 1.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -10,6 +10,16 @@ find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Svg PrintSupport Xml Netwo
 # The desktop keyring, for the assistant's API key. Optional: without it the API-key backend
 # says so, and the Claude Code CLI backend still works.
 find_package(Qt6Keychain QUIET)
+
+if(MSVC)
+    # Sources are UTF-8 (the UI's curly quotes and ellipses are literals), and M_PI is behind
+    # _USE_MATH_DEFINES on Windows.
+    add_compile_options(/utf-8 /permissive- /Zc:__cplusplus)
+    add_compile_definitions(_USE_MATH_DEFINES NOMINMAX)
+    set(GANTLETT_WARNINGS /W3)
+else()
+    set(GANTLETT_WARNINGS -Wall -Wextra)
+endif()
 
 # The chart itself, without widgets or networking: the model, the assistant's operations,
 # applier, and snapshot, and the layout geometry that settling anchored annotations needs.
@@ -78,7 +88,7 @@ add_library(gantlett_model STATIC
 )
 target_include_directories(gantlett_model PUBLIC src)
 target_link_libraries(gantlett_model PUBLIC Qt6::Core Qt6::Gui Qt6::Xml)
-target_compile_options(gantlett_model PRIVATE -Wall -Wextra)
+target_compile_options(gantlett_model PRIVATE ${GANTLETT_WARNINGS})
 
 # The app, less main.cpp, in a static library so the tests can link it.
 add_library(gantlett_core STATIC
@@ -130,10 +140,15 @@ if(Qt6Keychain_FOUND)
 else()
     message(STATUS "Assistant API key: QtKeychain not found; only the Claude Code CLI backend can be used")
 endif()
-target_compile_options(gantlett_core PRIVATE -Wall -Wextra)
+target_compile_options(gantlett_core PRIVATE ${GANTLETT_WARNINGS})
 target_compile_definitions(gantlett_core PUBLIC GANTLETT_VERSION="${PROJECT_VERSION}")
 
-add_executable(gantlett src/main.cpp)
+add_executable(gantlett WIN32 src/main.cpp)
+if(WIN32)
+    enable_language(RC)
+    configure_file(packaging/gantlett.rc.in gantlett.rc @ONLY)
+    target_sources(gantlett PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/gantlett.rc)
+endif()
 target_link_libraries(gantlett PRIVATE gantlett_core)
 
 # gantlett-mcp: an MCP server (stdio) that reads and edits .gantt files for MCP clients,
@@ -143,7 +158,7 @@ add_library(gantlett_mcp STATIC
     src/mcp/ChartTools.h src/mcp/ChartTools.cpp src/mcp/ChartToolDefinitions.cpp
 )
 target_link_libraries(gantlett_mcp PUBLIC gantlett_model)
-target_compile_options(gantlett_mcp PRIVATE -Wall -Wextra)
+target_compile_options(gantlett_mcp PRIVATE ${GANTLETT_WARNINGS})
 add_executable(gantlett-mcp src/mcp/main.cpp)
 target_link_libraries(gantlett-mcp PRIVATE gantlett_mcp)
 
@@ -151,9 +166,25 @@ target_link_libraries(gantlett-mcp PRIVATE gantlett_mcp)
 # packaging/build-appimage.sh starts from this too.
 include(GNUInstallDirs)
 install(TARGETS gantlett gantlett-mcp RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(FILES packaging/gantlett.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES packaging/gantlett.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/mime/packages)
-install(FILES packaging/gantlett.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+if(WIN32)
+    # Windows has none of that; instead what the programs need goes beside them (Qt's DLLs and
+    # plugins, and the compiler's runtime), with windeployqt, so the folder runs anywhere.
+    qt_generate_deploy_script(TARGET gantlett OUTPUT_SCRIPT gantlett_deploy_script CONTENT "
+qt_deploy_runtime_dependencies(
+    EXECUTABLE \"${CMAKE_INSTALL_BINDIR}/$<TARGET_FILE_NAME:gantlett>\"
+    ADDITIONAL_EXECUTABLES \"${CMAKE_INSTALL_BINDIR}/$<TARGET_FILE_NAME:gantlett-mcp>\"
+    GENERATE_QT_CONF
+    NO_TRANSLATIONS)
+")
+    install(SCRIPT ${gantlett_deploy_script})
+    if(Qt6Keychain_FOUND)   # which windeployqt doesn't know
+        install(FILES $<TARGET_FILE:Qt6Keychain::Qt6Keychain> DESTINATION ${CMAKE_INSTALL_BINDIR})
+    endif()
+else()
+    install(FILES packaging/gantlett.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+    install(FILES packaging/gantlett.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/mime/packages)
+    install(FILES packaging/gantlett.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+endif()
 install(FILES ../LICENSE ../NOTICE DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/gantlett)
 
 enable_testing()
@@ -166,6 +197,15 @@ add_executable(tst_ui tests/tst_ui.cpp)
 target_link_libraries(tst_ui PRIVATE gantlett_core Qt6::Test)
 target_compile_definitions(tst_ui PRIVATE GANTLETT_SAMPLES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../samples")
 add_test(NAME tst_ui COMMAND tst_ui)
+if(WIN32)
+    # What it runs instead of claude.exe, copied elsewhere, so it needs no DLLs of the compiler's.
+    add_executable(stand_in_cli tests/stand_in_cli.cpp)
+    if(MINGW)
+        target_link_options(stand_in_cli PRIVATE -static)
+    endif()
+    add_dependencies(tst_ui stand_in_cli)
+    target_compile_definitions(tst_ui PRIVATE GANTLETT_STAND_IN_CLI="$<TARGET_FILE:stand_in_cli>")
+endif()
 
 add_executable(tst_mcp tests/tst_mcp.cpp)
 target_link_libraries(tst_mcp PRIVATE gantlett_mcp Qt6::Test)
@@ -181,3 +221,9 @@ add_executable(tst_gitlab tests/tst_gitlab.cpp)
 target_link_libraries(tst_gitlab PRIVATE gantlett_core Qt6::Test)
 target_compile_definitions(tst_gitlab PRIVATE GANTLETT_SAMPLES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../samples")
 add_test(NAME tst_gitlab COMMAND tst_gitlab)
+
+if(WIN32)
+    # Windows finds DLLs on PATH, not by rpath, so the tests are pointed at Qt's.
+    set_tests_properties(tst_model tst_ui tst_mcp tst_import tst_gitlab PROPERTIES
+        ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:${QT6_INSTALL_PREFIX}/${QT6_INSTALL_BINS}")
+endif()

@@ -127,13 +127,24 @@ QStringList templateNames(const QVector<ChartTemplate> &templates)
     return out;
 }
 
-// The machine's time zone, as this process sees it, until it goes out of scope.
+// The machine's time zone, as this process sees it, until it goes out of scope. Windows' C
+// runtime doesn't know zones by name, so there it's the zone's standard offset all year, and
+// the clock changes themselves are only tested elsewhere.
 class InTimeZone
 {
 public:
     explicit InTimeZone(const QByteArray &zone) : m_before(qgetenv("TZ")), m_had(qEnvironmentVariableIsSet("TZ"))
     {
+#ifdef Q_OS_WIN
+        // Its sign is POSIX's: how far behind UTC.
+        const QTimeZone named(zone);
+        if (!named.isValid())
+            qFatal("no time zone %s", zone.constData());
+        const int behind = -named.standardTimeOffset(QDateTime::currentDateTimeUtc()) / 60;
+        qputenv("TZ", QStringLiteral("XXX%1%2:%3").arg(behind < 0 ? "-" : "").arg(std::abs(behind) / 60).arg(std::abs(behind) % 60, 2, 10, QLatin1Char('0')).toLatin1());
+#else
         qputenv("TZ", zone);
+#endif
         tzset();
     }
     ~InTimeZone()
@@ -4339,6 +4350,11 @@ private slots:
         // The CLI's progress, from its stream-json tool calls, relative to the codebase.
         const QByteArray read = R"({"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","input":{"file_path":"/src/app/main.cpp"}}]}})";
         QCOMPARE(AI::ClaudeCliBackend::progressStep(read, QStringLiteral("/src/app")), QStringLiteral("Reading main.cpp"));
+#ifdef Q_OS_WIN
+        // Windows' CLI names files natively, and the drive's case is anyone's guess.
+        const QByteArray readNative = R"({"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","input":{"file_path":"c:\\src\\app\\ui\\main.cpp"}}]}})";
+        QCOMPARE(AI::ClaudeCliBackend::progressStep(readNative, QStringLiteral("C:/src/app")), QStringLiteral("Reading ui/main.cpp"));
+#endif
         const QByteArray grep = R"({"type":"assistant","message":{"content":[{"type":"text","text":"hm"},{"type":"tool_use","name":"Grep","input":{"pattern":"Scheduler"}}]}})";
         QCOMPARE(AI::ClaudeCliBackend::progressStep(grep, {}), QStringLiteral("Searching for “Scheduler”"));
         QVERIFY(AI::ClaudeCliBackend::progressStep(R"({"type":"result","result":"x"})", {}).isEmpty());
@@ -8516,7 +8532,13 @@ int main(int argc, char *argv[])
 {
     // The assistant's chart state carries the design review, which measures labels, and text
     // measurement needs a QGuiApplication: the offscreen platform gives it one with no display.
+    // On Windows the offscreen platform finds no fonts, so the native one stands in, as it
+    // does for gantlett-mcp; it opens no windows here.
+#ifdef Q_OS_WIN
+    qputenv("QT_QPA_PLATFORM", "windows");
+#else
     qputenv("QT_QPA_PLATFORM", "offscreen");
+#endif
     QGuiApplication app(argc, argv);
     TestModel test;
     return QTest::qExec(&test, argc, argv);

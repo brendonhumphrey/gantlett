@@ -371,7 +371,11 @@ private slots:
 int main(int argc, char *argv[])
 {
     // As gantlett-mcp itself runs: a QGuiApplication for text measurement, with no display.
+#ifdef Q_OS_WIN
+    qputenv("QT_QPA_PLATFORM", "windows");
+#else
     qputenv("QT_QPA_PLATFORM", "offscreen");
+#endif
     QGuiApplication app(argc, argv);
     TestMcp test;
     return QTest::qExec(&test, argc, argv);

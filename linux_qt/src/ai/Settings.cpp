@@ -21,6 +21,10 @@ const QString kKeyringAccount = QStringLiteral("anthropic-api-key");
 bool isUsable(const QString &path)
 {
     const QFileInfo info(path);
+#ifdef Q_OS_WIN
+    if (info.suffix().compare(QLatin1String("exe"), Qt::CaseInsensitive) != 0)
+        return false;
+#endif
     return info.exists() && info.isFile() && info.isExecutable();
 }
 } // namespace
@@ -63,8 +67,7 @@ QString apiKey() { return Keyring::read(kKeyringAccount); }
 QString setApiKey(const QString &key)
 {
     if (!Keyring::isAvailable())
-        return QStringLiteral("This build has no keyring support, so it can't store an API key. Install QtKeychain "
-                              "(qtkeychain-qt6-devel) and rebuild, or use the Claude Code CLI.");
+        return QStringLiteral("There's nowhere safe to keep an API key. %1 Or use the Claude Code CLI.").arg(Keyring::unavailable());
     return Keyring::write(kKeyringAccount, key.trimmed());
 }
 
@@ -73,6 +76,15 @@ QString locateCli(const QString &override)
     if (!override.isEmpty() && isUsable(override))
         return override;
     const QString home = QDir::homePath();
+#ifdef Q_OS_WIN
+    // Only a real executable. npm's claude.cmd would have cmd.exe re-parse every argument, and
+    // the native installer's claude.exe is where Claude Code on Windows lives by default.
+    for (const QString &path : {home + QStringLiteral("/.local/bin/claude.exe"), home + QStringLiteral("/.claude/local/claude.exe")})
+        if (isUsable(path))
+            return path;
+    const QString found = QStandardPaths::findExecutable(QStringLiteral("claude.exe"));
+    return isUsable(found) ? found : QString();
+#else
     for (const QString &path : {home + QStringLiteral("/.claude/local/claude"), home + QStringLiteral("/.local/bin/claude"),
                                 QStringLiteral("/usr/local/bin/claude"), QStringLiteral("/usr/bin/claude"),
                                 home + QStringLiteral("/.npm-global/bin/claude")})
@@ -86,6 +98,7 @@ QString locateCli(const QString &override)
         return {};
     const QString found = QString::fromUtf8(shell.readAllStandardOutput()).trimmed().split(QLatin1Char('\n')).last().trimmed();
     return isUsable(found) ? found : QString();
+#endif
 }
 
 bool selfTestCli(const QString &path)

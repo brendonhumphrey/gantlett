@@ -104,7 +104,7 @@ GitLabConnectDialog::GitLabConnectDialog(const ChartProject &project, QWidget *p
     // Read from the keyring only once the address is finished: it can ask to be unlocked.
     connect(m_addressField, &QLineEdit::editingFinished, this, [this] {
         m_token = m_address ? Keyring::token(GitLabClient::serverText(m_address->server)) : QString();
-        m_tokenField->setPlaceholderText(m_token.isEmpty() ? QString() : QStringLiteral("Saved in the keyring"));
+        m_tokenField->setPlaceholderText(m_token.isEmpty() ? QString() : QStringLiteral("Saved in %1").arg(Keyring::place()));
         updateState();
     });
     connect(m_tokenField, &QLineEdit::textChanged, this, &GitLabConnectDialog::addressChanged);
@@ -127,9 +127,7 @@ GitLabConnectDialog::GitLabConnectDialog(const ChartProject &project, QWidget *p
     connect(m_milestone, &QLineEdit::textEdited, this, changed);
     addressChanged();
     if (!Keyring::isAvailable())
-        showStatus(QStringLiteral("This build has no keyring support, so it has nowhere safe to keep a token. Install QtKeychain "
-                                  "(qtkeychain-qt6-devel) and rebuild."),
-                   true);
+        showStatus(QStringLiteral("There's nowhere safe to keep a token. ") + Keyring::unavailable(), true);
 }
 
 GitLabConnectDialog::~GitLabConnectDialog() = default;
@@ -258,7 +256,7 @@ void GitLabConnectDialog::fetch()
                          // Kept only now that it's known to work.
                          if (const QString typed = m_tokenField->text().trimmed(); !typed.isEmpty())
                              if (const QString failed = Keyring::setToken(m_connection.server, typed); !failed.isEmpty())
-                                 return showStatus(QStringLiteral("The token couldn't be saved in the keyring: %1").arg(failed), true);
+                                 return showStatus(QStringLiteral("The token couldn't be saved in %1: %2").arg(Keyring::place(), failed), true);
                          m_fetched = *fetched;
                          accept();
                      });

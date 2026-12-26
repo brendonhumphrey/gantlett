@@ -982,16 +982,18 @@ private slots:
 
     void onlyTheLastFiftyFilesAreRemembered()
     {
+        // On Windows an absolute path has a drive.
+        const auto absolute = [](const char *path) { return QFileInfo(QString::fromLatin1(path)).absoluteFilePath(); };
         QVector<QUuid> ids;
         for (int i = 0; i < ImportedFiles::kLimit + 1; ++i) {
             ids << QUuid::createUuid();
             ImportedFiles::note(QStringLiteral("/plans/%1.csv").arg(i), ids.last());
         }
         QCOMPARE(ImportedFiles::path(ids[0]), QString());
-        QCOMPARE(ImportedFiles::path(ids[1]), QStringLiteral("/plans/1.csv"));
+        QCOMPARE(ImportedFiles::path(ids[1]), absolute("/plans/1.csv"));
         ImportedFiles::note("/moved.csv", ids[1]); // again: the newest now, and no more of them
-        QCOMPARE(ImportedFiles::path(ids[1]), QStringLiteral("/moved.csv"));
-        QCOMPARE(ImportedFiles::path(ids[2]), QStringLiteral("/plans/2.csv"));
+        QCOMPARE(ImportedFiles::path(ids[1]), absolute("/moved.csv"));
+        QCOMPARE(ImportedFiles::path(ids[2]), absolute("/plans/2.csv"));
     }
 
     void theInspectorShowsTheImportedFile()

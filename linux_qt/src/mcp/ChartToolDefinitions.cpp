@@ -3,7 +3,7 @@
 #include "ai/PromptBuilder.h"
 
 // The tools' descriptions and schemas, word for word from the Mac's ChartToolDefinitions.swift
-// (change the two together), except where the platforms genuinely differ: the Linux app
+// (change the two together), except where the platforms genuinely differ: the Qt app
 // doesn't yet follow its file, so the instructions say what to do about an open chart.
 namespace ChartTools {
 
@@ -140,7 +140,7 @@ QJsonObject exportChartDefinition()
 const QString &instructions()
 {
     static const QString s = QStringLiteral(
-        "Gantlett is a Gantt chart app for macOS, iPad, and Linux. This server reads and edits its chart "
+        "Gantlett is a Gantt chart app for macOS, iPad, Linux, and Windows. This server reads and edits its chart "
         "files (.gantt) directly, through the app's own model, so an edit made here lands exactly as the app's "
         "built-in assistant would make it.\n\n"
         "Work in this order: read_chart to see a chart and get its revision and handles (#n items, @n resources, "
@@ -148,7 +148,7 @@ const QString &instructions()
         "disk: it's applied, checked, and written as one save. edit_chart returns the new revision, so another "
         "edit can follow; read again whenever you need fresh handles, and always after deleting items. "
         "create_chart makes a new file, and export_chart turns a chart into CSV, Microsoft Project XML, or a PowerPoint slide.\n\n"
-        "Paths are absolute. The Gantlett app on Linux doesn't yet pick up a change made to a chart it has open, "
+        "Paths are absolute. The Gantlett app on Linux and Windows doesn't yet pick up a change made to a chart it has open, "
         "and saving that chart from the app would overwrite the edit, so before editing a chart the person may "
         "have open, ask them to close it and reopen it afterwards. edit_chart refuses to act on a revision that "
         "is no longer what's on disk, rather than guess, so an edit the app has saved meanwhile is never overwritten.");

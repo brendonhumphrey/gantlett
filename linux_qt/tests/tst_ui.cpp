@@ -90,6 +90,11 @@
 #include <QTemporaryDir>
 #include <QTest>
 #include <QToolButton>
+#ifdef Q_OS_WIN
+#include <qt_windows.h>
+#undef near // windows.h's, and names used below
+#undef far
+#endif
 
 namespace {
 
@@ -163,6 +168,8 @@ class TestUi : public QObject
 {
     Q_OBJECT
 
+    QTemporaryDir m_settings;
+
     void shoot(QWidget &w, const QString &name)
     {
         w.resize(300, 900);
@@ -174,6 +181,16 @@ class TestUi : public QObject
     }
 
 private slots:
+    void initTestCase()
+    {
+        // Nothing here touches the person's own preferences, and Windows' registry keeps
+        // nothing for a program that names no organisation.
+        QSettings::setDefaultFormat(QSettings::IniFormat);
+        QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, m_settings.path());
+        QCoreApplication::setOrganizationName(QStringLiteral("GantlettTests"));
+        QVERIFY(QSettings().fileName().startsWith(m_settings.path()));
+    }
+
     // The About box says the licence, the AI credit, and the disclaimer, in the Mac's words
     // (AboutBoxTests there).
     void aboutBoxSaysTheLicence()
@@ -487,6 +504,12 @@ private slots:
             };
             QTimer::singleShot(50, &caught, [] { QDrag::cancel(); }); // should the platform wait for a release
             mouse(QEvent::MouseButtonPress, press, Qt::LeftButton, Qt::LeftButton);
+#ifdef Q_OS_WIN
+            // Windows' starts by waiting for the real mouse, with no timers running, so it would
+            // sit there until someone moved it. Told no button is down, it gives the drag up.
+            const HWND focused = GetFocus();
+            PostMessageW(focused ? focused : reinterpret_cast<HWND>(w.winId()), WM_MOUSEMOVE, 0, 0);
+#endif
             for (int i = 1; i <= 3 && !caught.drag(); ++i)
                 mouse(QEvent::MouseMove, press + QPoint(QApplication::startDragDistance() * i, 0), Qt::NoButton, Qt::LeftButton);
             const QDrag *made = caught.drag();
@@ -1388,12 +1411,18 @@ private slots:
     void assistantAsksBeforeSendingToAnthropic()
     {
         QTemporaryDir dir;
-        const QString cli = dir.filePath(QStringLiteral("claude")), ran = dir.filePath(QStringLiteral("ran"));
+        const QString ran = dir.filePath(QStringLiteral("ran"));
+#ifdef Q_OS_WIN
+        const QString cli = dir.filePath(QStringLiteral("claude.exe"));
+        QVERIFY(QFile::copy(QStringLiteral(GANTLETT_STAND_IN_CLI), cli));
+#else
+        const QString cli = dir.filePath(QStringLiteral("claude"));
         QFile script(cli);
         QVERIFY(script.open(QIODevice::WriteOnly));
         script.write("#!/bin/sh\necho run >> '" + ran.toUtf8() + "'\nexit 1\n");
         script.close();
         QVERIFY(script.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
+#endif
 
         QSettings settings;
         const QStringList keys{QStringLiteral("ai/anthropicConsent"), QStringLiteral("ai/backendKind"), QStringLiteral("ai/cliPathOverride")};
@@ -1407,6 +1436,8 @@ private slots:
         settings.remove(keys[0]);
         AI::Settings::setBackendKind(AI::Settings::BackendKind::ClaudeCli);
         AI::Settings::setCliPathOverride(cli);
+        // Or the turn below would go to the person's real CLI.
+        QCOMPARE(AI::Settings::locateCli(AI::Settings::cliPathOverride()), cli);
         QVERIFY(!AI::Settings::consentGiven());
 
         Document doc(ChartProject::make(ChartModel::makeNew()));

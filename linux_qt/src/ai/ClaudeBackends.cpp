@@ -3,7 +3,9 @@
 #include "JsonExtractor.h"
 #include "PromptBuilder.h"
 #include "Settings.h"
+#include "net/Keyring.h"
 
+#include <QDir>
 #include <QFile>
 #include <QFileInfo>
 #include <QJsonArray>
@@ -26,8 +28,8 @@ AnthropicBackend::AnthropicBackend(QString apiKey, QString modelID, QObject *par
 QString AnthropicBackend::preflight() const
 {
     if (!Settings::keyringAvailable())
-        return QStringLiteral("This build can't store an API key, having no keyring support. Choose the Claude Code CLI in "
-                              "Preferences, or install QtKeychain (qtkeychain-qt6-devel) and rebuild.");
+        return QStringLiteral("There's nowhere safe to keep an API key. %1 Or choose the Claude Code CLI in Preferences.")
+            .arg(Keyring::unavailable());
     return m_apiKey.isEmpty() ? QStringLiteral("No Anthropic API key is set. Add one in Preferences.") : QString();
 }
 
@@ -222,7 +224,7 @@ void ClaudeCliBackend::send(const TurnRequest &request)
     // no MCP servers or slash commands load.
     QString systemPrompt = PromptBuilder::systemPrompt();
     QString tools = imagePaths.isEmpty() ? QString() : QStringLiteral("Read");
-    QStringList args{QStringLiteral("-p"), buildPrompt(request, imagePaths)};
+    QStringList args{QStringLiteral("-p")};
     if (!m_codebase.isEmpty()) {
         systemPrompt += QStringLiteral("\n\n") + PromptBuilder::codebaseInstructions(m_codebase);
         tools = QStringLiteral("Read,Glob,Grep");
@@ -230,12 +232,27 @@ void ClaudeCliBackend::send(const TurnRequest &request)
             args << QStringLiteral("--add-dir") << m_workDir->path();
     }
     systemPrompt += QStringLiteral("\n\n") + PromptBuilder::cliResponseFormatInstructions();
-    args << QStringLiteral("--system-prompt") << systemPrompt << QStringLiteral("--tools") << tools
+    // The prompts go by file and stdin rather than as arguments: with the chart in them they
+    // outgrow Windows' 32K command line, and no chart or chat text should be parsed as one.
+    const QString systemPromptPath = m_workDir->filePath(QStringLiteral("system-prompt.txt"));
+    QFile promptFile(systemPromptPath);
+    if (!promptFile.open(QIODevice::WriteOnly) || promptFile.write(systemPrompt.toUtf8()) < 0) {
+        m_timeout.stop();
+        m_process->disconnect(this);
+        m_process->deleteLater();
+        m_workDir.reset();
+        emit failed(QStringLiteral("Couldn't write the assistant's instructions for the Claude Code CLI."));
+        return;
+    }
+    promptFile.close();
+    args << QStringLiteral("--system-prompt-file") << systemPromptPath << QStringLiteral("--tools") << tools
          << QStringLiteral("--setting-sources") << QStringLiteral("user") << QStringLiteral("--no-session-persistence")
          << QStringLiteral("--strict-mcp-config") << QStringLiteral("--disable-slash-commands")
          << QStringLiteral("--output-format") << QStringLiteral("stream-json") << QStringLiteral("--verbose")
          << QStringLiteral("--model") << m_modelID;
     m_process->start(executable, args);
+    m_process->write(buildPrompt(request, imagePaths).toUtf8());
+    m_process->closeWriteChannel();
 }
 
 void ClaudeCliBackend::cancel()
@@ -244,6 +261,9 @@ void ClaudeCliBackend::cancel()
     if (m_process) {
         m_process->disconnect(this);
         m_process->kill();
+        // Windows won't remove a directory a process is still running in, and the kill is
+        // asynchronous there, so let it land before the working directory goes.
+        m_process->waitForFinished(2000);
         m_process->deleteLater();
     }
     m_workDir.reset();
@@ -295,8 +315,17 @@ QString ClaudeCliBackend::progressStep(const QByteArray &line, const QString &ro
     if (event.value(QStringLiteral("type")).toString() != QLatin1String("assistant"))
         return {};
     const QJsonArray content = event.value(QStringLiteral("message")).toObject().value(QStringLiteral("content")).toArray();
-    const auto relative = [&](const QString &path) {
-        return !root.isEmpty() && path.startsWith(root + QLatin1Char('/')) ? path.mid(root.size() + 1) : path;
+    // The CLI names files natively (C:\src\app\main.cpp on Windows, where case doesn't matter
+    // either), and the root is held with '/'.
+#ifdef Q_OS_WIN
+    constexpr Qt::CaseSensitivity pathCase = Qt::CaseInsensitive;
+#else
+    constexpr Qt::CaseSensitivity pathCase = Qt::CaseSensitive;
+#endif
+    const QString prefix = QDir::fromNativeSeparators(root) + QLatin1Char('/');
+    const auto relative = [&](const QString &native) {
+        const QString path = QDir::fromNativeSeparators(native);
+        return !root.isEmpty() && path.startsWith(prefix, pathCase) ? path.mid(prefix.size()) : path;
     };
     for (qsizetype i = content.size() - 1; i >= 0; --i) {
         const QJsonObject block = content.at(i).toObject();

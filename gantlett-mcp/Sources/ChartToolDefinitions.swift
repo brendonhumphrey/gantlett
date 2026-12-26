@@ -8,7 +8,7 @@ extension ChartTools {
     /// which every client shows the model, where not every client passes
     /// server instructions on.
     static let instructions = """
-    Gantlett is a Gantt chart app for macOS, iPad, and Linux. This server reads and edits its chart \
+    Gantlett is a Gantt chart app for macOS, iPad, Linux, and Windows. This server reads and edits its chart \
     files (.gantt) directly, through the app's own model, so an edit made here lands exactly as the app's \
     built-in assistant would make it.
 

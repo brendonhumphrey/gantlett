@@ -2,11 +2,16 @@
 
 #include <QString>
 
-// Secrets in the desktop keyring, through QtKeychain when the build has it: the assistant's
+// Secrets in the desktop keyring (on Windows, Credential Manager), through QtKeychain when the
+// build has it: the assistant's
 // API key and trackers' tokens. Never in a settings file, and never in a chart.
 namespace Keyring {
 
 bool isAvailable();
+// What the person calls it, to finish "saved in …".
+QString place();
+// Why there's nowhere to keep a secret, for a build without QtKeychain.
+QString unavailable();
 // Empty when there's none, or it couldn't be read.
 QString read(const QString &account);
 // Returns an error message, or empty on success. An empty secret removes it.

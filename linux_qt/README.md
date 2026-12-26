@@ -1,6 +1,6 @@
 Gantlett for Linux
 ==========================
-This is the Linux port of Gantlett: a C++20 / Qt 6 Widgets reimplementation of the macOS app in `../gantlett/`. It reads and writes the same `.gantt` files.
+This is the Linux port of Gantlett: a C++20 / Qt 6 Widgets reimplementation of the macOS app in `../gantlett/`. The same sources build for Windows (see Windows below), and what's said of Linux here holds there unless it says otherwise. It reads and writes the same `.gantt` files.
 
 What the product does is specified once for every platform, in [`../docs/spec/`](../docs/spec/). This file covers only what is specific to the port: how it's built and structured, how the specification's Swift names map onto Qt, and where the port deliberately differs. Where the two disagree about behaviour, the specification wins.
 
@@ -31,7 +31,28 @@ Installing & packaging
 
 In an AppImage the app looks like Qt's own Fusion style rather than the desktop's (Breeze, say), since a desktop's style is made for that desktop's Qt. It still follows light and dark, and uses the desktop's file dialogs.
 
-The icon is `packaging/gantlett.svg`, drawn as `Icons::app` draws it. Change them together.
+The icon is `packaging/gantlett.svg`, drawn as `Icons::app` draws it, and `packaging/gantlett.ico`, the same at 16 to 256 pixels for the Windows programs. Change them together.
+
+Windows
+==========================
+`packaging/build-windows.ps1` builds the installer, `build-windows\Gantlett-<version>-windows-x64.exe`, and its checksum:
+```
+powershell -ExecutionPolicy Bypass -File packaging\build-windows.ps1
+```
+It needs Git, Inno Setup 6, and Qt's `mingw_64` kit with the MinGW, CMake, and Ninja its installer offers, and builds QtKeychain itself. On a machine without Qt's installer, `packaging/get-qt-windows.ps1` fetches the kit and MinGW first, which is how GitHub builds what's released. The tests run on the way, with one that puts an entry in Credential Manager and removes it, and what's to be installed is checked with Qt nowhere on `PATH`. The installer (`packaging/gantlett.iss`) puts Gantlett in for the person alone unless they ask for everyone, and opens `.gantt` files in it. It isn't signed, so Windows warns about it.
+
+To work on it by hand: the same sources build against Qt 6, linked dynamically, with its DLLs beside the programs. With Qt's `mingw_64` kit and the MinGW, CMake, and Ninja its installer offers, from this directory:
+```
+set PATH=C:\Qt\Tools\mingw1310_64\bin;C:\Qt\Tools\Ninja;C:\Qt\Tools\CMake_64\bin;%PATH%
+cmake -S . -B build-mingw -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=C:\Qt\6.11.2\mingw_64
+cmake --build build-mingw
+ctest --test-dir build-mingw --output-on-failure      # finds Qt's DLLs by itself
+cmake --install build-mingw --prefix C:\Gantlett      # bin\gantlett.exe, bin\gantlett-mcp.exe, Qt's DLLs and plugins
+```
+MSVC has its flags in `CMakeLists.txt` but hasn't been built. The installed folder runs anywhere, through `windeployqt`; the programs in the build folder need Qt's `bin` on `PATH`.
+- The assistant's CLI backend runs only a real `claude.exe` (Claude Code's native installer), never npm's `claude.cmd`, since `cmd.exe` would re-parse its arguments. The prompt goes to it on stdin and the system prompt as a file on every platform, which also keeps it under Windows' 32K command line. The CLI names files natively (`C:\…\main.cpp`), so its progress lines are made relative to the codebase ignoring separators and case.
+- `gantlett-mcp` runs on Qt's `windows` platform rather than `offscreen`, which finds no fonts there. It opens no windows. Its stdio is binary, so line endings aren't translated.
+- The assistant's API key and a GitLab token are kept in Credential Manager, through QtKeychain, which Qt's installer doesn't provide, so a build made by hand goes without. Credential Manager files a secret under its key alone, so there the key starts with "Gantlett".
 
 Architecture
 ==========================
@@ -40,7 +61,7 @@ Architecture
 - `src/doc/Document`: owns the model, a `QUndoStack`, and the selection. Every edit goes through `Document::apply(name, lambda, mergeKey)`. The lambda mutates a copy, the copy is normalised (rollup, then dependency floors), and a snapshot command is pushed. Edits sharing a `mergeKey` (a slider drag, wheel zoom) collapse into one undo step. This is the counterpart of `ContentView.setChart`/`setProject` on macOS.
 - `src/render/`: `ChartMetrics` (date/row ↔ page coordinates and header resolution), `Geometry` (frames, handles, hit tests, dependency routing), `TextRender` (the single label-typography resolver), `ChartRenderer` (paints a chart with QPainter), `ClipboardExport` (SVG / PDF / PNG), and `ChartPicture` (the cropped picture Copy Chart, Print, and Export share). The same renderer paints the canvas, the clipboard formats, and print, so they can't drift. This is stronger than the macOS app, which draws each of those twice (SwiftUI and SVG) from shared geometry.
 - `src/net/`: `GitLabClient`, which reads a project's issues for `model/GitLab` to settle, and changes or makes the ones the person ticked. It's the only thing that talks to a tracker, and a token goes nowhere but the server it was given for. `Keyring` keeps those tokens and the assistant's API key; tests call `Keyring::useMemoryForTests()`.
-- `src/mcp/`: `gantlett-mcp`. `McpServer` (JSON-RPC over stdio), `ChartTools` (the four tools), and `ChartToolDefinitions` (their descriptions and schemas, word for word from the Mac's). It runs a `QGuiApplication` on the offscreen platform, since laying a chart out measures text.
+- `src/mcp/`: `gantlett-mcp`. `McpServer` (JSON-RPC over stdio), `ChartTools` (the four tools), and `ChartToolDefinitions` (their descriptions and schemas, word for word from the Mac's). It runs a `QGuiApplication` on the offscreen platform (the native one on Windows), since laying a chart out measures text.
 - `src/ui/`: `CanvasView` (floating page, all mouse and keyboard gestures, in-place editing, palette drops), `Inspector` (tabbed format panel), `Palette`, `GitLabSync` (connecting and refreshing, and the strip that reports it) with its `GitLabDialogs`, `Importer` (importing a file, updating from it, and its strip), `MainWindow`, and `Icons` (drawn in code).
 
 Gesture rule: a live drag preview and its commit are produced by the same `compute*` function in `CanvasView`, which calls `Operations`/`Scheduler`. The preview model is simply what gets painted.

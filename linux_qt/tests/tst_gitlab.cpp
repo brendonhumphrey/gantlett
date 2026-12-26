@@ -25,6 +25,7 @@
 #include <QTimer>
 #include <QTreeWidget>
 #include <QUrlQuery>
+#include <QUuid>
 
 namespace {
 
@@ -268,6 +269,23 @@ class TestGitLab : public QObject
 {
     Q_OBJECT
 private slots:
+    // The real store, with an account of its own that it removes. Asked for by name, since it's
+    // the person's (packaging/build-windows.ps1 asks). First, before anything keeps secrets in memory.
+    void liveKeyring()
+    {
+        if (!qEnvironmentVariableIsSet("GANTLETT_LIVE_KEYRING"))
+            QSKIP("set GANTLETT_LIVE_KEYRING=1 to try the desktop's own keyring");
+        QVERIFY2(Keyring::isAvailable(), qPrintable(Keyring::unavailable()));
+        const QString account = QStringLiteral("test ") + QUuid::createUuid().toString(QUuid::WithoutBraces);
+        const QString secret = QStringLiteral("not a secret, é");
+        QVERIFY(Keyring::read(account).isEmpty());
+        QCOMPARE(Keyring::write(account, secret), QString());
+        const QString kept = Keyring::read(account);
+        QCOMPARE(Keyring::write(account, {}), QString());
+        QCOMPARE(kept, secret);
+        QVERIFY(Keyring::read(account).isEmpty());
+    }
+
     void addressesFromABrowser_data()
     {
         QTest::addColumn<QString>("text");

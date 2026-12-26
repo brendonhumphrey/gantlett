@@ -19,7 +19,7 @@ The [releases page](https://github.com/brendonhumphrey/gantlett/releases) has ch
 | Folder | What it is |
 |---|---|
 | `gantlett/` | The macOS and iPad app (SwiftUI), and the reference implementation. Build it with `gantlett.xcodeproj`. |
-| `linux_qt/` | The Linux port (C++20, Qt 6 Widgets). [Its README](linux_qt/README.md) covers building it. |
+| `linux_qt/` | The Linux and Windows port (C++20, Qt 6 Widgets). [Its README](linux_qt/README.md) covers building it. |
 | `gantlett-mcp/` | An MCP server that reads and edits `.gantt` files. See [its README](gantlett-mcp/README.md). |
 | `docs/spec/` | The product's specification, one file per area. |
 | `help/` | The source of both apps' help pages. |
@@ -50,6 +50,8 @@ cmake --build build
 ./build/gantlett
 ```
 
+**Windows.** Needs Git, Inno Setup 6, and Qt 6's MinGW kit from Qt's installer. `linux_qt/packaging/build-windows.ps1` builds the app, tests it, and makes its installer. [The port's README](linux_qt/README.md) has the details.
+
 What the apps send, and to whom, is in the [privacy policy](docs/PRIVACY.md).
 
 ## Built with AI
@@ -68,4 +70,4 @@ Copyright 2026 Brendon Humphrey
 
 Licensed under the [Apache License, Version 2.0](LICENSE). If you redistribute Gantlett or something derived from it, the license requires you to pass on the attributions in [`NOTICE`](NOTICE), including the AI credit.
 
-The Linux port uses Qt 6 and, optionally, QtKeychain. Neither is included here, and each has its own license.
+The Linux and Windows port uses Qt 6 and, optionally, QtKeychain. Neither is included here, and each has its own license.

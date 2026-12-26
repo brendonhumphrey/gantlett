@@ -11,7 +11,7 @@ The assistant is optional. You choose who answers it in Settings:
 - **Apple Intelligence (on device)**, on Mac and iPad, runs on your device. Your chart and messages don't leave it.
 - **Claude (Anthropic API key, or the Claude Code command-line tool in copies of Gantlett downloaded directly)** is provided by Anthropic. To answer, Gantlett sends Anthropic what you type, any picture you attach, and the contents of the chart you're working on (every tab's items, names, dates, notes, resources, and markers), and, if you've attached a codebase, the files the assistant reads from it. It's sent over an encrypted connection, using your own API key or Claude account, and Anthropic handles it under the terms and privacy policy of that key or account (see anthropic.com/legal). Gantlett asks before the first message it sends to Anthropic, and sends nothing until you allow it. You can withdraw that in Settings (Preferences on Linux), where turning off **Allow sending charts to Anthropic** makes it ask again.
 
-Your Anthropic API key is stored in your device's Keychain (on Linux, your desktop's keyring) and sent only to Anthropic.
+Your Anthropic API key is stored in your device's Keychain (on Linux, your desktop's keyring; on Windows, Credential Manager) and sent only to Anthropic.
 
 ## GitLab
 
