@@ -357,6 +357,7 @@ struct FileImportTests {
         var fixture = try Fixture(Data(table("2026-01-09").utf8))
         let started = ContinuousClock.now
         #expect(try fixture.update(table("2026-01-12")).updated.count == 1000)
-        #expect(ContinuousClock.now - started < .seconds(5))
+        // 3.5 seconds on an M-series Mac, unoptimised, and GitHub's are slower.
+        #expect(ContinuousClock.now - started < .seconds(20))
     }
 }

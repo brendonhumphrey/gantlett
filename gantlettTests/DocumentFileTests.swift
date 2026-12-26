@@ -86,11 +86,15 @@ struct DocumentFileTests {
             let noticed = try await withThrowingTaskGroup(of: Bool.self) { group in
                 group.addTask { @MainActor in await changes.next() != nil }
                 // The watcher reports on the main queue, which the rest of a
-                // full parallel run (all main-actor suites) can hold for
-                // seconds at a time; a change is still reported, only later.
-                // Generous, since a watcher that works answers in a quarter
-                // of a second and only one that's broken waits this out.
-                group.addTask { try await Task.sleep(for: .seconds(20)); return false }
+                // full parallel run (all main-actor suites) can hold for half
+                // a minute at a time; a change is still reported, only later.
+                // So the 20 seconds are counted there too, in turns that wait
+                // as the watcher does. One that works answers in a quarter of
+                // a second, and only one that's broken waits this out.
+                group.addTask { @MainActor in
+                    for _ in 0..<80 { try await Task.sleep(for: .milliseconds(250)) }
+                    return false
+                }
                 let first = try await group.next() ?? false
                 group.cancelAll()
                 return first

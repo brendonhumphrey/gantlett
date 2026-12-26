@@ -57,6 +57,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # Its 1024 x 768 is too small for the windows the tests open.
+      - name: Use an ordinary screen size
+        run: |
+          Set-DisplayResolution -Width 1920 -Height 1080 -Force
+          Add-Type -AssemblyName System.Windows.Forms
+          $size = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+          if ($size.Width -ne 1920) { throw "The screen is still $size" }
       - name: Get Qt
         run: linux_qt\packaging\get-qt-windows.ps1 -QtRoot "$env:RUNNER_TEMP\Qt"
       - name: Build, test, and package

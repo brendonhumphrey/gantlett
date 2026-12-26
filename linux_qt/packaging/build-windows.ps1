@@ -89,6 +89,8 @@ try {
 
     Say 'Testing'
     $env:PATH = "$keychain\bin;$env:PATH"
+    # With no console window, as on GitHub, they'd tell only a debugger why they failed.
+    $env:QT_ASSUME_STDERR_HAS_CONSOLE = '1'
     Run ctest @('--test-dir', $build, '--output-on-failure', '-j', '4')
     # Credential Manager for real, with an entry it removes.
     $env:GANTLETT_LIVE_KEYRING = '1'
@@ -135,5 +137,5 @@ try {
 finally {
     $env:PATH = $savedPath
     $env:QT_QPA_PLATFORM = $savedPlatform
-    Remove-Item Env:\GANTLETT_LIVE_KEYRING -ErrorAction SilentlyContinue
+    Remove-Item Env:\GANTLETT_LIVE_KEYRING, Env:\QT_ASSUME_STDERR_HAS_CONSOLE -ErrorAction SilentlyContinue
 }
